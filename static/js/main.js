@@ -1,0 +1,786 @@
+/* ================================================================
+   Portafolio 2026 · Kenny Bugueño Sotelo
+   JavaScript Vanilla, sin librerías ni secretos.
+
+   Módulos:
+     1. Cabecera: alto real + scrollspy (enlace activo en cobre)
+     2. Línea de tiempo "Avance de Perforación" + filtros de experiencia
+     3. Botón "Copiar email" con aviso visual
+     4. Validación y feedback del formulario de contacto (modo estático)
+     5. Animaciones de aparición con IntersectionObserver (+ contadores KPI)
+     6. Año automático en el footer
+     7. Imágenes de casos con fallback (sin errores 404 en consola)
+     8. Modal "Ver detalle del caso" con <dialog> nativo
+     9. Idioma Español / English (botón ES / EN en la cabecera)
+    10. Contador de visitas discreto (GoatCounter, sin cookies)
+    11. Carrusel "En terreno" (deslizar, flechas, puntos y teclado)
+   ================================================================ */
+
+'use strict';
+
+// true si el usuario pidió "reducir movimiento" en su sistema operativo
+const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Marca que JS está activo: el CSS solo oculta .reveal si existe esta clase
+  document.documentElement.classList.add('js');
+
+  initHeaderHeight();
+  initScrollSpy();
+  const timeline = initTimeline();
+  initLanguage(timeline);              // primero el idioma: el resto usa t()
+  initExperienceFilter(timeline);
+  initCopyEmail();
+  initContactForm();
+  initRevealAnimations();
+  initYear();
+  document.querySelectorAll('.project__media').forEach(initProjectMedia);
+  initCaseModal();
+  initVisitCounter();
+  initCarousel();
+});
+
+/* ---------------------------------------------------------------
+   1a. ALTO REAL DE LA CABECERA
+   Guarda la altura en --header-h para que los anclas (#kpis, etc.)
+   no queden escondidas bajo el menú sticky.
+   --------------------------------------------------------------- */
+function initHeaderHeight() {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  const update = () => {
+    document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
+  };
+  update();
+  window.addEventListener('resize', update, { passive: true });
+}
+
+/* ---------------------------------------------------------------
+   1b. SCROLLSPY
+   Observa cada <section data-spy> y activa su enlace del menú.
+   --------------------------------------------------------------- */
+function initScrollSpy() {
+  const links = Array.from(document.querySelectorAll('.nav-link'));
+  const sections = Array.from(document.querySelectorAll('section[data-spy]'));
+  const scroller = document.querySelector('.nav__scroller');
+  if (!links.length || !sections.length || !('IntersectionObserver' in window)) return;
+
+  let currentId = '';
+
+  const setActive = (id) => {
+    if (id === currentId) return;
+    currentId = id;
+
+    links.forEach((link) => {
+      const isActive = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('nav-link--active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'true');
+        // En móvil, desliza la franja del menú para que el enlace activo se vea
+        if (scroller && scroller.scrollWidth > scroller.clientWidth) {
+          const left = link.offsetLeft - (scroller.clientWidth - link.offsetWidth) / 2;
+          scroller.scrollTo({ left, behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
+        }
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  // La "línea de detección" es una franja delgada al 40% de la pantalla:
+  // la sección que la cruza es la sección activa.
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) setActive(entry.target.id);
+    });
+  }, { rootMargin: '-40% 0px -59% 0px', threshold: 0 });
+
+  sections.forEach((section) => observer.observe(section));
+
+  // Caso especial: al llegar al final de la página, activa la última sección
+  // (Contacto puede ser muy corta para cruzar la línea de detección).
+  window.addEventListener('scroll', () => {
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom) setActive(sections[sections.length - 1].id);
+  }, { passive: true });
+
+  setActive(sections[0].id);
+}
+
+/* ---------------------------------------------------------------
+   2a. LÍNEA DE TIEMPO "AVANCE DE PERFORACIÓN"
+   - .timeline-track va del primer al último nodo visible.
+   - .timeline-progress crece con scaleY() según el scroll (rAF + passive).
+   - Cada .timeline-node se ilumina (.is-lit) al entrar al viewport.
+   Devuelve { refresh } para que el filtro pueda recalcular la línea.
+   --------------------------------------------------------------- */
+function initTimeline() {
+  const wrap = document.getElementById('timeline');
+  if (!wrap) return { refresh() {} };
+
+  const track = wrap.querySelector('.timeline-track');
+  const progress = wrap.querySelector('.timeline-progress');
+  const items = Array.from(wrap.querySelectorAll('.tl-item'));
+  let ticking = false;
+
+  // Centro vertical de un nodo, medido desde el borde superior de .timeline
+  const nodeCenter = (item) => {
+    const node = item.querySelector('.timeline-node');
+    return node.offsetTop + item.offsetTop + node.offsetHeight / 2;
+  };
+
+  // Ajusta el eje para que empiece y termine en los nodos visibles
+  function layoutTrack() {
+    const visible = items.filter((item) => !item.classList.contains('is-hidden'));
+    if (!visible.length) {
+      track.style.display = 'none';
+      return;
+    }
+    track.style.display = '';
+    const top = nodeCenter(visible[0]);
+    const bottom = nodeCenter(visible[visible.length - 1]);
+    track.style.top = `${top}px`;
+    track.style.bottom = 'auto';
+    track.style.height = `${Math.max(bottom - top, 0)}px`;
+  }
+
+  // Calcula cuánto de la línea está "perforado" (0 a 1)
+  function updateProgress() {
+    ticking = false;
+    if (REDUCE_MOTION) {
+      progress.style.transform = 'scaleY(1)';
+      return;
+    }
+    const rect = track.getBoundingClientRect();
+    const anchor = window.innerHeight * 0.6;          // punto de "perforación" en pantalla
+    const ratio = rect.height > 0 ? (anchor - rect.top) / rect.height : 0;
+    const clamped = Math.min(Math.max(ratio, 0), 1);
+    progress.style.transform = `scaleY(${clamped})`;
+  }
+
+  // Throttle con requestAnimationFrame: como máximo 1 cálculo por cuadro
+  const requestUpdate = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateProgress);
+    }
+  };
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', () => {
+    layoutTrack();
+    requestUpdate();
+  }, { passive: true });
+  // Las fuentes web cambian la altura de los textos: recalcula al cargarlas
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { layoutTrack(); requestUpdate(); });
+  }
+
+  // Ilumina nodos: encendido si está en pantalla o ya quedó arriba
+  const lightNode = (node, lit) => {
+    node.classList.toggle('is-lit', lit);
+    node.closest('.tl-item').classList.toggle('is-lit', lit);
+  };
+
+  if (REDUCE_MOTION || !('IntersectionObserver' in window)) {
+    wrap.querySelectorAll('.timeline-node').forEach((node) => lightNode(node, true));
+  } else {
+    const nodeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const passed = entry.boundingClientRect.top < (entry.rootBounds ? entry.rootBounds.top : 0);
+        lightNode(entry.target, entry.isIntersecting || passed);
+      });
+    }, { rootMargin: '0px 0px -40% 0px', threshold: 0 });
+
+    wrap.querySelectorAll('.timeline-node').forEach((node) => nodeObserver.observe(node));
+  }
+
+  layoutTrack();
+  updateProgress();
+
+  return {
+    refresh() {
+      layoutTrack();
+      requestUpdate();
+    },
+  };
+}
+
+/* ---------------------------------------------------------------
+   2b. FILTRO DE EXPERIENCIA
+   Botón: data-filter="datos"  ·  Ítem: data-category="operaciones datos"
+   Después de filtrar, recalcula la línea de tiempo.
+   --------------------------------------------------------------- */
+function initExperienceFilter(timeline) {
+  const buttons = document.querySelectorAll('.filter');
+  const items = document.querySelectorAll('#timeline .tl-item');
+  const status = document.getElementById('filter-status');
+  if (!buttons.length || !items.length) return;
+
+  const applyFilter = (filter) => {
+    let visible = 0;
+    items.forEach((item) => {
+      const categories = item.dataset.category.split(' ');
+      const show = filter === 'todos' || categories.includes(filter);
+
+      item.classList.toggle('is-hidden', !show);
+      item.classList.remove('is-filtered-in');
+      if (show) {
+        visible += 1;
+        void item.offsetWidth;                 // reinicia la animación CSS
+        item.classList.add('is-filtered-in');
+      }
+    });
+    if (status) status.textContent = t('filterStatus', { visible, total: items.length });
+    timeline.refresh();                        // nueva altura del eje y del progreso
+  };
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-pressed', 'true');
+      applyFilter(btn.dataset.filter);
+    });
+  });
+}
+
+/* ---------------------------------------------------------------
+   3. COPIAR EMAIL AL PORTAPAPELES
+   --------------------------------------------------------------- */
+function initCopyEmail() {
+  const button = document.getElementById('copy-email');
+  const feedback = document.getElementById('copy-feedback');
+  if (!button) return;
+
+  let timer;
+
+  const showResult = (ok) => {
+    button.textContent = ok ? t('copied') : t('copy');
+    button.classList.toggle('is-copied', ok);
+    feedback.textContent = ok ? t('copyOk') : t('copyFail');
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      button.textContent = t('copy');
+      button.classList.remove('is-copied');
+      feedback.textContent = '';
+    }, 2500);
+  };
+
+  button.addEventListener('click', async () => {
+    const text = button.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(text);   // https:// y localhost
+      showResult(true);
+    } catch {
+      // Respaldo para file:// o navegadores antiguos
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'absolute';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      const ok = document.execCommand('copy');
+      temp.remove();
+      showResult(ok);
+    }
+  });
+}
+
+/* ---------------------------------------------------------------
+   4. FORMULARIO DE CONTACTO (modo estático)
+   --------------------------------------------------------------- */
+const CONTACT_EMAIL = 'sotelobuguenokenny@gmail.com';
+
+// Misma regex que usará el modelo Flask en el servidor (docs/03, sección 2.3)
+const EMAIL_REGEX = /^[a-zA-Z0-9.+_-]+@[a-zA-Z0-9._-]+\.[a-zA-Z]+$/;
+const NAME_REGEX = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ' -]+$/;
+
+const validators = {
+  nombre: (v) => {
+    if (v.length < 2) return t('nameShort');
+    if (!NAME_REGEX.test(v)) return t('nameChars');
+    return '';
+  },
+  email: (v) => {
+    if (!v) return t('emailRequired');
+    if (!EMAIL_REGEX.test(v)) return t('emailInvalid');
+    return '';
+  },
+  asunto: (v) => (v ? '' : t('subjectRequired')),
+  mensaje: (v) => {
+    if (v.length < 10) return t('msgShort');
+    if (v.length > 1000) return t('msgLong');
+    return '';
+  },
+};
+
+function validateField(field) {
+  const rule = validators[field.name];
+  if (!rule) return true;
+
+  const error = rule(field.value.trim());
+  const errorEl = document.getElementById(`${field.name}-error`);
+
+  field.classList.toggle('is-invalid', Boolean(error));
+  field.classList.toggle('is-valid', !error);
+  field.setAttribute('aria-invalid', String(Boolean(error)));
+  if (errorEl) errorEl.textContent = error;
+  return !error;
+}
+
+function initContactForm() {
+  const form = document.getElementById('contact-form');
+  const statusEl = document.getElementById('form-status');
+  if (!form) return;
+
+  const fields = Array.from(form.querySelectorAll('[name]')).filter((f) => validators[f.name]);
+
+  const setStatus = (msg, type) => {
+    statusEl.textContent = msg;
+    statusEl.className = `form__status is-${type}`;
+  };
+
+  fields.forEach((field) => {
+    field.addEventListener('blur', () => validateField(field));
+    field.addEventListener('input', () => {
+      if (field.classList.contains('is-invalid')) validateField(field);
+    });
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const allValid = fields.map(validateField).every(Boolean);
+    if (!allValid) {
+      setStatus(t('formErrors'), 'error');
+      form.querySelector('.is-invalid')?.focus();
+      return;
+    }
+
+    const data = Object.fromEntries(new FormData(form));
+
+    // TODO Fase 2: conectar con fetch() a Flask POST /contacto, por ejemplo:
+    // const res = await fetch('/contacto', { method: 'POST', body: new FormData(form) });
+    // const json = await res.json();   // el controlador responde con jsonify()
+
+    if (data.abrir_correo) {
+      const subject = encodeURIComponent(`[Portafolio] ${data.asunto} - ${data.nombre}`);
+      const body = encodeURIComponent(`${data.mensaje}\n\n${data.nombre}\n${data.email}`);
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    setStatus(t('formThanks', { name: data.nombre.split(' ')[0] }), 'success');
+    form.reset();
+    fields.forEach((f) => f.classList.remove('is-valid'));
+  });
+}
+
+/* ---------------------------------------------------------------
+   5. ANIMACIONES DE APARICIÓN + CONTADORES KPI
+   --------------------------------------------------------------- */
+function initRevealAnimations() {
+  const elements = document.querySelectorAll('.reveal');
+
+  if (REDUCE_MOTION || !('IntersectionObserver' in window)) {
+    elements.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      entry.target.querySelectorAll('[data-count]').forEach(animateCounter);
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  elements.forEach((el) => observer.observe(el));
+}
+
+function animateCounter(el) {
+  const target = Number(el.dataset.count);
+  if (!target) return;                        // el 0 de CTP se queda como está
+  const duration = 1200;
+  const start = performance.now();
+
+  const step = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);   // ease-out
+    el.textContent = Math.round(target * eased);
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* ---------------------------------------------------------------
+   6. AÑO AUTOMÁTICO
+   --------------------------------------------------------------- */
+function initYear() {
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+}
+
+/* ---------------------------------------------------------------
+   7. IMAGEN DEL CASO CON FALLBACK
+   - <img data-src> = foto pendiente: no se pide al servidor y queda
+     visible el gradiente técnico (cero errores 404 en consola).
+   - <img src> = foto real: aparece con un fundido al cargar; si el
+     archivo falla, se oculta y vuelve el fallback.
+   --------------------------------------------------------------- */
+function initProjectMedia(figure) {
+  const img = figure.querySelector('img');
+  if (!img || !img.getAttribute('src')) return;   // foto pendiente
+
+  const markLoaded = () => figure.classList.add('is-loaded');
+  const markBroken = () => figure.classList.add('is-broken');
+
+  if (img.complete) {
+    // Ya terminó (desde caché o antes de que corriera este script)
+    if (img.naturalWidth > 0) markLoaded(); else markBroken();
+    return;
+  }
+  img.addEventListener('load', markLoaded, { once: true });
+  img.addEventListener('error', markBroken, { once: true });
+}
+
+/* ---------------------------------------------------------------
+   8. MODAL "VER DETALLE DEL CASO"
+   Copia la imagen, el título, el marco Desafío/Aporte/Impacto y el
+   bloque oculto .project__detail de la tarjeta al <dialog>.
+   Esc cierra (nativo), clic fuera cierra y el foco vuelve al botón.
+   --------------------------------------------------------------- */
+function initCaseModal() {
+  const modal = document.getElementById('case-modal');
+  const buttons = document.querySelectorAll('.project__more');
+  if (!modal || !buttons.length) return;
+
+  const slots = {
+    media: modal.querySelector('.case-modal__media'),
+    org: modal.querySelector('#case-modal-org'),
+    title: modal.querySelector('#case-modal-title'),
+    caseBox: modal.querySelector('.case-modal__case'),
+    detail: modal.querySelector('.case-modal__detail'),
+  };
+  const supportsDialog = typeof modal.showModal === 'function';
+  let lastTrigger = null;
+
+  const fill = (card) => {
+    // Imagen: copia la figura y carga la foto de inmediato (sin lazy)
+    const figure = card.querySelector('.project__media').cloneNode(true);
+    figure.classList.remove('is-loaded', 'is-broken');
+    const img = figure.querySelector('img');
+    if (img) img.loading = 'eager';
+    slots.media.replaceChildren(figure);
+    initProjectMedia(figure);
+
+    const org = card.querySelector('.project__org');
+    const year = card.querySelector('.project__year');
+    slots.org.textContent = [org && org.textContent, year && year.textContent].filter(Boolean).join(' · ');
+    slots.title.textContent = card.querySelector('.project__title').textContent;
+    slots.caseBox.replaceChildren(card.querySelector('.case').cloneNode(true));
+
+    const detail = card.querySelector('.project__detail');
+    if (detail) {
+      const copy = detail.cloneNode(true);
+      copy.hidden = false;
+      slots.detail.replaceChildren(copy);
+    } else {
+      slots.detail.replaceChildren();
+    }
+    // El color del acento (cian/cobre) sigue al de la tarjeta
+    modal.classList.toggle('project--copper', card.classList.contains('project--copper'));
+  };
+
+  const open = (card, trigger) => {
+    fill(card);
+    lastTrigger = trigger;
+    document.body.classList.add('modal-open');
+    if (supportsDialog) modal.showModal(); else modal.setAttribute('open', '');
+    modal.querySelector('.case-modal__close').focus();
+  };
+
+  const close = () => {
+    if (supportsDialog) modal.close(); else modal.removeAttribute('open');
+  };
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => open(btn.closest('.project'), btn));
+  });
+
+  modal.querySelector('.case-modal__close').addEventListener('click', close);
+
+  // Clic en el fondo oscuro (fuera del contenido) = cerrar
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) close();
+  });
+
+  // 'close' se dispara al cerrar con Esc, con el botón o con clic fuera
+  modal.addEventListener('close', () => {
+    document.body.classList.remove('modal-open');
+    if (lastTrigger) lastTrigger.focus();
+  });
+}
+
+/* ---------------------------------------------------------------
+   9. IDIOMA ESPAÑOL / ENGLISH
+   - En el HTML, el texto en español va normal y el inglés en data-en.
+     Atributos: data-en-alt, data-en-placeholder, data-en-aria-label,
+     data-en-href (ej: el enlace de WhatsApp con el mensaje en inglés).
+   - Al iniciar, se guarda el español original en data-es (y data-es-*).
+   - Los mensajes que crea JS (errores del formulario, "Copiado", etc.)
+     salen del diccionario MESSAGES con la función t().
+   - La elección se recuerda en localStorage ('lang'). También sirve
+     abrir la página con ?lang=en para compartirla directo en inglés.
+   --------------------------------------------------------------- */
+let currentLang = 'es';
+
+const MESSAGES = {
+  es: {
+    pageTitle: 'Kenny Bugueño Sotelo | Ingeniero en Minas · Full-Stack Python & IA',
+    pageDescription: 'Ingeniero de Ejecución en Minas y Desarrollador Full-Stack / IA: conecto la operación en terreno con soluciones digitales para la seguridad, la trazabilidad y la toma de decisiones.',
+    filterStatus: 'Mostrando {visible} de {total} experiencias',
+    copy: 'Copiar',
+    copied: 'Copiado ✓',
+    copyOk: 'Email copiado al portapapeles.',
+    copyFail: 'No se pudo copiar automáticamente. Selecciona el email y usa Ctrl+C.',
+    nameShort: 'El nombre debe tener al menos 2 caracteres.',
+    nameChars: 'El nombre solo puede contener letras y espacios.',
+    emailRequired: 'El email es obligatorio.',
+    emailInvalid: 'Ingresa un email válido (ej: nombre@empresa.cl).',
+    subjectRequired: 'Selecciona un asunto.',
+    msgShort: 'El mensaje debe tener al menos 10 caracteres.',
+    msgLong: 'El mensaje no puede superar 1000 caracteres.',
+    formErrors: 'Revisa los campos marcados en rojo.',
+    formThanks: '¡Gracias, {name}! Tu mensaje está listo. Te responderé pronto.',
+  },
+  en: {
+    pageTitle: 'Kenny Bugueño Sotelo | Mining Engineer · Full-Stack Python & AI',
+    pageDescription: 'Mining Engineer and Full-Stack / AI Developer: I connect field operations with digital solutions for safety, traceability and decision-making.',
+    filterStatus: 'Showing {visible} of {total} roles',
+    copy: 'Copy',
+    copied: 'Copied ✓',
+    copyOk: 'Email copied to clipboard.',
+    copyFail: 'Could not copy automatically. Select the email and press Ctrl+C.',
+    nameShort: 'Name must be at least 2 characters long.',
+    nameChars: 'Name can only contain letters and spaces.',
+    emailRequired: 'Email is required.',
+    emailInvalid: 'Enter a valid email (e.g. name@company.com).',
+    subjectRequired: 'Choose a subject.',
+    msgShort: 'Message must be at least 10 characters long.',
+    msgLong: 'Message cannot exceed 1000 characters.',
+    formErrors: 'Please check the fields marked in red.',
+    formThanks: 'Thank you, {name}! Your message is ready. I will reply soon.',
+  },
+};
+
+// t('clave', { variable }) → texto en el idioma activo
+function t(key, vars = {}) {
+  const text = (MESSAGES[currentLang] && MESSAGES[currentLang][key]) || MESSAGES.es[key] || key;
+  return text.replace(/\{(\w+)\}/g, (_, name) => (name in vars ? vars[name] : `{${name}}`));
+}
+
+// Atributos traducibles: data-en-alt → alt, etc.
+const I18N_ATTRS = ['alt', 'placeholder', 'aria-label', 'href', 'title'];
+
+function initLanguage(timeline) {
+  const buttons = document.querySelectorAll('[data-set-lang]');
+  const textNodes = document.querySelectorAll('[data-en]');
+
+  // Guarda el español original una sola vez
+  textNodes.forEach((el) => { el.dataset.es = el.innerHTML; });
+  I18N_ATTRS.forEach((attr) => {
+    document.querySelectorAll(`[data-en-${attr}]`).forEach((el) => {
+      el.setAttribute(`data-es-${attr}`, el.getAttribute(attr) || '');
+    });
+  });
+
+  const metaDescription = document.querySelector('meta[name="description"]');
+
+  const apply = (lang, save) => {
+    currentLang = lang === 'en' ? 'en' : 'es';
+    const isEn = currentLang === 'en';
+
+    textNodes.forEach((el) => {
+      el.innerHTML = isEn ? el.dataset.en : el.dataset.es;
+    });
+    I18N_ATTRS.forEach((attr) => {
+      document.querySelectorAll(`[data-en-${attr}]`).forEach((el) => {
+        el.setAttribute(attr, el.getAttribute(isEn ? `data-en-${attr}` : `data-es-${attr}`));
+      });
+    });
+
+    document.documentElement.lang = currentLang;
+    document.title = t('pageTitle');
+    if (metaDescription) metaDescription.content = t('pageDescription');
+
+    buttons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+    });
+
+    // Textos generados por JS que ya estaban en pantalla
+    const modal = document.getElementById('case-modal');
+    if (modal && modal.open) modal.close();
+    const status = document.getElementById('filter-status');
+    if (status && status.textContent) {
+      const total = document.querySelectorAll('#timeline .tl-item').length;
+      const visible = total - document.querySelectorAll('#timeline .tl-item.is-hidden').length;
+      status.textContent = t('filterStatus', { visible, total });
+    }
+    document.querySelectorAll('#contact-form .is-invalid').forEach(validateField);
+    const formStatus = document.getElementById('form-status');
+    if (formStatus) { formStatus.textContent = ''; formStatus.className = 'form__status'; }
+
+    // Los textos cambian de largo: recalcula cabecera y línea de tiempo
+    document.documentElement.style.setProperty('--header-h', `${document.querySelector('.site-header').offsetHeight}px`);
+    if (timeline) timeline.refresh();
+
+    if (save) {
+      try { localStorage.setItem('lang', currentLang); } catch { /* modo privado */ }
+    }
+  };
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => apply(btn.dataset.setLang, true));
+  });
+
+  // Idioma inicial: ?lang=en en la URL > elección guardada > español
+  let initial = new URLSearchParams(window.location.search).get('lang');
+  if (!initial) {
+    try { initial = localStorage.getItem('lang'); } catch { initial = null; }
+  }
+  if (initial === 'en') apply('en', false);
+}
+
+/* ---------------------------------------------------------------
+   10. CONTADOR DE VISITAS (GoatCounter)
+   - Servicio gratuito y respetuoso de la privacidad: sin cookies
+     y sin datos personales del visitante.
+   - Se activa al escribir tu código en <meta name="goatcounter">.
+   - En tu computador (localhost o file://) NO cuenta visitas, para
+     que tus pruebas no inflen el número.
+   --------------------------------------------------------------- */
+function initVisitCounter() {
+  const meta = document.querySelector('meta[name="goatcounter"]');
+  const code = meta ? meta.content.trim() : '';
+  const box = document.getElementById('visit-counter');
+  const num = document.getElementById('visit-count');
+  const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+  if (!code || !box || !num || isLocal || !/^[a-z0-9-]+$/i.test(code)) return;
+
+  const base = `https://${code}.goatcounter.com`;
+
+  // 1) Registra esta visita
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://gc.zgo.at/count.js';
+  script.dataset.goatcounter = `${base}/count`;
+  document.head.appendChild(script);
+
+  // 2) Muestra el total del sitio (GoatCounter lo actualiza cada pocas horas)
+  fetch(`${base}/counter/TOTAL.json`)
+    .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+    .then((data) => {
+      if (!data || !data.count) return;
+      num.textContent = data.count;
+      box.hidden = false;
+    })
+    .catch(() => { /* si falla, el contador simplemente no aparece */ });
+}
+
+/* ---------------------------------------------------------------
+   11. CARRUSEL "EN TERRENO"
+   - El desplazamiento lo hace CSS (scroll-snap): en el celular se
+     desliza con el dedo de forma nativa.
+   - JS agrega flechas, puntos, contador "3 / 10" y teclado (← →).
+   --------------------------------------------------------------- */
+function initCarousel() {
+  const root = document.getElementById('field-carousel');
+  if (!root) return;
+  const track = root.querySelector('.carousel__track');
+  const slides = Array.from(root.querySelectorAll('.carousel__slide'));
+  const prev = root.querySelector('[data-dir="-1"]');
+  const next = root.querySelector('[data-dir="1"]');
+  const current = root.querySelector('.carousel__current');
+  const dotsBox = root.querySelector('.carousel__dots');
+  if (!track || !slides.length) return;
+
+  let index = 0;
+
+  // Un punto por foto
+  const dots = slides.map((_, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'carousel__dot';
+    dot.setAttribute('aria-label', `${i + 1} / ${slides.length}`);
+    dot.addEventListener('click', () => goTo(i));
+    dotsBox.appendChild(dot);
+    return dot;
+  });
+
+  // Última posición a la que se puede llegar (cuando se ven varias fotos a la vez)
+  const maxScroll = () => track.scrollWidth - track.clientWidth;
+
+  function goTo(i) {
+    const target = Math.max(0, Math.min(i, slides.length - 1));
+    const left = Math.min(slides[target].offsetLeft - track.offsetLeft, maxScroll());
+    track.scrollTo({ left, behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
+  }
+
+  function update() {
+    // La foto activa es la que está más cerca del borde izquierdo
+    const x = track.scrollLeft;
+    let best = 0;
+    let bestDist = Infinity;
+    slides.forEach((slide, i) => {
+      const d = Math.abs(slide.offsetLeft - track.offsetLeft - x);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    if (x >= maxScroll() - 2) best = slides.length - 1;  // al final, marca la última
+    index = best;
+    current.textContent = String(index + 1);
+    dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
+    prev.disabled = x <= 2;
+    next.disabled = x >= maxScroll() - 2;
+  }
+
+  // Avanza o retrocede una foto según la posición REAL del scroll.
+  // (Al final del carrusel se ven varias fotos a la vez; por eso no basta
+  //  con "index - 1": calculamos la foto anterior que quedó a la izquierda.)
+  const offsetOf = (slide) => slide.offsetLeft - track.offsetLeft;
+  function step(dir) {
+    const x = track.scrollLeft;
+    let target;
+    if (dir > 0) {
+      target = slides.findIndex((sl) => offsetOf(sl) > x + 2);
+      if (target === -1) target = slides.length - 1;
+    } else {
+      const before = slides.filter((sl) => offsetOf(sl) < x - 2);
+      target = Math.max(0, before.length - 1);
+    }
+    goTo(target);
+  }
+
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+
+  let ticking = false;
+  track.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { update(); ticking = false; });
+  }, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+
+  update();
+}

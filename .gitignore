@@ -1,0 +1,36 @@
+# Entornos y secretos (Fase 2: Flask)
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Privacidad: el CV y los documentos personales NO se publican en GitHub.
+# El CV se comparte solo con reclutadores que lo soliciten por correo.
+docs/
+static/docs/
+*.pdf
+
+# Fotos originales sin optimizar (pesadas): el sitio usa las versiones .jpg optimizadas
+*.HEIC
+*.heic
+static/img/DSC*.jpg
+static/img/grupal final.jpg
+static/img/DGM.jpg
+static/img/enaex powerbi.jpg
+static/img/practica copacoyo.jpeg
+static/img/7b78098d-*.JPG
+static/img/3026cd1c-*
+static/img/IMG_*
+static/img/LOGO *
+static/img/enaex*
+static/img/terreno-caex.jpg
+static/img/trayectoria-sondaje-practica.jpg
+
+# Paquetes descargados
+*.zip
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
