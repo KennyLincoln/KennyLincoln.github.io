@@ -50,9 +50,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 
-  <link rel="stylesheet" href="./static/css/style.css?v=13">  <!-- ?v= sube el número en cada cambio de CSS/JS para que el navegador no use la versión vieja -->
+  <link rel="stylesheet" href="./static/css/style.css?v=14">  <!-- ?v= sube el número en cada cambio de CSS/JS para que el navegador no use la versión vieja -->
   <!-- defer: el JS se ejecuta cuando el HTML ya está listo, sin bloquear el render -->
-  <script src="./static/js/main.js?v=13" defer></script>
+  <script src="./static/js/main.js?v=14" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
@@ -183,7 +183,7 @@
         <article class="card kpi kpi--cyan reveal">
           <p class="kpi__value">+<span data-count="120">120</span></p>
           <h3 class="kpi__label" data-en="Automated tests">Pruebas automatizadas</h3>
-          <p class="kpi__detail" data-en="AI assistant with RAG and API · drinking-water sanitation NGO">Asistente IA con RAG y API · ONG de saneamiento de agua potable</p>
+          <p class="kpi__detail" data-en="AI assistant with RAG and API · drinking water NGO">Asistente IA con RAG y API · ONG de agua potable</p>
         </article>
       </div>
     </section>
@@ -207,13 +207,13 @@
       </header>
 
       <div class="bento bento--projects">
-        <!-- ===== Caso 1 · Asistente IA para ONG de saneamiento de agua potable ===== -->
+        <!-- ===== Caso 1 · Asistente IA para ONG de Agua Potable ===== -->
         <!-- project--wip = proyecto "En desarrollo": imagen en modo incógnito (difuminada + candado).
              Cuando termine el curso: quita project--wip, el bloque .wip-overlay y la etiqueta .status-badge. -->
         <article class="card project project--cyan project--wip reveal">
           <figure class="project__media">
             <!-- FOTO PENDIENTE: cambia data-src por src cuando guardes proyecto-waterislife.jpg -->
-            <img data-src="./static/img/proyecto-waterislife.jpg" alt="Interfaz del asistente de IA generativa para una ONG de saneamiento de agua potable" data-en-alt="Generative AI assistant interface for a drinking-water sanitation NGO" width="1280" height="720" loading="lazy" decoding="async">
+            <img data-src="./static/img/proyecto-waterislife.jpg" alt="Interfaz del asistente de IA generativa para una ONG de agua potable" data-en-alt="Generative AI assistant interface for a drinking water NGO" width="1280" height="720" loading="lazy" decoding="async">
             <div class="media-fallback" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1zM5.5 15l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7.7-1.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
               <span data-en="Generative AI · RAG">IA generativa · RAG</span>
@@ -229,8 +229,8 @@
               <span class="status-badge"><span class="status-badge__dot" aria-hidden="true"></span><span data-en="In progress">En desarrollo</span></span>
               <span class="project__year">2026</span>
             </div>
-            <h3 class="project__title" data-en="AI Assistant for a drinking-water sanitation NGO">Asistente IA para ONG de saneamiento de agua potable</h3>
-            <p class="project__org" data-en="International drinking-water sanitation NGO">ONG internacional de saneamiento de agua potable</p>
+            <h3 class="project__title" data-en="AI Assistant for a Drinking Water NGO">Asistente IA para ONG de Agua Potable</h3>
+            <p class="project__org">Skillnest · Accenture · CCHIA</p>
             <dl class="case">
               <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Help a non-profit that brings clean water to vulnerable communities with a production-grade generative AI assistant, answering from its own information.">Apoyar a una ONG que lleva agua potable a comunidades vulnerables con un asistente de IA generativa de nivel producción, que responde con su propia información.</dd></div>
               <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="Developing it in Python with Gemini LLMs, RAG and agents, on a modular architecture versioned in Git/GitHub.">Desarrollando en Python con LLMs Gemini, RAG y agentes, sobre una arquitectura modular versionada en Git/GitHub.</dd></div>
@@ -241,7 +241,7 @@
                 <li data-en="Generative AI assistant with Gemini LLMs, retrieval-augmented generation (RAG) and agents.">Asistente de IA generativa con LLMs Gemini, recuperación aumentada (RAG) y agentes.</li>
                 <li data-en="Production practices: modular architecture and code versioned in Git/GitHub.">Prácticas de producción: arquitectura modular y código versionado en Git/GitHub.</li>
                 <li data-en="More than 120 automated tests to validate the assistant's behavior.">Más de 120 pruebas automatizadas para validar el comportamiento del asistente.</li>
-                <li data-en="<strong>Status:</strong> in progress, being developed for an international drinking-water sanitation NGO; screenshots and demo will be published when it is complete."><strong>Estado:</strong> en desarrollo para una ONG internacional de saneamiento de agua potable; las capturas y la demo se publicarán al finalizar.</li>
+                <li data-en="<strong>Status:</strong> in progress, being developed for an international drinking water NGO within the Skillnest · Accenture · CCHIA specialization; screenshots and demo will be published when it is complete."><strong>Estado:</strong> en desarrollo para una ONG internacional de agua potable, en la especialización Skillnest · Accenture · CCHIA; las capturas y la demo se publicarán al finalizar.</li>
               </ul>
               <p class="detail__heading" data-en="Tools used">Stack usado</p>
               <ul class="tags tags--sm">
@@ -625,7 +625,7 @@
             <span class="timeline-node" aria-hidden="true"></span>
             <div class="card tl-body">
               <figure class="tl-photo"><img src="./static/img/trayectoria-marimaca-practica.jpg" alt="Analizador XRF portátil sobre un plano de sondajes del proyecto Marimaca" data-en-alt="Handheld XRF analyzer on a drill-hole map of the Marimaca project" width="960" height="540" loading="lazy" decoding="async"></figure>
-              <h3 class="tl-role" data-en="Internship · Drilling Control">Práctica Profesional · Control de Sondajes</h3>
+              <h3 class="tl-role" data-en="Internship · Operations Control">Práctica Profesional · Control de Operaciones</h3>
               <p class="tl-text" data-en="RC and DDH drilling control and statistical reports for mineral resource estimation.">Control de sondajes AR y DDH e informes estadísticos para la estimación de recursos minerales.</p>
               <p class="tl-badges"><span class="badge badge--cyan" data-en="Data">Datos</span><span class="badge badge--cyan" data-en="Statistical mineral estimation">Estimación estadística mineral</span></p>
             </div>

@@ -1433,32 +1433,46 @@ body.modal-open { overflow: hidden; }
   .cert-link strong, .cert-link .tag { transition: none; }
 }
 
-/* ---------- 34. Frase "Crecer en equipo" ---------- */
+/* ---------- 34. Frase "Crecer en equipo" ----------
+   Tamaño mediano, sin comillas: texto centrado entre dos líneas
+   degradadas cobre → ámbar y un pequeño rombo como acento. */
 .edu-photos__quote {
-  position: relative;
-  margin: 0.25rem 0 1.4rem;
-  padding: 1.1rem 1.25rem 1.1rem 3.2rem;
-  border-left: 4px solid var(--accent-copper);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  background: linear-gradient(90deg, rgba(249, 115, 22, 0.12), rgba(249, 115, 22, 0));
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.1rem 0 1.3rem;
+  padding: 0;
+  border: 0;
+  background: none;
 }
-.edu-photos__quote::before {
-  content: "“";
-  position: absolute;
-  left: 0.7rem;
-  top: -0.35rem;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 4.2rem;
-  line-height: 1;
-  color: var(--accent-copper);
-  opacity: 0.85;
+.edu-photos__quote::before,
+.edu-photos__quote::after {
+  content: "";
+  flex: 1;
+  min-width: 1.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(217, 119, 6, 0), var(--accent-copper), var(--attract-2));
 }
+.edu-photos__quote::after { background: linear-gradient(90deg, var(--attract-2), var(--accent-copper), rgba(217, 119, 6, 0)); }
 .edu-photos__quote p {
+  position: relative;
   margin: 0;
-  font-size: clamp(1.2rem, 1.05rem + 0.8vw, 1.6rem);
-  font-style: italic;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  max-width: 46rem;
+  padding: 0.55rem 1.1rem;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.12rem);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
   color: var(--copper-ink);
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.1);
+}
+@media (max-width: 600px) {
+  .edu-photos__quote::before, .edu-photos__quote::after { display: none; }
+  .edu-photos__quote p { width: 100%; }
+  .edu-photos__quote p { border-radius: var(--radius-sm); padding: 0.6rem 0.9rem; }
 }
