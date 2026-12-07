@@ -14,11 +14,11 @@ Portafolio web con diseño **Bento Grid Industrial Tech** (oscuro, acentos cobre
 | **36 HH → 1-3 HH** por ciclo QA/QC | Automatización del flujo de datos mina ↔ área técnica |
 | **100%** trazabilidad de muestras | Planta piloto Jameson Cell, Minera Escondida BHP |
 | **0** incidentes CTP | Gestión HSEC bajo ISO 9001, 14001 y 45001 |
-| **+120** pruebas automatizadas | Asistente IA con RAG y API, WATERisLIFE (Accenture · Skillnest) |
+| **+120** pruebas automatizadas | Asistente IA con RAG y API, ONG de agua potable |
 
 ## Casos de impacto (Desafío → Aporte técnico → Impacto medible)
 
-- **Asistente IA WATERisLIFE (2026)** · Accenture, Skillnest: Python, LLMs Gemini, RAG y agentes. **+120 pruebas automatizadas.**
+- **Asistente IA para ONG de agua potable (2026)**: Python, LLMs Gemini, RAG y agentes. **+120 pruebas automatizadas.**
 - **Trazabilidad Sondajes AR-DDH · Marimaca Copper (2026)** · Copacoyo SpA: flujo de muestras AR/DDH con controles digitales, checklists y reportes técnicos. **9 meses de campaña.**
 - **Automatización QA/QC ISO 9001 · Enaex / Codelco (2022)**: sistema de calidad ISO 9001:2015 y flujo de datos automatizado. **36 HH → 1-3 HH por ciclo · +96% trazabilidad.**
 - **HACKAMINE · Minería 4.0 BHP (2025)** · Fundación Chile: **3 desafíos reales de BHP** (relaves, comunicación radial mina, logística de cobre).

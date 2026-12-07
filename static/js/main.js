@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLanguage(timeline);              // primero el idioma: el resto usa t()
   initExperienceFilter(timeline);
   initCopyEmail();
+  initCertificates();
   initContactForm();
   initRevealAnimations();
   initYear();
@@ -252,42 +253,81 @@ function initExperienceFilter(timeline) {
    3. COPIAR EMAIL AL PORTAPAPELES
    --------------------------------------------------------------- */
 function initCopyEmail() {
-  const button = document.getElementById('copy-email');
-  const feedback = document.getElementById('copy-feedback');
-  if (!button) return;
+  // Sirve para todos los botones .copy-btn (correo y WhatsApp).
+  // data-copy = texto a copiar · data-feedback = id del mensaje · data-ok = clave del mensaje de éxito
+  document.querySelectorAll('.copy-btn').forEach((button) => {
+    const feedback = document.getElementById(button.dataset.feedback);
+    let timer;
 
-  let timer;
+    const showResult = (ok) => {
+      button.textContent = ok ? t('copied') : t('copy');
+      button.classList.toggle('is-copied', ok);
+      if (feedback) feedback.textContent = ok ? t(button.dataset.ok || 'copyOk') : t('copyFail');
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        button.textContent = t('copy');
+        button.classList.remove('is-copied');
+        if (feedback) feedback.textContent = '';
+      }, 2500);
+    };
 
-  const showResult = (ok) => {
-    button.textContent = ok ? t('copied') : t('copy');
-    button.classList.toggle('is-copied', ok);
-    feedback.textContent = ok ? t('copyOk') : t('copyFail');
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      button.textContent = t('copy');
-      button.classList.remove('is-copied');
-      feedback.textContent = '';
-    }, 2500);
+    button.addEventListener('click', async () => {
+      const text = button.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(text);   // https:// y localhost
+        showResult(true);
+      } catch {
+        // Respaldo para file:// o navegadores antiguos
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'absolute';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        const ok = document.execCommand('copy');
+        temp.remove();
+        showResult(ok);
+      }
+    });
+  });
+}
+
+/* ---------------------------------------------------------------
+   3b. CERTIFICADOS EN PDF
+   Cada <li data-cert="./static/certificados/archivo.pdf"> se vuelve
+   clickeable SOLO si ese PDF existe (se comprueba con una petición HEAD).
+   Así, si aún no subes un certificado, no aparece un enlace roto.
+   El PDF se abre en una pestaña nueva: funciona en PC, tablet y celular.
+   --------------------------------------------------------------- */
+function initCertificates() {
+  const items = document.querySelectorAll('[data-cert]');
+  if (!items.length || location.protocol === 'file:') return;
+
+  const checked = new Map();   // un PDF usado 2 veces se consulta 1 sola vez
+  const exists = (url) => {
+    if (!checked.has(url)) {
+      checked.set(url, fetch(url, { method: 'HEAD', cache: 'no-store' })
+        .then((res) => res.ok && (res.headers.get('content-type') || '').includes('pdf'))
+        .catch(() => false));
+    }
+    return checked.get(url);
   };
 
-  button.addEventListener('click', async () => {
-    const text = button.dataset.copy;
-    try {
-      await navigator.clipboard.writeText(text);   // https:// y localhost
-      showResult(true);
-    } catch {
-      // Respaldo para file:// o navegadores antiguos
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      temp.setAttribute('readonly', '');
-      temp.style.position = 'absolute';
-      temp.style.left = '-9999px';
-      document.body.appendChild(temp);
-      temp.select();
-      const ok = document.execCommand('copy');
-      temp.remove();
-      showResult(ok);
-    }
+  items.forEach(async (item) => {
+    const url = item.dataset.cert;
+    if (!(await exists(url))) return;
+
+    const title = (item.querySelector('strong, .tag') || item).textContent.trim();
+    const link = document.createElement('a');
+    link.className = 'cert-open';
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.setAttribute('aria-label', `${t('certView')}: ${title}`);
+    link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>PDF';
+    item.classList.add('has-cert');
+    item.appendChild(link);
   });
 }
 
@@ -548,7 +588,9 @@ const MESSAGES = {
     copy: 'Copiar',
     copied: 'Copiado ✓',
     copyOk: 'Email copiado al portapapeles.',
-    copyFail: 'No se pudo copiar automáticamente. Selecciona el email y usa Ctrl+C.',
+    copyPhoneOk: 'Número copiado al portapapeles.',
+    certView: 'Ver certificado en PDF',
+    copyFail: 'No se pudo copiar automáticamente. Selecciona el texto y usa Ctrl+C.',
     nameShort: 'El nombre debe tener al menos 2 caracteres.',
     nameChars: 'El nombre solo puede contener letras y espacios.',
     emailRequired: 'El email es obligatorio.',
@@ -566,7 +608,9 @@ const MESSAGES = {
     copy: 'Copy',
     copied: 'Copied ✓',
     copyOk: 'Email copied to clipboard.',
-    copyFail: 'Could not copy automatically. Select the email and press Ctrl+C.',
+    copyPhoneOk: 'Number copied to clipboard.',
+    certView: 'View PDF certificate',
+    copyFail: 'Could not copy automatically. Select the text and press Ctrl+C.',
     nameShort: 'Name must be at least 2 characters long.',
     nameChars: 'Name can only contain letters and spaces.',
     emailRequired: 'Email is required.',

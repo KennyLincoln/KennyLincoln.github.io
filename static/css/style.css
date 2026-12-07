@@ -1352,3 +1352,63 @@ body.modal-open { overflow: hidden; }
   .case-modal[open] { animation: none; }
   .timeline-progress { transform: scaleY(1); }     /* línea completa, sin animar */
 }
+
+/* ---------- v10 · Formación académica destacada (tono cobre cálido) ---------- */
+.section-light .edu-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(217, 119, 6, 0.16), transparent 55%),
+    linear-gradient(180deg, rgba(217, 119, 6, 0.09), rgba(6, 182, 212, 0.05)),
+    var(--surface-white);
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  border-top: 4px solid var(--accent-copper);
+  box-shadow: 0 10px 28px -16px rgba(217, 119, 6, 0.55);
+}
+.section-light .edu-card:hover {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(217, 119, 6, 0.2), transparent 55%),
+    linear-gradient(180deg, rgba(217, 119, 6, 0.11), rgba(6, 182, 212, 0.06)),
+    var(--surface-white);
+}
+.section-light .edu-card .card__title { color: var(--copper-ink); }
+.section-light .edu-card .edu-list li { border-left-color: rgba(217, 119, 6, 0.45); }
+/* Proyecto confidencial: evita que el texto de respaldo se superponga a "Vista confidencial" */
+:has(> .wip-overlay) > .media-fallback span { display: none; }
+
+/* ---------- 32. Certificado "Cursando" destacado ---------- */
+.cert-current {
+  gap: 0.3rem;
+  padding: 0.6rem 0.75rem;
+  margin-left: -0.75rem;
+  border-radius: var(--radius-sm);
+  background: rgba(249, 115, 22, 0.08);
+  border: 1px solid rgba(249, 115, 22, 0.45);
+}
+.cert-current .status-badge { align-self: flex-start; }
+.section-light .cert-current { background: #FFF7ED; border-color: #FDBA74; }
+
+/* ---------- 33. Certificados en PDF (se activan solo si el archivo existe) ---------- */
+.has-cert { position: relative; cursor: pointer; }
+.cert-open {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+  padding: 0.15rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  border: 1px solid rgba(6, 182, 212, 0.45);
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.cert-open svg { width: 0.9rem; height: 0.9rem; }
+/* Toda la fila es clickeable: el enlace se "estira" sobre el elemento */
+.cert-open::after { content: ""; position: absolute; inset: 0; }
+.has-cert:hover .cert-open,
+.cert-open:focus-visible { background: var(--accent-cyan); color: #0B1120; }
+.has-cert:hover strong,
+.has-cert:hover .tag { text-decoration: underline; text-underline-offset: 3px; }
+.section-light .cert-open { color: var(--cyan-ink); border-color: #67E8F9; }
+.section-light .has-cert:hover .cert-open { background: var(--cyan-ink); color: #fff; }

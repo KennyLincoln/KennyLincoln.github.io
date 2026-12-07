@@ -60,7 +60,7 @@
   <!-- ===================== CABECERA STICKY + SCROLLSPY + IDIOMA ===================== -->
   <header class="site-header">
     <div class="nav container">
-      <a class="nav__brand" href="#hero" aria-label="Ir al inicio" data-en-aria-label="Go to top">KB<span>.</span>dev</a>
+      <a class="nav__brand" href="#hero" aria-label="Ir al inicio" data-en-aria-label="Go to top">KLBS</a>
 
       <!-- Botón de idioma: main.js marca el idioma activo con aria-pressed -->
       <div class="lang-switch" role="group" aria-label="Idioma / Language">
@@ -74,7 +74,7 @@
           <li><a class="nav-link" href="#kpis">KPIs</a></li>
           <li><a class="nav-link" href="#proyectos" data-en="Projects">Proyectos</a></li>
           <li><a class="nav-link" href="#trayectoria" data-en="Experience">Trayectoria</a></li>
-          <li><a class="nav-link" href="#stack" data-en="Skills">Stack</a></li>
+          <li><a class="nav-link" href="#stack" data-en="Education">Formación</a></li>
           <li><a class="nav-link" href="#contacto" data-en="Contact">Contacto</a></li>
         </ul>
       </nav>
@@ -183,7 +183,7 @@
         <article class="card kpi kpi--cyan reveal">
           <p class="kpi__value">+<span data-count="120">120</span></p>
           <h3 class="kpi__label" data-en="Automated tests">Pruebas automatizadas</h3>
-          <p class="kpi__detail" data-en="AI assistant with RAG and API · WATERisLIFE">Asistente IA con RAG y API · WATERisLIFE</p>
+          <p class="kpi__detail" data-en="AI assistant with RAG and API · clean-water NGO">Asistente IA con RAG y API · ONG de agua potable</p>
         </article>
       </div>
     </section>
@@ -203,17 +203,17 @@
       <header class="section__header">
         <p class="eyebrow" data-en="Impact cases · field + code">Casos de impacto · terreno + código</p>
         <h2 id="proyectos-title" class="section__title" data-en="Problem → Contribution → Impact">Problema → Aporte → Impacto</h2>
-        <p class="section__intro" data-en="Six cases where I worked with operations and technology teams. Open each one to see the photo and the tools used.">Seis casos donde trabajé con equipos de operación y de tecnología. Abre cada uno para ver la foto y las herramientas usadas.</p>
+        <p class="section__intro" data-en="Six cases where I worked with operations and technology teams.">Seis casos donde trabajé con equipos de operación y de tecnología.</p>
       </header>
 
       <div class="bento bento--projects">
-        <!-- ===== Caso 1 · WATERisLIFE ===== -->
+        <!-- ===== Caso 1 · Asistente IA para ONG de agua potable ===== -->
         <!-- project--wip = proyecto "En desarrollo": imagen en modo incógnito (difuminada + candado).
              Cuando termine el curso: quita project--wip, el bloque .wip-overlay y la etiqueta .status-badge. -->
         <article class="card project project--cyan project--wip reveal">
           <figure class="project__media">
             <!-- FOTO PENDIENTE: cambia data-src por src cuando guardes proyecto-waterislife.jpg -->
-            <img data-src="./static/img/proyecto-waterislife.jpg" alt="Interfaz del asistente de IA generativa WATERisLIFE" data-en-alt="WATERisLIFE generative AI assistant interface" width="1280" height="720" loading="lazy" decoding="async">
+            <img data-src="./static/img/proyecto-waterislife.jpg" alt="Interfaz del asistente de IA generativa para una ONG de agua potable" data-en-alt="Generative AI assistant interface for a clean-water NGO" width="1280" height="720" loading="lazy" decoding="async">
             <div class="media-fallback" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1zM5.5 15l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7.7-1.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
               <span data-en="Generative AI · RAG">IA generativa · RAG</span>
@@ -229,10 +229,10 @@
               <span class="status-badge"><span class="status-badge__dot" aria-hidden="true"></span><span data-en="In progress">En desarrollo</span></span>
               <span class="project__year">2026</span>
             </div>
-            <h3 class="project__title" data-en="WATERisLIFE AI Assistant">Asistente IA WATERisLIFE</h3>
-            <p class="project__org">Accenture · Skillnest</p>
+            <h3 class="project__title" data-en="AI Assistant for a clean-water NGO">Asistente IA para ONG de agua potable</h3>
+            <p class="project__org" data-en="International clean water, sanitation and hygiene NGO">ONG internacional de agua potable y saneamiento</p>
             <dl class="case">
-              <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Bring a generative AI assistant up to a production standard, with answers grounded in its own information.">Llevar un asistente de IA generativa a un estándar de producción, con respuestas apoyadas en información propia.</dd></div>
+              <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Help a non-profit that brings clean water to vulnerable communities with a production-grade generative AI assistant, answering from its own information.">Apoyar a una ONG que lleva agua potable a comunidades vulnerables con un asistente de IA generativa de nivel producción, que responde con su propia información.</dd></div>
               <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="I built it in Python with Gemini LLMs, RAG and agents, on a modular architecture versioned in Git/GitHub.">Desarrollé en Python con LLMs Gemini, RAG y agentes, sobre una arquitectura modular versionada en Git/GitHub.</dd></div>
               <div class="case__row case__row--impact"><dt data-en="Measurable impact">Impacto medible</dt><dd data-en="+120 automated tests">+120 pruebas automatizadas</dd></div>
             </dl>
@@ -241,7 +241,7 @@
                 <li data-en="Generative AI assistant with Gemini LLMs, retrieval-augmented generation (RAG) and agents.">Asistente de IA generativa con LLMs Gemini, recuperación aumentada (RAG) y agentes.</li>
                 <li data-en="Production practices: modular architecture and code versioned in Git/GitHub.">Prácticas de producción: arquitectura modular y código versionado en Git/GitHub.</li>
                 <li data-en="More than 120 automated tests to validate the assistant's behavior.">Más de 120 pruebas automatizadas para validar el comportamiento del asistente.</li>
-                <li data-en="<strong>Status:</strong> in progress within the course. Screenshots and demo will be published when it is complete; meanwhile I can show it in a meeting."><strong>Estado:</strong> en desarrollo dentro del curso. Las capturas y la demo se publicarán al finalizar; mientras tanto, puedo mostrarlo en una reunión.</li>
+                <li data-en="<strong>Status:</strong> in progress. Developed for an international clean water, sanitation and hygiene NGO; screenshots and demo will be published when it is complete."><strong>Estado:</strong> en desarrollo. Desarrollado para una ONG internacional de agua potable, saneamiento e higiene; las capturas y la demo se publicarán al finalizar.</li>
               </ul>
               <p class="detail__heading" data-en="Tools used">Stack usado</p>
               <ul class="tags tags--sm">
@@ -367,7 +367,7 @@
                 <li data-en="<strong>Program:</strong> elective created by BHP and the Engineering Faculties of the University of Antofagasta and the Universidad Católica del Norte (HEUMA Consortium), 2025."><strong>Programa:</strong> electivo creado por BHP y las Facultades de Ingeniería de la Universidad de Antofagasta y la Universidad Católica del Norte (Consorcio HEUMA), 2025.</li>
                 <li data-en="<strong>Value chain covered:</strong> resources and reserves, open-pit operations, leaching and cathodes, concentrator, filtering and shipping, and strategic resources and sustainability."><strong>Cadena de valor abordada:</strong> recursos y reservas, operación a rajo abierto, lixiviación y cátodos, concentradora, filtrado y embarque, y recursos estratégicos y sustentabilidad.</li>
                 <li data-en="<strong>Decision tools:</strong> value levers, bottleneck identification and management, data analysis and modeling, and formulation and evaluation of investment alternatives."><strong>Herramientas de decisión:</strong> palancas de valor, identificación y gestión de cuellos de botella, análisis y modelamiento de datos, y formulación y evaluación de alternativas de inversión.</li>
-                <li data-en="<strong>Hackamine-style assessment:</strong> written reports (40%) and final presentation of results (40%) by team."><strong>Evaluación tipo Hackamine:</strong> informes escritos (40%) y presentación final de resultados (40%) por equipo.</li>
+                <li data-en="<strong>Hackamine-style assessment:</strong> written reports and final presentation of results by team."><strong>Evaluación tipo Hackamine:</strong> informes escritos y presentación final de resultados por equipo.</li>
                 <li data-en="<strong>Skills developed:</strong> critical thinking, digital leadership, teamwork, social responsibility and the use of big data, AI and automation."><strong>Competencias desarrolladas:</strong> pensamiento crítico, liderazgo digital, trabajo en equipo, responsabilidad social y uso de big data, IA y automatización.</li>
               </ul>
               <p class="detail__heading" data-en="Focus">Enfoque</p>
@@ -658,7 +658,7 @@
             <p class="carousel__hint" data-en="Swipe or use the arrows to explore each place and what happens there.">Desliza o usa las flechas para conocer cada lugar y qué se hace ahí.</p>
           </div>
           <div class="carousel__controls">
-            <span class="carousel__count" aria-live="polite"><b class="carousel__current">1</b> / 10</span>
+            <span class="carousel__count" aria-live="polite"><b class="carousel__current">1</b> / 9</span>
             <button class="carousel__btn" type="button" data-dir="-1" aria-label="Foto anterior" data-en-aria-label="Previous photo">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
@@ -668,7 +668,7 @@
           </div>
         </div>
         <ul class="carousel__track" tabindex="0">
-          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="1 / 10">
+          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="1 / 9">
             <figure>
               <img src="./static/img/terreno-nave-ew.jpg" alt="Kenny con casco, lentes y respirador en una nave de electro-obtención con cátodos de cobre" data-en-alt="Kenny with hard hat, glasses and respirator in an electrowinning tank house with copper cathodes" width="720" height="900" loading="lazy" decoding="async">
               <figcaption>
@@ -678,7 +678,7 @@
               </figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="2 / 10">
+          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="2 / 9">
             <figure>
               <img src="./static/img/terreno-patio-catodos.jpg" alt="Patio con paquetes de cátodos de cobre y barreras de seguridad amarillas" data-en-alt="Yard with bundles of copper cathodes and yellow safety barriers" width="720" height="900" loading="lazy" decoding="async">
               <figcaption>
@@ -688,7 +688,7 @@
               </figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="3 / 10">
+          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="3 / 9">
             <figure>
               <img src="./static/img/terreno-laguna-seca.jpg" alt="Kenny con EPP junto al letrero Laguna Seca, frente a la planta concentradora" data-en-alt="Kenny in PPE next to the Laguna Seca sign, in front of the concentrator" width="720" height="900" loading="lazy" decoding="async">
               <figcaption>
@@ -698,17 +698,17 @@
               </figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="4 / 10">
+          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="4 / 9">
             <figure>
-              <img src="./static/img/terreno-dmh-nocturna.jpg" alt="Planta de Codelco Ministro Hales iluminada de noche" data-en-alt="Codelco Ministro Hales plant lit up at night" width="720" height="900" loading="lazy" decoding="async">
+              <img src="./static/img/trayectoria-codelco-dmh-molienda.jpg" alt="Nave de molienda de Codelco Ministro Hales durante la parada de planta, con molinos y cuadrillas en terreno" data-en-alt="Codelco Ministro Hales grinding building during the plant shutdown, with mills and crews on site" width="960" height="540" loading="lazy" decoding="async">
               <figcaption>
                 <span class="carousel__tag" data-en="Plant shutdown">Parada de planta</span>
-                <strong data-en="Night shift · Codelco Ministro Hales">Turno noche · Codelco Ministro Hales</strong>
+                <strong data-en="Grinding building · Codelco Ministro Hales">Nave de molienda · Codelco Ministro Hales</strong>
                 <span class="carousel__text" data-en="Shutdowns run day and night: planning, critical controls and crew coordination.">Las paradas avanzan día y noche: planificación, controles críticos y coordinación de cuadrillas.</span>
               </figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="5 / 10">
+          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="5 / 9">
             <figure>
               <img src="./static/img/terreno-albemarle-nocturna.jpg" alt="Vista nocturna desde altura de la planta de Albemarle La Negra" data-en-alt="Night view from above of the Albemarle La Negra plant" width="720" height="900" loading="lazy" decoding="async">
               <figcaption>
@@ -718,7 +718,7 @@
               </figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="6 / 10">
+          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="6 / 9">
             <figure>
               <img src="./static/img/terreno-muestrera-sondaje.jpg" alt="Muestrera de sondajes con bandejas de testigos ordenadas en terreno" data-en-alt="Drill-core yard with core trays laid out on site" width="720" height="900" loading="lazy" decoding="async">
               <figcaption>
@@ -728,7 +728,7 @@
               </figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="7 / 10">
+          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="7 / 9">
             <figure>
               <img src="./static/img/terreno-mineral-cobre.jpg" alt="Muestra de mineral de cobre con tonos verdes en la mano, en terreno" data-en-alt="Green copper ore sample held in hand on site" width="720" height="900" loading="lazy" decoding="async">
               <figcaption>
@@ -738,7 +738,7 @@
               </figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="8 / 10">
+          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="8 / 9">
             <figure>
               <img src="./static/img/terreno-brujula.jpg" alt="Brújula geológica abierta sobre su bastón en terreno de grava" data-en-alt="Geological compass open on its staff on gravel ground" width="720" height="900" loading="lazy" decoding="async">
               <figcaption>
@@ -748,7 +748,7 @@
               </figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="9 / 10">
+          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="9 / 9">
             <figure>
               <img src="./static/img/terreno-amanecer-faena.jpg" alt="Amanecer en faena con una camioneta estacionada sobre terreno de grava" data-en-alt="Sunrise on site with a pickup truck parked on gravel" width="720" height="900" loading="lazy" decoding="async">
               <figcaption>
@@ -758,75 +758,34 @@
               </figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" aria-roledescription="diapositiva" aria-label="10 / 10">
-            <figure>
-              <img src="./static/img/evento-exponor-2024.jpg" alt="Kenny junto al letrero de Exponor Chile 2024" data-en-alt="Kenny next to the Exponor Chile 2024 sign" width="720" height="900" loading="lazy" decoding="async">
-              <figcaption>
-                <span class="carousel__tag" data-en="Industry">Industria</span>
-                <strong data-en="Exponor Chile 2024">Exponor Chile 2024</strong>
-                <span class="carousel__text" data-en="Antofagasta mining fair: technology, suppliers and industry networking.">Feria minera de Antofagasta: tecnología, proveedores y redes de la industria.</span>
-              </figcaption>
-            </figure>
-          </li>
         </ul>
         <div class="carousel__dots" role="group" aria-label="Elegir foto" data-en-aria-label="Choose photo"></div>
       </div>
     </section>
 
     <!-- =========================================================
-         5 · STACK TÉCNICO + FORMACIÓN, CERTIFICACIONES Y LICENCIAS
+         5 · FORMACIÓN, CERTIFICACIONES Y LICENCIAS
          ========================================================= -->
     <section id="stack" class="section section-light" aria-labelledby="stack-title" data-spy>
      <div class="container">
       <header class="section__header">
-        <p class="eyebrow" data-en="Tools and continuous learning">Herramientas y formación continua</p>
-        <h2 id="stack-title" class="section__title" data-en="Skills, education and certifications">Stack técnico y formación</h2>
+        <p class="eyebrow" data-en="Continuous learning">Formación continua</p>
+        <h2 id="stack-title" class="section__title" data-en="Education and certifications">Formación y certificaciones</h2>
       </header>
 
       <div class="bento bento--stack">
-        <article class="card stack-card reveal">
-          <h3 class="card__title text-cyan" data-en="Technology &amp; Data">Tecnología &amp; Datos</h3>
-          <ul class="tags" aria-label="Tecnología y datos" data-en-aria-label="Technology and data">
-            <li class="tag tag--cyan">Python</li>
-            <li class="tag tag--cyan">Flask</li>
-            <li class="tag tag--cyan">MySQL</li>
-            <li class="tag tag--cyan">HTML5 / CSS3 / JS</li>
-            <li class="tag tag--cyan">Git / GitHub</li>
-            <li class="tag tag--cyan">LLMs Gemini</li>
-            <li class="tag tag--cyan">RAG</li>
-            <li class="tag tag--cyan" data-en="AI agents">Agentes IA</li>
-            <li class="tag">Power BI</li>
-            <li class="tag">Excel</li>
-            <li class="tag">SAP</li>
-          </ul>
-        </article>
-
-        <article class="card stack-card reveal">
-          <h3 class="card__title text-copper" data-en="Mining, HSEC &amp; Field">Minería, HSEC &amp; Terreno</h3>
-          <ul class="tags" aria-label="Minería, HSEC y terreno" data-en-aria-label="Mining, HSEC and field">
-            <li class="tag tag--copper">ISO 9001 / 14001 / 45001</li>
-            <li class="tag tag--copper">BHP BOS</li>
-            <li class="tag tag--copper" data-en="RC/DDH drilling">Sondajes AR/DDH</li>
-            <li class="tag tag--copper" data-en="Hydrometallurgy LX-SX-EW">Hidrometalurgia LX-SX-EW</li>
-            <li class="tag tag--copper" data-en="Drilling &amp; Blasting">Perforación y Tronadura</li>
-            <li class="tag">AutoCAD</li>
-            <li class="tag">Vulcan</li>
-            <li class="tag">Paradigme</li>
-          </ul>
-        </article>
-
         <!-- Formación académica -->
         <article class="card edu-card reveal">
           <h3 class="card__title" data-en="Academic background">Formación académica</h3>
           <ol class="edu-list">
-            <li>
+            <li data-cert="./static/certificados/cert-2025-titulo-ingenieria-minas-ua.pdf">
               <span class="edu-date" data-en="2018 - 2022 · Graduated 2025">2018 - 2022 · Titulado 2025</span>
               <strong data-en="Mining Engineering (Ingeniería de Ejecución en Minas) · Bachelor in Applied Engineering">Ingeniería de Ejecución en Minas · Licenciado en Ingeniería Aplicada</strong>
               <span data-en="University of Antofagasta">Universidad de Antofagasta</span>
               <!-- Logo institucional -->
               <img class="edu-logo" src="./static/img/logo-ua.png" alt="Logo Universidad de Antofagasta" data-en-alt="University of Antofagasta logo" width="160" height="160" loading="lazy" decoding="async">
             </li>
-            <li>
+            <li data-cert="./static/certificados/cert-2025-diplomado-hidrometalurgia.pdf">
               <span class="edu-date" data-en="2025 · BHP scholarship">2025 · Becado BHP</span>
               <strong data-en="Diploma in Hydrometallurgy">Diplomado en Hidrometalurgia</strong>
               <span>UCN · UA · BHP Minera Escondida</span>
@@ -850,8 +809,8 @@
         <article class="card license-card reveal">
           <h3 class="card__title" data-en="Licenses and credentials">Licencias y credenciales</h3>
           <ul class="license-list">
-            <li><span class="tag tag--copper" data-en="CAEX haul truck operator (ultra-class)">Operador de CAEX (alto tonelaje)</span><small>USACH · SIMIN XXI · 2022</small></li>
-            <li><span class="tag tag--copper" data-en="Explosives handler (open-pit and underground)">Manipulador de explosivos (rajo y subterránea)</span><small>Enaex · USACH · SIMIN XXI · 2022</small></li>
+            <li data-cert="./static/certificados/cert-2021-operador-caex-mecanicos-electricos.pdf"><span class="tag tag--copper" data-en="CAEX haul truck operator (ultra-class)">Operador de CAEX (alto tonelaje)</span><small>KH Capacitación · 2021</small></li>
+            <li data-cert="./static/certificados/cert-2022-manipulador-explosivos-simin.pdf"><span class="tag tag--copper" data-en="Explosives handler (open-pit and underground)">Manipulador de explosivos (rajo y subterránea)</span><small>KH Capacitación · Santa Inés · SIMIN · 2022</small></li>
             <li><span class="tag tag--copper" data-en="Electronic detonator programmer-calculator">Programador calculista de detonadores electrónicos</span><small>DGMN</small></li>
             <li><span class="tag tag--cyan" data-en="RPAS / drone operator">Operador RPAS / drones</span><small data-en="DGAC · Drone Academy Chile · 2022">DGAC · Academia de Drones Chile · 2022</small></li>
             <li><span class="tag" data-en="Driver's licenses Class B and D">Licencias de conducir Clase B y D</span><small data-en="Current">Vigentes</small></li>
@@ -865,41 +824,51 @@
           <ol class="cert-list">
             <li class="cert-year"><span class="cert-year__label">2026</span>
               <ul>
-                <li><strong data-en="Specialization in AI development">Especialización en desarrollo con Inteligencia Artificial</strong><span>Skillnest · Accenture Chile · CCHIA</span></li>
-                <li><strong>Desarrollo Full-Stack Python + IA Augmentation</strong><span>Skillnest · Nuevos Tesoros Minera Escondida</span></li>
+                <li class="cert-current"><span class="status-badge"><span class="status-badge__dot" aria-hidden="true"></span><span data-en="In progress">Cursando</span></span><strong data-en="Specialization in AI development">Especialización en desarrollo con Inteligencia Artificial</strong><span>Skillnest · Accenture Chile · CCHIA</span></li>
+                <li data-cert="./static/certificados/cert-2026-fullstack-python-ia.pdf"><strong data-en="Full-Stack Python Development + AI Augmentation">Desarrollo Full-Stack Python + IA Augmentation</strong><span>Skillnest · Nuevos Tesoros Minera Escondida BHP</span></li>
+                <li data-cert="./static/certificados/cert-2026-asistentes-codigo-llms.pdf"><strong data-en="Code Assistants and LLMs in Software Development">Asistentes de Código y LLMs en Desarrollo de Software</strong><span data-en="Skillnest · AI tools for developers">Skillnest · Herramientas de IA para programadores</span></li>
               </ul>
             </li>
             <li class="cert-year"><span class="cert-year__label">2025</span>
               <ul>
-                <li><strong data-en="Electricity and Industrial Automation, F and G types">Electricidad y Automatización Industrial, tipos F y G</strong><span>Nuevos Tesoros Minera Escondida</span></li>
-                <li><strong data-en="Digital Solutions for Mining">Soluciones Digitales para la Minería</strong><span>BHP · HEUMA · UCN · UA</span></li>
+                <li data-cert="./static/certificados/cert-2025-instalaciones-electricas-f-g.pdf"><strong data-en="Electrical installations, types F and G">Instalaciones eléctricas tipos F y G</strong><span>Talento Local · SENCE · Nuevos Tesoros Minera Escondida</span></li>
+                <li data-cert="./static/certificados/cert-2025-soluciones-digitales-mineria.pdf"><strong data-en="Digital Solutions for Mining">Soluciones Digitales para la Minería</strong><span>BHP · HEUMA · UCN · UA</span></li>
               </ul>
             </li>
             <li class="cert-year"><span class="cert-year__label">2024</span>
               <ul>
-                <li><strong data-en="Python for mine planning and open-pit drilling and blasting">Aplicación en Python para Planificación de minas y Perforación y tronaduras a cielo abierto</strong><span>Nube Minera</span></li>
-                <li><strong data-en="HEUMA Sessions">Sesiones HEUMA</strong><span>BHP · HEUMA · UCN · UA</span></li>
-                <li><strong data-en="Web and Front-End Development">Desarrollo Web y Front End</strong><span>Coding Dojo Latam · Minera Escondida BHP</span></li>
+                <li data-cert="./static/certificados/cert-2024-python-planificacion-minas.pdf"><strong data-en="Python applications for open-pit mine planning">Aplicaciones en Python para planificación de minas a cielo abierto</strong><span>Nube Minera</span></li>
+                <li data-cert="./static/certificados/cert-2024-python-perforacion-tronadura.pdf"><strong data-en="Python applications for rock drilling and blasting">Aplicaciones en Python para perforación y tronadura de rocas</strong><span>Nube Minera · Universidad Santo Tomás</span></li>
+                <li data-cert="./static/certificados/cert-2024-sesiones-heuma.pdf"><strong data-en="HEUMA Sessions 2024: bringing mining industry challenges closer">Sesiones HEUMA 2024: acercando los desafíos de la industria minera</strong><span>BHP · HEUMA · UCN · UA</span></li>
+                <li data-cert="./static/certificados/cert-2024-eficiencia-energetica.pdf"><strong data-en="Energy efficiency: an opportunity for sustainable development">Eficiencia energética: una oportunidad para el desarrollo sostenible</strong><span data-en="Chilean Energy Sustainability Agency · EUROCLIMA">Agencia de Sostenibilidad Energética · EUROCLIMA</span></li>
               </ul>
             </li>
             <li class="cert-year"><span class="cert-year__label">2023</span>
               <ul>
-                <li><strong data-en="Energy efficiency and climate change">Eficiencia energética y cambio climático</strong><span data-en="Chilean Energy Sustainability Agency">Agencia de Sostenibilidad Energética</span></li>
-                <li><strong data-en="Strengthening science-and-technology-based companies and ventures">Fortalecimiento para el desarrollo de empresas y emprendimientos de base científico-tecnológica</strong><span>Antofatek · UA</span></li>
-                <li><strong data-en="Training in science-and-technology-based ventures and companies (EBCT)">Formación en Emprendimientos y Empresas de Base Científico Tecnológica (EBCT)</strong><span>ACECyT · PCTUCN</span></li>
+                <li data-cert="./static/certificados/cert-2023-front-end-coding-dojo.pdf"><strong data-en="Front-End application development techniques">Técnicas de desarrollo de aplicaciones Front End</strong><span>Coding Dojo · SENCE · Minera Escondida BHP</span></li>
+                <li data-cert="./static/certificados/cert-2023-ebct-antofatek.pdf"><strong data-en="Strengthening science-and-technology-based companies and ventures">Fortalecimiento para el desarrollo de empresas y emprendimientos de base científico-tecnológica</strong><span>Antofatek · Quintil Valley · UA</span></li>
+                <li data-cert="./static/certificados/cert-2023-ebct-acecyt-pctucn.pdf"><strong data-en="Training in science-and-technology-based ventures and companies (EBCT)">Formación en Emprendimientos y Empresas de Base Científico Tecnológica (EBCT)</strong><span>ACECyT · PCTUCN</span></li>
+                <li data-cert="./static/certificados/cert-2023-politicas-publicas-innovacion-ua.pdf"><strong data-en="Training cycle in Public Policies for Innovation">Ciclo formativo en Políticas Públicas para la Innovación</strong><span data-en="University of Antofagasta">Universidad de Antofagasta</span></li>
+                <li data-cert="./static/certificados/cert-2023-comunicacion-era-digital.pdf"><strong data-en="Communication in the digital age">Comunicación en la era digital</strong><span>AIEP · SENCE · Fundación Telefónica Movistar</span></li>
+                <li data-cert="./static/certificados/cert-2023-ernc.pdf"><strong data-en="Non-conventional renewable energy (NCRE)">Energías Renovables No Convencionales (ERNC)</strong><span data-en="Suma+Energía · Antofagasta energy cluster">Suma+Energía · Clúster de energía de Antofagasta</span></li>
+                <li data-cert="./static/certificados/cert-2023-cambio-climatico.pdf"><strong data-en="Climate change: from thinking to action">Cambio climático: del pensamiento a la acción</strong><span data-en="Chilean Energy Sustainability Agency · EUROCLIMA">Agencia de Sostenibilidad Energética · EUROCLIMA</span></li>
               </ul>
             </li>
             <li class="cert-year"><span class="cert-year__label">2022</span>
               <ul>
-                <li><strong data-en="Integrated Management System implementer: ISO 9001, 14001, 45001">Implementador SIG Trinorma ISO 9001, 14001, 45001</strong><span>KH Capacitación</span></li>
-                <li><strong data-en="Explosives handler for open-pit and underground mines">Manipulador de explosivos de mina a rajo y subterránea</strong><span>Enaex · USACH · SIMIN XXI</span></li>
-                <li><strong data-en="Ultra-class haul truck (CAEX) operator">Operador de camión de extracción alto tonelaje CAEX</strong><span>USACH · SIMIN XXI</span></li>
+                <li data-cert="./static/certificados/cert-2022-sig-trinorma-iso.pdf"><strong data-en="Integrated Management System implementer: ISO 9001, 14001, 45001">Implementador SIG Trinorma ISO 9001, 14001, 45001</strong><span>KH Capacitación</span></li>
+                <li data-cert="./static/certificados/cert-2022-manipulador-explosivos-simin.pdf"><strong data-en="Explosives handler for underground mining">Manipulador de explosivos minería subterránea</strong><span>KH Capacitación · Santa Inés Ingeniería · SIMIN 2021</span></li>
+                <li data-cert="./static/certificados/cert-2022-rocas-reactivas-enaex.pdf"><strong data-en="Reactive Rocks Masterclass">Masterclass Rocas Reactivas</strong><span>Enaex Academy</span></li>
               </ul>
             </li>
             <li class="cert-year"><span class="cert-year__label">2021</span>
               <ul>
-                <li><strong data-en="Stress measurement techniques and planning of underground works">Técnicas de medición de esfuerzos y Planificación para construcción de obras subterráneas</strong><span>USACH · SIMIN XXI</span></li>
-                <li><strong data-en="Employability Skills Development">Desarrollo de Competencias para la Empleabilidad</strong><span>BHP · HEUMA · UCN · UA</span></li>
+                <li data-cert="./static/certificados/cert-2021-operador-caex-mecanicos-electricos.pdf"><strong data-en="Ultra-class haul truck operator, open pit (CAT 793F, 797F, 794 AC · Komatsu 830E, 930E, 980E)">Operador de camión de extracción alto tonelaje mina rajo (CAT 793F, 797F, 794 AC · Komatsu 830E, 930E, 980E)</strong><span data-en="KH Capacitación · 200 hours">KH Capacitación · 200 horas</span></li>
+                <li data-cert="./static/certificados/cert-2021-operador-caex-rajo-abierto.pdf"><strong data-en="Ultra-class haul truck operator, open-pit mine">Operador camión de extracción alto tonelaje mina rajo abierto</strong><span data-en="KH Capacitación · 150 hours">KH Capacitación · 150 horas</span></li>
+                <li data-cert="./static/certificados/cert-2021-constancia-manipulador-explosivos.pdf"><strong data-en="Qualifying record: explosives handling in underground mining">Constancia habilitante: manipulación de explosivos minería subterránea</strong><span>KH Capacitación</span></li>
+                <li data-cert="./static/certificados/cert-2021-planificacion-obras-subterraneas.pdf"><strong data-en="Integrated mine planning for underground construction works">Planificación minera integrada en la operación para la construcción de obras subterráneas</strong><span>USACH · SIMIN XXI</span></li>
+                <li data-cert="./static/certificados/cert-2021-mediciones-esfuerzos.pdf"><strong data-en="Introduction to stress measurement techniques">Introducción a las técnicas de mediciones de esfuerzos</strong><span>USACH · SIMIN XXI</span></li>
+                <li data-cert="./static/certificados/cert-2021-empleabilidad-heuma.pdf"><strong data-en="Employability Skills Development">Desarrollo de Competencias para la Empleabilidad</strong><span>BHP · HEUMA · UCN · UA</span></li>
                 <li><strong data-en="SIMIN XXI Mining Engineering Symposium">Simposium de ingeniería en minas SIMIN XXI</strong><span data-en="University of Santiago de Chile">Universidad de Santiago de Chile</span></li>
               </ul>
             </li>
@@ -941,8 +910,7 @@
     <section id="contacto" class="section container" aria-labelledby="contacto-title" data-spy>
       <div class="bento bento--contact">
         <article class="card card--contact reveal">
-          <p class="eyebrow" data-en="Let's talk">Hablemos</p>
-          <h2 id="contacto-title" class="contact__title" data-en="Is your team looking for someone who connects the mine site with data? <span class=&quot;text-copper&quot;>Let’s talk this week.</span>">¿Tu equipo busca a alguien que conecte la faena con los datos? <span class="text-copper">Conversemos esta semana.</span></h2>
+          <h2 id="contacto-title" class="contact__title" data-en="Is your team looking for someone who connects the mine site with data? <span class=&quot;text-copper&quot;>Let’s talk.</span>">¿Tu equipo busca a alguien que conecte la faena con los datos? <span class="text-copper">Conversemos.</span></h2>
           <p class="contact__intro" data-en="Based in Calama / Antofagasta, Chile · Available to work in Chile and abroad, on mine-site rosters and IT projects. Choose the channel that suits you.">Base en Calama / Antofagasta, Chile · Disponible para trabajar en Chile y en el extranjero, en turnos de faena y proyectos TI. Elige el canal que te acomode.</p>
 
           <!-- WhatsApp con mensaje prellenado: el texto va codificado en la URL (?text=...).
@@ -956,7 +924,7 @@
             </a>
             <a class="btn btn--secondary" href="mailto:sotelobuguenokenny@gmail.com?subject=Solicitud%20de%20CV%20-%20Kenny%20Bugue%C3%B1o%20Sotelo&amp;body=Hola%20Kenny%2C%20revis%C3%A9%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20recibir%20tu%20CV.%0A%0ANombre%3A%0AEmpresa%3A%0ACargo%20o%20vacante%3A%0A%0ASaludos." data-en-href="mailto:sotelobuguenokenny@gmail.com?subject=CV%20request%20-%20Kenny%20Bugue%C3%B1o%20Sotelo&amp;body=Hi%20Kenny%2C%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20receive%20your%20CV.%0A%0AName%3A%0ACompany%3A%0ARole%20or%20vacancy%3A%0A%0ABest%20regards.">
               <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-              <span data-en="Request CV (for recruiters)">Solicitar CV (reclutadores)</span>
+              <span data-en="Request CV">Solicitar CV</span>
             </a>
             <a class="btn btn--ghost" href="https://www.linkedin.com/in/klbs/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a class="btn btn--ghost" href="https://github.com/KennyLincoln" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -966,10 +934,15 @@
           <p class="copy-label" data-en="Or copy my email:">O copia mi correo:</p>
           <div class="copy-box">
             <a class="copy-box__email" href="mailto:sotelobuguenokenny@gmail.com">sotelobuguenokenny@gmail.com</a>
-            <button class="btn btn--small" type="button" id="copy-email" data-copy="sotelobuguenokenny@gmail.com" data-en="Copy">Copiar</button>
+            <button class="btn btn--small copy-btn" type="button" id="copy-email" data-copy="sotelobuguenokenny@gmail.com" data-feedback="copy-feedback" data-ok="copyOk" data-en="Copy">Copiar</button>
           </div>
           <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
-          <p class="contact__phone"><span data-en="WhatsApp / phone:">WhatsApp / teléfono:</span> <span class="mono">+56 9 4772 2538</span></p>
+          <p class="copy-label" data-en="Or copy my WhatsApp / phone:">O copia mi WhatsApp / teléfono:</p>
+          <div class="copy-box">
+            <a class="copy-box__email" href="https://wa.me/56947722538" target="_blank" rel="noopener noreferrer">+56 9 4772 2538</a>
+            <button class="btn btn--small copy-btn" type="button" id="copy-phone" data-copy="+56947722538" data-feedback="copy-feedback-phone" data-ok="copyPhoneOk" data-en="Copy">Copiar</button>
+          </div>
+          <p class="copy-feedback" id="copy-feedback-phone" role="status" aria-live="polite"></p>
         </article>
 
         <!-- Formulario estático validado con HTML5 + JS.

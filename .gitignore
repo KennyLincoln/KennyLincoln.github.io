@@ -10,6 +10,8 @@ __pycache__/
 docs/
 static/docs/
 *.pdf
+# Excepción: solo se publican las copias limpias cert-*.pdf (sin RUT). Tus originales quedan privados.
+!static/certificados/cert-*.pdf
 
 # Fotos originales sin optimizar (pesadas): el sitio usa las versiones .jpg optimizadas
 *.HEIC
