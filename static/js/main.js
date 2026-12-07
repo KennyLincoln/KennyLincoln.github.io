@@ -295,10 +295,12 @@ function initCopyEmail() {
 
 /* ---------------------------------------------------------------
    3b. CERTIFICADOS EN PDF
-   Cada <li data-cert="./static/certificados/archivo.pdf"> se vuelve
-   clickeable SOLO si ese PDF existe (se comprueba con una petición HEAD).
-   Así, si aún no subes un certificado, no aparece un enlace roto.
-   El PDF se abre en una pestaña nueva: funciona en PC, tablet y celular.
+   Cada <li data-cert="./static/certificados/archivo.pdf"> convierte su
+   NOMBRE (el <strong> o la etiqueta .tag) en un enlace al PDF, SOLO si
+   ese PDF existe (se comprueba con una petición HEAD). Así no hay enlaces
+   rotos. El PDF se abre en una pestaña nueva: funciona en PC, tablet y celular.
+   Nota: se envuelve el elemento completo (no su texto) para que el
+   cambio de idioma ES/EN no borre el enlace.
    --------------------------------------------------------------- */
 function initCertificates() {
   const items = document.querySelectorAll('[data-cert]');
@@ -318,16 +320,17 @@ function initCertificates() {
     const url = item.dataset.cert;
     if (!(await exists(url))) return;
 
-    const title = (item.querySelector('strong, .tag') || item).textContent.trim();
+    const title = item.querySelector(':scope > strong, :scope > .tag');
+    if (!title) return;
     const link = document.createElement('a');
-    link.className = 'cert-open';
+    link.className = 'cert-link';
     link.href = url;
     link.target = '_blank';
     link.rel = 'noopener';
-    link.setAttribute('aria-label', `${t('certView')}: ${title}`);
-    link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>PDF';
+    link.title = t('certView');
+    title.replaceWith(link);
+    link.appendChild(title);
     item.classList.add('has-cert');
-    item.appendChild(link);
   });
 }
 

@@ -1374,41 +1374,91 @@ body.modal-open { overflow: hidden; }
 /* Proyecto confidencial: evita que el texto de respaldo se superponga a "Vista confidencial" */
 :has(> .wip-overlay) > .media-fallback span { display: none; }
 
-/* ---------- 32. Certificado "Cursando" destacado ---------- */
-.cert-current {
-  gap: 0.3rem;
-  padding: 0.6rem 0.75rem;
-  margin-left: -0.75rem;
-  border-radius: var(--radius-sm);
-  background: rgba(249, 115, 22, 0.08);
-  border: 1px solid rgba(249, 115, 22, 0.45);
-}
-.cert-current .status-badge { align-self: flex-start; }
-.section-light .cert-current { background: #FFF7ED; border-color: #FDBA74; }
-
-/* ---------- 33. Certificados en PDF (se activan solo si el archivo existe) ---------- */
-.has-cert { position: relative; cursor: pointer; }
-.cert-open {
-  align-self: flex-start;
+/* ---------- 32. Certificado "Cursando" (solo texto, sin recuadro) ---------- */
+.cert-status {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  margin-top: 0.3rem;
-  padding: 0.15rem 0.55rem;
+  gap: 0.35rem;
+  margin: 0.1rem 0 0.15rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--accent-cyan);
-  border: 1px solid rgba(6, 182, 212, 0.45);
-  border-radius: 999px;
-  transition: background 0.2s ease, color 0.2s ease;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--attract);
 }
-.cert-open svg { width: 0.9rem; height: 0.9rem; }
-/* Toda la fila es clickeable: el enlace se "estira" sobre el elemento */
-.cert-open::after { content: ""; position: absolute; inset: 0; }
-.has-cert:hover .cert-open,
-.cert-open:focus-visible { background: var(--accent-cyan); color: #0B1120; }
-.has-cert:hover strong,
-.has-cert:hover .tag { text-decoration: underline; text-underline-offset: 3px; }
-.section-light .cert-open { color: var(--cyan-ink); border-color: #67E8F9; }
-.section-light .has-cert:hover .cert-open { background: var(--cyan-ink); color: #fff; }
+.section-light .cert-status { color: #C2410C; }
+.in-progress { font-style: normal; font-weight: 700; color: #C2410C; }
+.license-request { color: var(--cyan-ink); text-decoration: underline dotted; text-underline-offset: 3px; }
+.license-request:hover { color: var(--accent-cyan); }
+
+/* ---------- 33. Certificados en PDF: el NOMBRE es el enlace ----------
+   Sin botón: subrayado punteado (también visible en celular, donde no hay
+   "hover") y, al pasar el cursor, el nombre se ilumina en cian. */
+.cert-link {
+  position: relative;
+  display: inline;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+.cert-link strong {
+  text-decoration: underline dotted rgba(6, 182, 212, 0.65);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+.cert-link:hover strong,
+.cert-link:focus-visible strong {
+  background: rgba(6, 182, 212, 0.12);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.12);
+  border-radius: 3px;
+  color: var(--accent-cyan);
+  text-decoration-color: var(--accent-cyan);
+  text-shadow: 0 0 14px rgba(6, 182, 212, 0.55);
+}
+.cert-link:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
+/* Etiquetas de licencias (.tag): brillo en el borde */
+.cert-link .tag { cursor: pointer; transition: box-shadow 0.2s ease, transform 0.2s ease; }
+.cert-link:hover .tag,
+.cert-link:focus-visible .tag { box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.55), 0 0 18px rgba(6, 182, 212, 0.45); transform: translateY(-1px); }
+.has-cert { cursor: default; }
+.section-light .cert-link:hover strong,
+.section-light .cert-link:focus-visible strong { color: var(--cyan-ink); text-shadow: 0 0 12px rgba(6, 182, 212, 0.35); }
+.section-light .cert-link strong { text-decoration-color: rgba(14, 116, 144, 0.55); }
+.license-list .cert-link { display: inline-flex; max-width: 100%; }
+.cert-link strong { transition: color 0.2s ease, text-shadow 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .cert-link strong, .cert-link .tag { transition: none; }
+}
+
+/* ---------- 34. Frase "Crecer en equipo" ---------- */
+.edu-photos__quote {
+  position: relative;
+  margin: 0.25rem 0 1.4rem;
+  padding: 1.1rem 1.25rem 1.1rem 3.2rem;
+  border-left: 4px solid var(--accent-copper);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: linear-gradient(90deg, rgba(249, 115, 22, 0.12), rgba(249, 115, 22, 0));
+}
+.edu-photos__quote::before {
+  content: "“";
+  position: absolute;
+  left: 0.7rem;
+  top: -0.35rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 4.2rem;
+  line-height: 1;
+  color: var(--accent-copper);
+  opacity: 0.85;
+}
+.edu-photos__quote p {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.05rem + 0.8vw, 1.6rem);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--copper-ink);
+}
