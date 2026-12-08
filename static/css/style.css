@@ -1476,3 +1476,21 @@ body.modal-open { overflow: hidden; }
   .edu-photos__quote p { width: 100%; }
   .edu-photos__quote p { border-radius: var(--radius-sm); padding: 0.6rem 0.9rem; }
 }
+
+/* ---------- 35. Aviso "Datos confidenciales" en tarjetas de proyecto ---------- */
+.project__confidential {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.2rem 0 0.9rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #92400E;
+  background: #FFFBEB;
+  border: 1px dashed #FCD34D;
+  border-radius: var(--radius-sm);
+}
+.project__confidential a { color: var(--cyan-ink); text-decoration: underline; text-underline-offset: 3px; }
+.project__confidential a:hover { color: var(--accent-cyan); }
