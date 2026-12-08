@@ -1,96 +1,109 @@
 # Portafolio 2026 · Kenny Lincoln Bugueño Sotelo
 
 **Ingeniero de Ejecución en Minas | Desarrollador Full-Stack Python & IA**
-Calama / Antofagasta, Chile · [LinkedIn](https://www.linkedin.com/in/klbs/) · [GitHub](https://github.com/KennyLincoln)
+Calama / Antofagasta, Chile · Disponible para trabajar en Chile y el extranjero
 
-Portafolio web con diseño **Bento Grid Industrial Tech** (oscuro, acentos cobre y cian) que une mi experiencia en operaciones mineras con desarrollo de software e IA generativa.
+🌐 **Sitio:** https://kennylincoln.github.io · [LinkedIn](https://www.linkedin.com/in/klbs/) · [GitHub](https://github.com/KennyLincoln)
 
-## Impacto en cifras
+Portafolio web bilingüe (ES / EN) con diseño **Bento Grid industrial**: oscuro, con acentos cobre, cian y ámbar. Une mi experiencia en faenas mineras con el desarrollo de software e IA generativa. Funciona en computador, tablet y celular, sin servidor (GitHub Pages).
+
+---
+
+## 📊 Impacto en cifras
 
 | Métrica | Contexto |
 | :--- | :--- |
-| **80** personas lideradas | Parada de planta, Codelco División Ministro Hales |
-| **+96%** trazabilidad | Sistema de calidad ISO 9001:2015, Enaex EMTS · Codelco Gabriela Mistral |
-| **36 HH → 1-3 HH** por ciclo QA/QC | Automatización del flujo de datos mina ↔ área técnica |
-| **100%** trazabilidad de muestras | Planta piloto Jameson Cell, Minera Escondida BHP |
-| **0** incidentes CTP | Gestión HSEC bajo ISO 9001, 14001 y 45001 |
-| **+120** pruebas automatizadas | Asistente IA con RAG y API, ONG de agua potable |
+| **+96 %** trazabilidad | Sistema de calidad ISO 9001:2015 · Enaex EMTS · Codelco División Gabriela Mistral |
+| **36 HH → 1-3 HH** por ciclo QA/QC | Flujo de datos automatizado mina ↔ área técnica |
+| **80-100** personas lideradas (aprox.) | Paradas de planta y faenas mineras |
+| **0 CTP** | Incidentes con tiempo perdido · gestión HSEC bajo ISO 9001, 14001 y 45001 |
+| **100 %** trazabilidad de muestras | Planta piloto Jameson Cell · Minera Escondida BHP |
+| **+120** pruebas automatizadas | Asistente IA con RAG y API · ONG de agua potable |
 
-## Casos de impacto (Desafío → Aporte técnico → Impacto medible)
+## 🛠️ Casos de impacto (Desafío → Aporte técnico → Impacto medible)
 
-- **Asistente IA para ONG de agua potable (2026)**: Python, LLMs Gemini, RAG y agentes. **+120 pruebas automatizadas.**
-- **Trazabilidad Sondajes AR-DDH · Marimaca Copper (2026)** · Copacoyo SpA: flujo de muestras AR/DDH con controles digitales, checklists y reportes técnicos. **9 meses de campaña.**
-- **Automatización QA/QC ISO 9001 · Enaex / Codelco (2022)**: sistema de calidad ISO 9001:2015 y flujo de datos automatizado. **36 HH → 1-3 HH por ciclo · +96% trazabilidad.**
-- **HACKAMINE · Minería 4.0 BHP (2025)** · Fundación Chile: **3 desafíos reales de BHP** (relaves, comunicación radial mina, logística de cobre).
+Ordenados del más reciente al más antiguo. Cada tarjeta abre un detalle con foto, aporte y herramientas.
 
-### Fotos de los casos (`static/img/`, 16:9, 1280×720)
+| Año | Caso | Organización | Estado |
+| :--- | :--- | :--- | :--- |
+| 2026 | **Asistente IA para ONG de Agua Potable**: Python, LLMs Gemini, RAG y agentes · +120 pruebas | Skillnest · Accenture · CCHIA | 🟡 En desarrollo (vista confidencial) |
+| 2026 | **Trazabilidad Sondajes AR-DDH**: controles digitales, checklists y reportes · 9 meses de campaña | Marimaca Copper · Copacoyo SpA | ✅ |
+| 2025 | **HACKAMINE · Minería 4.0**: 3 desafíos reales de BHP | BHP · Consorcio HEUMA · Fundación Chile | 🔒 Detalles confidenciales |
+| 2025 | **Soluciones Digitales para la Minería**: electivo con evaluación formato Hackamine | BHP · Consorcio HEUMA (UA · UCN) | ✅ |
+| 2023 | **Switch ON · Lavado Sustentable de Maquinaria**: aguas grises + energías renovables | Emprendimiento EBCT (Antofatek · ACECyT) | ✅ |
+| 2022 | **Automatización QA/QC ISO 9001**: 36 HH → 1-3 HH por ciclo · +96 % trazabilidad | Enaex EMTS · Codelco DGM | ✅ |
 
-`proyecto-waterislife.jpg` · `proyecto-marimaca-sondajes.jpg` · `proyecto-qaqc-enaex.jpg` · `proyecto-hackamine-bhp.jpg`
+## 🎓 Formación, licencias y certificaciones
 
-Mientras falte una foto, la tarjeta muestra un gradiente técnico con ícono. Para activarla, en `index.html` cambia `data-src=` por `src=` en el `<img>` de ese caso.
+- **Formación académica:** Ingeniería de Ejecución en Minas (Universidad de Antofagasta, titulado 2025) y Diplomado en Hidrometalurgia (UCN · Consorcio HEUMA, 145 horas).
+- **Certificaciones 2021-2026:** 24 certificaciones con su **nombre exacto, institución y horas**, tal como aparecen en cada documento. La Especialización en IA aparece como **Cursando**.
+- **Licencias y credenciales:** CAEX, manipulador de explosivos, RPAS / drones, detonadores electrónicos (en proceso) e inglés B2 (en proceso). Las licencias de conducir B y D se entregan **a solicitud**.
+- **Certificados en PDF:** el **nombre** de cada certificado es el enlace. Tiene subrayado punteado, se ilumina al pasar el cursor y abre el PDF en una pestaña nueva.
 
-## Tecnología
+## 🔒 Privacidad y confidencialidad
 
-- **Frontend:** HTML5 semántico, CSS3 (variables, Grid, Flexbox, Mobile-First) y JavaScript Vanilla.
-- **Interacciones:** badge "Disponible" con pulso, modal `<dialog>` "Ver detalle del caso", WhatsApp con mensaje prellenado, menú sticky con scrollspy, línea de tiempo "Avance de Perforación" animada con el scroll, filtro de experiencia por categoría, descarga del CV, copiar email al portapapeles, validación del formulario y animaciones con `IntersectionObserver`.
-- **Diseño híbrido Dark + Crisp White:** Hero, KPIs, Trayectoria y Contacto en oscuro; Proyectos y Formación en blanco con contraste WCAG AA.
-- **Open Graph** listo para compartir en LinkedIn.
-- **Sin dependencias pesadas** y sin claves ni secretos en el cliente.
+| Qué | Cómo se protege |
+| :--- | :--- |
+| **CV** | No se publica. El botón **"Solicitar CV"** abre un correo prellenado y yo decido a quién lo envío. |
+| **Licencias de conducir** | No se publican. Se solicitan por correo, igual que el CV. |
+| **RUT / RUN en certificados** | Los PDF publicados (`cert-*.pdf`) son **copias limpias**: el RUT/RUN (mío y de terceros) está tapado en negro y sin texto oculto. |
+| **Certificados originales** | Se quedan solo en mi computador. `.gitignore` los bloquea y solo se suben los `cert-*.pdf`. |
+| **Memoria de título y documentos** | Las carpetas `docs/` y `static/docs/` nunca se suben. |
+| **HACKAMINE** | Se muestran solo los nombres de los desafíos; los detalles son confidenciales. |
+| **Asistente IA** | Proyecto en desarrollo: la imagen se muestra difuminada y sin capturas hasta finalizar. |
+| **Repositorios de proyectos** | Memoria Enaex, Switch ON y el Asistente IA tienen repos **vitrina** (solo README). El código y los documentos se muestran en una reunión. |
+| **Secretos** | Cero API keys, contraseñas o credenciales en el código. |
+| **Visitas** | GoatCounter: contador sin cookies (pendiente de activar). |
 
-## Estructura
+## ⚙️ Tecnología
+
+- **Frontend:** HTML5 semántico, CSS3 (variables, Grid, Flexbox, Mobile-First) y JavaScript Vanilla, sin librerías externas.
+- **Interacciones:** modal `<dialog>` con el detalle de cada caso, carrusel "En terreno" (flechas, puntos y teclado), línea de tiempo animada con competencias por cargo, filtro de experiencia, scrollspy, copiar correo y WhatsApp al portapapeles, WhatsApp con mensaje prellenado y animaciones con `IntersectionObserver`.
+- **Idiomas:** botón **ES / EN** sin recargar. El texto en inglés va en `data-en="..."` y los mensajes de JavaScript en `MESSAGES` (`static/js/main.js`). Para compartir en inglés: `https://kennylincoln.github.io/?lang=en`.
+- **Certificados:** `main.js` solo convierte un nombre en enlace si su PDF existe (petición `HEAD`), así nunca hay enlaces rotos.
+- **Accesibilidad:** contraste WCAG AA, foco visible y respeto de `prefers-reduced-motion`.
+- **LinkedIn:** etiquetas Open Graph con imagen 1200×630 (`og-kenny.jpg`).
+- **Caché:** `style.css?v=N` y `main.js?v=N`. Al cambiar CSS o JS se sube el número para que el navegador cargue la versión nueva.
+
+## 📁 Estructura
 
 ```
-├── index.html          # Página principal (raíz para GitHub Pages)
+├── index.html              # Página principal (raíz de GitHub Pages)
+├── .nojekyll               # Publica los archivos tal cual (sin Jekyll)
+├── .gitignore              # Bloquea CV, docs/, PDFs originales, fotos crudas y secretos
 ├── static/
-│   ├── css/style.css   # Variables, reset y Bento Grid Mobile-First
-│   ├── js/main.js      # Scrollspy, línea de tiempo, filtros, copiar email, formulario
-│   ├── docs/           # CV_Kenny_Bugueno_Sotelo_2026.pdf (botón Descargar CV)
-│   └── img/            # Fotos optimizadas para web + og-kenny.jpg (vista previa LinkedIn 1200x630)
+│   ├── css/style.css       # Variables, Bento Grid y componentes (Mobile-First)
+│   ├── js/main.js          # Idioma, modal, carrusel, certificados, formulario, etc.
+│   ├── img/                # Fotos optimizadas, logos UA/UCN/HEUMA y og-kenny.jpg
+│   └── certificados/       # Solo se publican las copias limpias cert-AAAA-nombre.pdf
+│       └── LEEME.md        # Cómo agregar un certificado nuevo
 └── README.md
 ```
 
-## Ver en local
+## 🏷️ Versiones
+
+- **v1.0** (etiqueta git): versión 1 definitiva, la que está publicada.
+- **v2** (rama): nuevos cambios en preparación. No se publica hasta unirla a `main`.
+
+```bash
+git switch v2          # trabajar en la versión 2
+git switch main        # volver a la versión publicada
+```
+
+## 💻 Ver en local
 
 ```bash
 python -m http.server 8000
 # Abrir http://localhost:8000
 ```
 
-## Hoja de ruta
+## 🗺️ Hoja de ruta
 
-- [x] **Fase 1:** sitio estático publicado en GitHub Pages.
-- [ ] **Fase 2:** migración a Flask MVC (`flask_app/templates`, `static`, `controllers`, `models`) con MySQL, consultas parametrizadas y formulario de contacto vía `fetch()`.
+- [x] **Fase 1:** sitio estático publicado en GitHub Pages (v1.0).
+- [ ] **Versión 2:** mejoras en la rama `v2`.
+- [ ] **Fase 2:** migración a Flask MVC con MySQL, consultas parametrizadas, `.env` para credenciales y formulario de contacto vía `fetch()`.
 - [ ] **Fase 3:** despliegue en AWS EC2 con Gunicorn y Nginx.
 
-## Idiomas (Español / English)
+---
 
-- El botón **ES / EN** de la cabecera cambia todo el sitio sin recargar.
-- En `index.html` el texto en español va normal y la traducción en `data-en="..."`
-  (atributos: `data-en-alt`, `data-en-placeholder`, `data-en-aria-label`, `data-en-href`).
-- Los mensajes que genera JavaScript están en el diccionario `MESSAGES` de `static/js/main.js`.
-- La elección se guarda en el navegador. Para compartir directo en inglés: `.../?lang=en`.
-
-## Fotos de proyectos pendientes
-
-Cuando tengas la foto, guárdala con este nombre en `static/img/` y en `index.html`
-cambia `data-src` por `src` en la línea de ese proyecto:
-
-- `proyecto-waterislife.jpg`
-
-## Privacidad del CV
-
-- El sitio **no publica** el PDF del CV. Los botones "Solicitar CV" abren un correo prellenado
-  para que el reclutador lo pida, y tú decides a quién enviarlo.
-- `.gitignore` excluye `docs/`, `static/docs/` y todos los `.pdf`, para que no se suban a GitHub por error.
-
-## Contador de visitas (GoatCounter, gratis y sin cookies)
-
-1. Crea tu cuenta en https://www.goatcounter.com y elige un código (ej: `kennylincoln`).
-2. En Settings, activa **"Allow adding visitor counts on your website"**.
-3. En `index.html`, escribe tu código en `<meta name="goatcounter" content="kennylincoln">`.
-4. El contador aparece en el pie de página solo en el sitio publicado (no cuenta tus pruebas en localhost).
-
-## Proyecto "En desarrollo" (WATERisLIFE)
-
-Cuando termine el curso: guarda `static/img/proyecto-waterislife.jpg`, cambia `data-src` por `src`
-y quita la clase `project--wip`, el bloque `.wip-overlay` y la etiqueta `.status-badge`.
+¿Conversamos? Escríbeme por [LinkedIn](https://www.linkedin.com/in/klbs/) o desde el botón de WhatsApp del [sitio](https://kennylincoln.github.io).
