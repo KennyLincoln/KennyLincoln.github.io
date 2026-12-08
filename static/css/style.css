@@ -1029,7 +1029,8 @@ body.modal-open { overflow: hidden; }
 
 /* ---------- 24. Contador de visitas (discreto) ---------- */
 .visit-counter { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; font-family: var(--font-mono); font-size: 0.75rem; opacity: 0.8; }
-.visit-counter[hidden] { display: none; }
+.visit-counter[hidden],
+.visit-counter.is-hidden { display: none !important; }   /* nunca muestra "visitas" sin número */
 .visit-counter svg { width: 0.95rem; height: 0.95rem; }
 .visit-counter__num { color: var(--accent-copper); font-weight: 700; }
 
@@ -1494,3 +1495,21 @@ body.modal-open { overflow: hidden; }
 }
 .project__confidential a { color: var(--cyan-ink); text-decoration: underline; text-underline-offset: 3px; }
 .project__confidential a:hover { color: var(--accent-cyan); }
+
+/* 36. Formulario: nota bajo el botón (Fase 1: se envía con el correo del visitante) */
+.form__hint { margin: 0.4rem 0 0; font-size: 0.8rem; color: var(--text-muted); text-align: center; }
+
+/* ===== v18 · Tarjetas de casos más livianas + botón único del formulario ===== */
+/* Etiquetas del stack visibles en la tarjeta (antes solo estaban en el modal) */
+.project__tags { margin: 0; padding: 0; }
+.project__tags .tag { white-space: nowrap; }
+/* Desafío y Aporte en la tarjeta: textos cortos, una línea en escritorio */
+.project .case dd { overflow-wrap: anywhere; }
+/* En el modal, las etiquetas copiadas quedan bajo "Stack usado / Enfoque" */
+.case-modal__detail .project__tags { margin-top: 0.4rem; }
+
+/* Botón único "Enviar mensaje →" con estado "Abriendo tu correo…" */
+.form__submit-busy { display: none; }
+.form__submit.is-sending .form__submit-idle { display: none; }
+.form__submit.is-sending .form__submit-busy { display: inline; }
+.form__submit:disabled { opacity: 0.75; cursor: progress; }

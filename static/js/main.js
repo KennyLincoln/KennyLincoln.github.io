@@ -406,17 +406,23 @@ function initContactForm() {
     }
 
     const data = Object.fromEntries(new FormData(form));
+    const submitBtn = form.querySelector('[type="submit"]');
 
     // TODO Fase 2: conectar con fetch() a Flask POST /contacto, por ejemplo:
     // const res = await fetch('/contacto', { method: 'POST', body: new FormData(form) });
     // const json = await res.json();   // el controlador responde con jsonify()
 
-    if (data.abrir_correo) {
-      const subject = encodeURIComponent(`[Portafolio] ${data.asunto} - ${data.nombre}`);
-      const body = encodeURIComponent(`${data.mensaje}\n\n${data.nombre}\n${data.email}`);
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    }
+    // Fase 1 (sitio estático): el mensaje se envía abriendo el correo del visitante
+    const subject = encodeURIComponent(`[Portafolio] ${data.asunto} - ${data.nombre}`);
+    const body = encodeURIComponent(`${data.mensaje}\n\n${data.nombre}\n${data.email}`);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
 
+    // Feedback visual: el botón muestra "Abriendo tu correo…" unos segundos
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.classList.add('is-sending');
+      setTimeout(() => { submitBtn.disabled = false; submitBtn.classList.remove('is-sending'); }, 2500);
+    }
     setStatus(t('formThanks', { name: data.nombre.split(' ')[0] }), 'success');
     form.reset();
     fields.forEach((f) => f.classList.remove('is-valid'));
@@ -526,12 +532,19 @@ function initCaseModal() {
     const year = card.querySelector('.project__year');
     slots.org.textContent = [org && org.textContent, year && year.textContent].filter(Boolean).join(' · ');
     slots.title.textContent = card.querySelector('.project__title').textContent;
-    slots.caseBox.replaceChildren(card.querySelector('.case').cloneNode(true));
-
+    // Desafío / Aporte / Impacto: en el modal va la versión COMPLETA (.case--full);
+    // la tarjeta solo muestra la versión corta. Si no existe, usa la corta.
     const detail = card.querySelector('.project__detail');
+    const fullCase = detail && detail.querySelector('.case--full');
+    slots.caseBox.replaceChildren((fullCase || card.querySelector('.case')).cloneNode(true));
+
     if (detail) {
       const copy = detail.cloneNode(true);
       copy.hidden = false;
+      copy.querySelector('.case--full')?.remove();   // ya se muestra arriba
+      // Las etiquetas del stack viven en la tarjeta: se copian bajo "Stack usado / Enfoque"
+      const tags = card.querySelector('.project__tags');
+      if (tags) copy.appendChild(tags.cloneNode(true));
       slots.detail.replaceChildren(copy);
     } else {
       slots.detail.replaceChildren();
@@ -602,7 +615,7 @@ const MESSAGES = {
     msgShort: 'El mensaje debe tener al menos 10 caracteres.',
     msgLong: 'El mensaje no puede superar 1000 caracteres.',
     formErrors: 'Revisa los campos marcados en rojo.',
-    formThanks: '¡Gracias, {name}! Tu mensaje está listo. Te responderé pronto.',
+    formThanks: '¡Gracias, {name}! Se abrió tu correo con el mensaje listo: presiona Enviar y te responderé pronto.',
   },
   en: {
     pageTitle: 'Kenny Bugueño Sotelo | Mining Engineer · Full-Stack Python & AI',
@@ -622,7 +635,7 @@ const MESSAGES = {
     msgShort: 'Message must be at least 10 characters long.',
     msgLong: 'Message cannot exceed 1000 characters.',
     formErrors: 'Please check the fields marked in red.',
-    formThanks: 'Thank you, {name}! Your message is ready. I will reply soon.',
+    formThanks: 'Thank you, {name}! Your email app opened with the message ready: press Send and I will reply soon.',
   },
 };
 
@@ -727,17 +740,26 @@ function initVisitCounter() {
   script.async = true;
   script.src = 'https://gc.zgo.at/count.js';
   script.dataset.goatcounter = `${base}/count`;
+  script.onerror = () => script.remove();   // bloqueado: se retira sin afectar la página
   document.head.appendChild(script);
 
-  // 2) Muestra el total del sitio (GoatCounter lo actualiza cada pocas horas)
-  fetch(`${base}/counter/TOTAL.json`)
-    .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
-    .then((data) => {
-      if (!data || !data.count) return;
-      num.textContent = data.count;
+  // 2) Muestra el total del sitio (GoatCounter lo actualiza cada pocas horas).
+  //    El contador queda OCULTO (.is-hidden + hidden) salvo que llegue un entero > 0.
+  //    try/catch silencioso: si un bloqueador lo impide, no aparece ni "visitas" ni errores.
+  (async () => {
+    try {
+      const res = await fetch(`${base}/counter/TOTAL.json`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const total = Number(String(data && data.count).replace(/[^0-9]/g, ''));
+      if (!Number.isInteger(total) || total <= 0) return;
+      num.textContent = total.toLocaleString(document.documentElement.lang === 'en' ? 'en-US' : 'es-CL');
       box.hidden = false;
-    })
-    .catch(() => { /* si falla, el contador simplemente no aparece */ });
+      box.classList.remove('is-hidden');
+    } catch {
+      /* bloqueado o sin red: el contador sigue oculto */
+    }
+  })();
 }
 
 /* ---------------------------------------------------------------

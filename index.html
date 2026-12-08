@@ -50,9 +50,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 
-  <link rel="stylesheet" href="./static/css/style.css?v=16">  <!-- ?v= sube el número en cada cambio de CSS/JS para que el navegador no use la versión vieja -->
+  <link rel="stylesheet" href="./static/css/style.css?v=18">  <!-- ?v= sube el número en cada cambio de CSS/JS para que el navegador no use la versión vieja -->
   <!-- defer: el JS se ejecuta cuando el HTML ya está listo, sin bloquear el render -->
-  <script src="./static/js/main.js?v=16" defer></script>
+  <script src="./static/js/main.js?v=18" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
@@ -195,7 +195,8 @@
              FOTO PENDIENTE: el <img> usa data-src (no se descarga, así no hay
              error 404 en consola). Cuando guardes la foto en static/img/,
              cambia data-src="..." por src="..." en esa línea y listo.
-           - .project__detail (oculto): lo que se muestra en el modal
+           - .case (corta) + .project__tags: lo único visible en la tarjeta
+           - .project__detail (oculto): lo que se muestra en el modal (incluye .case--full con el texto largo)
              "Ver detalle del caso" (main.js lo copia al <dialog>).
          ========================================================= -->
     <section id="proyectos" class="section section-light" aria-labelledby="proyectos-title" data-spy>
@@ -229,14 +230,29 @@
               <span class="status-badge"><span class="status-badge__dot" aria-hidden="true"></span><span data-en="In progress">En desarrollo</span></span>
               <span class="project__year">2026</span>
             </div>
-            <h3 class="project__title" data-en="AI Assistant for a Drinking Water NGO">Asistente IA para ONG de Agua Potable</h3>
+            <h3 class="project__title" data-en="AI Assistant for an NGO">Asistente IA para ONG</h3>
             <p class="project__org">Skillnest · Accenture · CCHIA</p>
+            <!-- Versión corta (tarjeta). El texto completo está en .case--full dentro de .project__detail (modal) -->
             <dl class="case">
-              <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Help a non-profit that brings clean water to vulnerable communities with a production-grade generative AI assistant, answering from its own information.">Apoyar a una ONG que lleva agua potable a comunidades vulnerables con un asistente de IA generativa de nivel producción, que responde con su propia información.</dd></div>
-              <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="Developing it in Python with Gemini LLMs, RAG and agents, on a modular architecture versioned in Git/GitHub.">Desarrollando en Python con LLMs Gemini, RAG y agentes, sobre una arquitectura modular versionada en Git/GitHub.</dd></div>
+              <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Reliable answers from the NGO's own data">Respuestas confiables desde los datos de la ONG</dd></div>
+              <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="Python + Gemini with RAG and agents">Python + Gemini con RAG y agentes</dd></div>
               <div class="case__row case__row--impact"><dt data-en="Measurable impact">Impacto medible</dt><dd data-en="+120 automated tests">+120 pruebas automatizadas</dd></div>
             </dl>
+            <ul class="tags tags--sm project__tags">
+              <li class="tag tag--cyan">Python</li>
+              <li class="tag tag--cyan">Gemini</li>
+              <li class="tag tag--cyan">RAG</li>
+              <li class="tag tag--cyan" data-en="AI agents">Agentes IA</li>
+              <li class="tag tag--cyan">API</li>
+              <li class="tag">Git / GitHub</li>
+              <li class="tag" data-en="Modular architecture">Arquitectura modular</li>
+            </ul>
             <div class="project__detail" hidden>
+              <dl class="case case--full">
+                <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Design and implement a generative AI assistant to support an NGO dedicated to providing access to drinking water in vulnerable communities, able to deliver accurate, reliable and contextualized answers based on the organization&#39;s own information and documentation.">Diseñar e implementar un asistente de inteligencia artificial generativa para apoyar a una ONG dedicada a facilitar el acceso al agua potable en comunidades vulnerables, capaz de entregar respuestas precisas, confiables y contextualizadas a partir de la información y documentación propia de la organización.</dd></div>
+                <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="Develop a technology solution using Python, Gemini large language models (LLMs), a RAG (Retrieval-Augmented Generation) architecture and AI agents, on a modular, scalable architecture versioned with Git/GitHub, ensuring the system&#39;s traceability, maintainability and continuous evolution.">Desarrollar una solución tecnológica utilizando Python, modelos de lenguaje (LLMs) de Gemini, arquitectura RAG (Retrieval-Augmented Generation) y agentes de IA, bajo una arquitectura modular, escalable y versionada mediante Git/GitHub, asegurando la trazabilidad, mantenibilidad y evolución continua del sistema.</dd></div>
+                <div class="case__row case__row--impact"><dt data-en="Measurable impact">Impacto medible</dt><dd data-en="+120 automated tests">+120 pruebas automatizadas</dd></div>
+              </dl>
               <ul class="detail-list">
                 <li data-en="Generative AI assistant with Gemini LLMs, retrieval-augmented generation (RAG) and agents.">Asistente de IA generativa con LLMs Gemini, recuperación aumentada (RAG) y agentes.</li>
                 <li data-en="Production practices: modular architecture and code versioned in Git/GitHub.">Prácticas de producción: arquitectura modular y código versionado en Git/GitHub.</li>
@@ -244,15 +260,6 @@
                 <li data-en="<strong>Status:</strong> in progress, being developed for an international drinking water NGO within the Skillnest · Accenture · CCHIA specialization; screenshots and demo will be published when it is complete."><strong>Estado:</strong> en desarrollo para una ONG internacional de agua potable, en la especialización Skillnest · Accenture · CCHIA; las capturas y la demo se publicarán al finalizar.</li>
               </ul>
               <p class="detail__heading" data-en="Tools used">Stack usado</p>
-              <ul class="tags tags--sm">
-                <li class="tag tag--cyan">Python</li>
-                <li class="tag tag--cyan">Gemini</li>
-                <li class="tag tag--cyan">RAG</li>
-                <li class="tag tag--cyan" data-en="AI agents">Agentes IA</li>
-                <li class="tag tag--cyan">API</li>
-                <li class="tag">Git / GitHub</li>
-                <li class="tag" data-en="Modular architecture">Arquitectura modular</li>
-              </ul>
             </div>
             <p class="project__confidential"><span aria-hidden="true">🔒</span> <span data-en="Confidential data ·">Datos confidenciales ·</span> <a href="#contacto" data-en="book a meeting with me">agenda una reunión conmigo</a></p>
             <button class="project__more" type="button" aria-haspopup="dialog"><span data-en="View case details">Ver detalle del caso</span> <span aria-hidden="true">→</span></button>
@@ -275,12 +282,25 @@
             </div>
             <h3 class="project__title" data-en="RC-DDH Drilling Traceability · Marimaca Copper">Trazabilidad Sondajes AR-DDH · Marimaca Copper</h3>
             <p class="project__org" data-en="Copacoyo SpA · Sierra Medina Project">Copacoyo SpA · Proyecto Sierra Medina</p>
+            <!-- Versión corta (tarjeta). El texto completo está en .case--full dentro de .project__detail (modal) -->
             <dl class="case">
-              <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Keep every sample traceable during an RC and DDH drilling campaign with several teams working in parallel.">Mantener trazable cada muestra de una campaña de sondajes AR y DDH con varios equipos trabajando en paralelo.</dd></div>
-              <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="Together with Geology and contractors, I planned the sample flow with digital controls, checklists and technical reports.">Junto a Geología y empresas colaboradoras, planifiqué el flujo de muestras con controles digitales, checklists y reportes técnicos.</dd></div>
+              <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Traceability of RC and DDH samples">Trazabilidad de muestras AR y DDH</dd></div>
+              <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="Sample flow with digital controls">Flujo de muestras con controles digitales</dd></div>
               <div class="case__row case__row--impact"><dt data-en="Measurable impact">Impacto medible</dt><dd data-en="9-month campaign · traceable RC/DDH flow">9 meses de campaña · flujo AR/DDH trazable</dd></div>
             </dl>
+            <ul class="tags tags--sm project__tags">
+              <li class="tag tag--copper" data-en="RC / DDH drilling">Sondajes AR / DDH</li>
+              <li class="tag tag--copper" data-en="Digital controls">Controles digitales</li>
+              <li class="tag tag--copper" data-en="Risk matrices">Matrices de riesgo</li>
+              <li class="tag">Checklists</li>
+              <li class="tag" data-en="Technical reports">Reportes técnicos</li>
+            </ul>
             <div class="project__detail" hidden>
+              <dl class="case case--full">
+                <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Keep every sample traceable during an RC and DDH drilling campaign with several teams working in parallel.">Mantener trazable cada muestra de una campaña de sondajes AR y DDH con varios equipos trabajando en paralelo.</dd></div>
+                <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="Together with Geology and contractors, I planned the sample flow with digital controls, checklists and technical reports.">Junto a Geología y empresas colaboradoras, planifiqué el flujo de muestras con controles digitales, checklists y reportes técnicos.</dd></div>
+                <div class="case__row case__row--impact"><dt data-en="Measurable impact">Impacto medible</dt><dd data-en="9-month campaign · traceable RC/DDH flow">9 meses de campaña · flujo AR/DDH trazable</dd></div>
+              </dl>
               <ul class="detail-list">
                 <li data-en="Supervision of site services and processes in the RC and DDH drilling campaign (January to September 2026, Baquedano).">Supervisión de servicios y procesos de faena en la campaña de perforación de sondajes AR y DDH (enero a septiembre 2026, Baquedano).</li>
                 <li data-en="Coordination of people, resources and client priorities with Geology, Civil Construction and contractors.">Coordinación de personal, recursos y prioridades del mandante con Geología, Construcción Civil y empresas colaboradoras.</li>
@@ -288,13 +308,6 @@
                 <li data-en="Background: 2022 internship at Marimaca Copper, with drilling control and statistical reports for mineral resource estimation.">Antecedente: práctica profesional 2022 en Marimaca Copper, con control de sondajes e informes estadísticos para la estimación de recursos.</li>
               </ul>
               <p class="detail__heading" data-en="Tools used">Stack usado</p>
-              <ul class="tags tags--sm">
-                <li class="tag tag--copper" data-en="RC / DDH drilling">Sondajes AR / DDH</li>
-                <li class="tag tag--copper" data-en="Digital controls">Controles digitales</li>
-                <li class="tag tag--copper" data-en="Risk matrices">Matrices de riesgo</li>
-                <li class="tag">Checklists</li>
-                <li class="tag" data-en="Technical reports">Reportes técnicos</li>
-              </ul>
             </div>
             <p class="project__confidential"><span aria-hidden="true">🔒</span> <span data-en="Confidential data ·">Datos confidenciales ·</span> <a href="#contacto" data-en="book a meeting with me">agenda una reunión conmigo</a></p>
             <button class="project__more" type="button" aria-haspopup="dialog"><span data-en="View case details">Ver detalle del caso</span> <span aria-hidden="true">→</span></button>
@@ -317,12 +330,26 @@
             </div>
             <h3 class="project__title" data-en="HACKAMINE · BHP Mining 4.0">HACKAMINE · Minería 4.0 BHP</h3>
             <p class="project__org" data-en="BHP · HEUMA Consortium · Fundación Chile">BHP · Consorcio HEUMA · Fundación Chile</p>
+            <!-- Versión corta (tarjeta). El texto completo está en .case--full dentro de .project__detail (modal) -->
             <dl class="case">
-              <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Solve real BHP challenges in 3 days and defend them at a Demo Day before an expert jury.">Resolver en 3 días desafíos reales de BHP y defenderlos en un Demo Day ante jurado experto.</dd></div>
-              <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="Digital solutions for Water Guardian, radio-frequency obstruction in the mine, and shiploader and sulfide heaps.">Soluciones digitales para Guardián Hídrico, obstrucción radial en mina, y shiploader y pilas de sulfuro.</dd></div>
+              <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="3 real BHP challenges in 3 days">3 desafíos reales de BHP en 3 días</dd></div>
+              <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="Solutions for 3 BHP cases + Demo Day">Soluciones para 3 casos BHP + Demo Day</dd></div>
               <div class="case__row case__row--impact"><dt data-en="Measurable impact">Impacto medible</dt><dd data-en="3 real BHP challenges · Demo Day">3 desafíos reales de BHP · Demo Day</dd></div>
             </dl>
+            <ul class="tags tags--sm project__tags">
+              <li class="tag tag--copper" data-en="Water management">Gestión hídrica</li>
+              <li class="tag tag--copper" data-en="Tailings">Relaves</li>
+              <li class="tag tag--copper" data-en="Port logistics">Logística portuaria</li>
+              <li class="tag tag--copper" data-en="Sulfide leaching">Lixiviación de sulfuros</li>
+              <li class="tag" data-en="Mine telecommunications">Telecomunicaciones mina</li>
+              <li class="tag">Demo Day</li>
+            </ul>
             <div class="project__detail" hidden>
+              <dl class="case case--full">
+                <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Solve real BHP challenges in 3 days and defend them at a Demo Day before an expert jury.">Resolver en 3 días desafíos reales de BHP y defenderlos en un Demo Day ante jurado experto.</dd></div>
+                <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="Digital solutions for Water Guardian, radio-frequency obstruction in the mine, and shiploader and sulfide heaps.">Soluciones digitales para Guardián Hídrico, obstrucción radial en mina, y shiploader y pilas de sulfuro.</dd></div>
+                <div class="case__row case__row--impact"><dt data-en="Measurable impact">Impacto medible</dt><dd data-en="3 real BHP challenges · Demo Day">3 desafíos reales de BHP · Demo Day</dd></div>
+              </dl>
               <ul class="detail-list">
                 <li data-en="<strong>Program:</strong> HACKAMINE 2025 (7th edition) by BHP, HEUMA Consortium and Fundación Chile, with 30 UA and UCN students."><strong>Programa:</strong> HACKAMINE 2025 (7.ª versión) de BHP, Consorcio HEUMA y Fundación Chile, con 30 estudiantes UA y UCN.</li>
                 <li data-en="<strong>1 · Water Guardian:</strong> monitoring and protecting water, the most critical resource in Atacama."><strong>1 · Guardián Hídrico:</strong> vigilar y cuidar el agua, el recurso más crítico de Atacama.</li>
@@ -330,14 +357,6 @@
                 <li data-en="<strong>3 · Shiploader and sulfide heaps (2 cases):</strong> using data to give continuity to concentrate shipping and sulfide leaching."><strong>3 · Shiploader y pilas de sulfuro (2 casos):</strong> usar datos para dar continuidad al embarque de concentrado y a la lixiviación de sulfuros.</li>
               </ul>
               <p class="detail__heading" data-en="Focus">Enfoque</p>
-              <ul class="tags tags--sm">
-                <li class="tag tag--copper" data-en="Water management">Gestión hídrica</li>
-                <li class="tag tag--copper" data-en="Tailings">Relaves</li>
-                <li class="tag tag--copper" data-en="Port logistics">Logística portuaria</li>
-                <li class="tag tag--copper" data-en="Sulfide leaching">Lixiviación de sulfuros</li>
-                <li class="tag" data-en="Mine telecommunications">Telecomunicaciones mina</li>
-                <li class="tag">Demo Day</li>
-              </ul>
             </div>
             <p class="project__confidential"><span aria-hidden="true">🔒</span> <span data-en="Confidential data ·">Datos confidenciales ·</span> <a href="#contacto" data-en="book a meeting with me">agenda una reunión conmigo</a></p>
             <button class="project__more" type="button" aria-haspopup="dialog"><span data-en="View case details">Ver detalle del caso</span> <span aria-hidden="true">→</span></button>
@@ -360,12 +379,26 @@
             </div>
             <h3 class="project__title" data-en="Digital Solutions for Mining">Soluciones Digitales para la Minería</h3>
             <p class="project__org" data-en="BHP elective · HEUMA Consortium (UA · UCN)">Electivo BHP · Consorcio HEUMA (UA · UCN)</p>
+            <!-- Versión corta (tarjeta). El texto completo está en .case--full dentro de .project__detail (modal) -->
             <dl class="case">
-              <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Mining needs professionals who use data to find bottlenecks and value levers across the copper value chain, from the pit to shipping.">La minería necesita profesionales que usen datos para encontrar cuellos de botella y palancas de valor en toda la cadena del cobre, desde la mina hasta el embarque.</dd></div>
-              <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="In a multidisciplinary team, I analyzed critical variables with Data Analytics, built a written report and presented our solution in the Hackamine format, with input from BHP experts.">En un equipo multidisciplinario, analicé variables críticas con Data Analytics, elaboré el informe escrito y presenté nuestra solución en formato Hackamine, con la participación de expertos de BHP.</dd></div>
+              <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Using data to find bottlenecks">Datos para hallar cuellos de botella</dd></div>
+              <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="Data Analytics, report and pitch as a team">Data Analytics, informe y pitch en equipo</dd></div>
               <div class="case__row case__row--impact"><dt data-en="Measurable impact">Impacto medible</dt><dd data-en="First edition of the elective · 6 units of the copper value chain · 2025 certification">Primera versión del electivo · 6 unidades de la cadena de valor del cobre · certificación 2025</dd></div>
             </dl>
+            <ul class="tags tags--sm project__tags">
+              <li class="tag tag--copper">Data Analytics</li>
+              <li class="tag tag--copper" data-en="Bottlenecks">Cuellos de botella</li>
+              <li class="tag tag--copper" data-en="Value levers">Palancas de valor</li>
+              <li class="tag" data-en="Project evaluation">Evaluación de proyectos</li>
+              <li class="tag" data-en="Digital leadership">Liderazgo digital</li>
+              <li class="tag" data-en="Sustainability">Sustentabilidad</li>
+            </ul>
             <div class="project__detail" hidden>
+              <dl class="case case--full">
+                <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Mining needs professionals who use data to find bottlenecks and value levers across the copper value chain, from the pit to shipping.">La minería necesita profesionales que usen datos para encontrar cuellos de botella y palancas de valor en toda la cadena del cobre, desde la mina hasta el embarque.</dd></div>
+                <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="In a multidisciplinary team, I analyzed critical variables with Data Analytics, built a written report and presented our solution in the Hackamine format, with input from BHP experts.">En un equipo multidisciplinario, analicé variables críticas con Data Analytics, elaboré el informe escrito y presenté nuestra solución en formato Hackamine, con la participación de expertos de BHP.</dd></div>
+                <div class="case__row case__row--impact"><dt data-en="Measurable impact">Impacto medible</dt><dd data-en="First edition of the elective · 6 units of the copper value chain · 2025 certification">Primera versión del electivo · 6 unidades de la cadena de valor del cobre · certificación 2025</dd></div>
+              </dl>
               <ul class="detail-list">
                 <li data-en="<strong>Program:</strong> elective created by BHP and the Engineering Faculties of the University of Antofagasta and the Universidad Católica del Norte (HEUMA Consortium), 2025."><strong>Programa:</strong> electivo creado por BHP y las Facultades de Ingeniería de la Universidad de Antofagasta y la Universidad Católica del Norte (Consorcio HEUMA), 2025.</li>
                 <li data-en="<strong>Value chain covered:</strong> resources and reserves, open-pit operations, leaching and cathodes, concentrator, filtering and shipping, and strategic resources and sustainability."><strong>Cadena de valor abordada:</strong> recursos y reservas, operación a rajo abierto, lixiviación y cátodos, concentradora, filtrado y embarque, y recursos estratégicos y sustentabilidad.</li>
@@ -374,14 +407,6 @@
                 <li data-en="<strong>Skills developed:</strong> critical thinking, digital leadership, teamwork, social responsibility and the use of big data, AI and automation."><strong>Competencias desarrolladas:</strong> pensamiento crítico, liderazgo digital, trabajo en equipo, responsabilidad social y uso de big data, IA y automatización.</li>
               </ul>
               <p class="detail__heading" data-en="Focus">Enfoque</p>
-              <ul class="tags tags--sm">
-                <li class="tag tag--copper">Data Analytics</li>
-                <li class="tag tag--copper" data-en="Bottlenecks">Cuellos de botella</li>
-                <li class="tag tag--copper" data-en="Value levers">Palancas de valor</li>
-                <li class="tag" data-en="Project evaluation">Evaluación de proyectos</li>
-                <li class="tag" data-en="Digital leadership">Liderazgo digital</li>
-                <li class="tag" data-en="Sustainability">Sustentabilidad</li>
-              </ul>
             </div>
             <button class="project__more" type="button" aria-haspopup="dialog"><span data-en="View case details">Ver detalle del caso</span> <span aria-hidden="true">→</span></button>
           </div>
@@ -403,12 +428,26 @@
             </div>
             <h3 class="project__title" data-en="Switch ON · Sustainable Machinery Washing">Switch ON · Lavado Sustentable de Maquinaria</h3>
             <p class="project__org" data-en="Science-and-technology-based venture (EBCT)">Emprendimiento de base científico-tecnológica (EBCT)</p>
+            <!-- Versión corta (tarjeta). El texto completo está en .case--full dentro de .project__detail (modal) -->
             <dl class="case">
-              <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Reduce the use of water in machinery washing, in a region where water is scarce.">Reducir el uso de agua en el lavado de maquinaria, en una región con escasez hídrica.</dd></div>
-              <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="I designed a proposal to reuse greywater, powered by renewable energy, for sustainable machinery washing.">Diseñé una propuesta para reutilizar aguas grises, con energías renovables, en el lavado sustentable de maquinaria.</dd></div>
+              <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Less water for machinery washing">Menos agua en el lavado de maquinaria</dd></div>
+              <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="Reusing greywater with renewable energy">Reutilizar aguas grises con ERNC</dd></div>
               <div class="case__row case__row--impact"><dt data-en="Measurable impact">Impacto medible</dt><dd data-en="2 science-based entrepreneurship certifications · Antofatek and ACECyT">2 certificaciones en emprendimiento EBCT · Antofatek y ACECyT</dd></div>
             </dl>
+            <ul class="tags tags--sm project__tags">
+              <li class="tag tag--cyan" data-en="Greywater reuse">Reutilización de aguas grises</li>
+              <li class="tag tag--cyan" data-en="Renewable energy">Energías renovables</li>
+              <li class="tag tag--copper" data-en="Mining machinery">Maquinaria minera</li>
+              <li class="tag" data-en="Science-based entrepreneurship">Emprendimiento EBCT</li>
+              <li class="tag" data-en="Climate change">Cambio climático</li>
+              <li class="tag" data-en="Innovation policy">Políticas de innovación</li>
+            </ul>
             <div class="project__detail" hidden>
+              <dl class="case case--full">
+                <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="Reduce the use of water in machinery washing, in a region where water is scarce.">Reducir el uso de agua en el lavado de maquinaria, en una región con escasez hídrica.</dd></div>
+                <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="I designed a proposal to reuse greywater, powered by renewable energy, for sustainable machinery washing.">Diseñé una propuesta para reutilizar aguas grises, con energías renovables, en el lavado sustentable de maquinaria.</dd></div>
+                <div class="case__row case__row--impact"><dt data-en="Measurable impact">Impacto medible</dt><dd data-en="2 science-based entrepreneurship certifications · Antofatek and ACECyT">2 certificaciones en emprendimiento EBCT · Antofatek y ACECyT</dd></div>
+              </dl>
               <ul class="detail-list">
                 <li data-en="Circular-economy idea: treat and reuse greywater for washing machinery.">Idea de economía circular: tratar y reutilizar aguas grises para el lavado de maquinaria.</li>
                 <li data-en="Renewable energy to power the system and lower its environmental footprint.">Energías renovables para alimentar el sistema y reducir su huella ambiental.</li>
@@ -417,14 +456,6 @@
                 <li data-en="<strong>Complementary training 2023:</strong> Public Policies for Innovation (UA), climate change (EUROCLIMA) and non-conventional renewable energy (NCRE), which complement the proposal with public innovation support, climate goals and clean energy."><strong>Formación complementaria 2023:</strong> Políticas Públicas para la Innovación (UA), cambio climático (EUROCLIMA) y energías renovables no convencionales (ERNC), que complementan la propuesta con apoyo público a la innovación, metas climáticas y energía limpia.</li>
               </ul>
               <p class="detail__heading" data-en="Focus">Enfoque</p>
-              <ul class="tags tags--sm">
-                <li class="tag tag--cyan" data-en="Greywater reuse">Reutilización de aguas grises</li>
-                <li class="tag tag--cyan" data-en="Renewable energy">Energías renovables</li>
-                <li class="tag tag--copper" data-en="Mining machinery">Maquinaria minera</li>
-                <li class="tag" data-en="Science-based entrepreneurship">Emprendimiento EBCT</li>
-                <li class="tag" data-en="Climate change">Cambio climático</li>
-                <li class="tag" data-en="Innovation policy">Políticas de innovación</li>
-              </ul>
             </div>
             <p class="project__confidential"><span aria-hidden="true">🔒</span> <span data-en="Confidential data ·">Datos confidenciales ·</span> <a href="#contacto" data-en="book a meeting with me">agenda una reunión conmigo</a></p>
             <button class="project__more" type="button" aria-haspopup="dialog"><span data-en="View case details">Ver detalle del caso</span> <span aria-hidden="true">→</span></button>
@@ -446,12 +477,31 @@
             </div>
             <h3 class="project__title" data-en="ISO 9001 QA/QC Automation · Enaex / Codelco">Automatización QA/QC ISO 9001 · Enaex / Codelco</h3>
             <p class="project__org" data-en="Enaex EMTS · Codelco Gabriela Mistral Division">Enaex EMTS · Codelco División Gabriela Mistral</p>
+            <!-- Versión corta (tarjeta). El texto completo está en .case--full dentro de .project__detail (modal) -->
             <dl class="case">
-              <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="QA/QC processing for drilling and blasting took 36 man-hours per cycle, with a manual data flow between the mine and the technical area.">El procesamiento QA/QC de perforación y tronadura tomaba 36 HH por ciclo, con un flujo de datos manual entre mina y área técnica.</dd></div>
-              <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="With the technical team, I implemented a quality system based on ISO 9001:2015 and automated the data flow.">Con el equipo técnico, implementé un sistema de calidad basado en ISO 9001:2015 y automaticé el flujo de datos.</dd></div>
+              <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="QA/QC took 36 man-hours per cycle">QA/QC tomaba 36 HH por ciclo</dd></div>
+              <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="ISO 9001:2015 system + automated data">Sistema ISO 9001:2015 + datos automatizados</dd></div>
               <div class="case__row case__row--impact"><dt data-en="Measurable impact">Impacto medible</dt><dd data-en="36 → 1-3 man-hours per cycle · +96% traceability">36 HH → 1-3 HH por ciclo · +96% trazabilidad</dd></div>
             </dl>
+            <ul class="tags tags--sm project__tags">
+              <li class="tag tag--cyan">ISO 9001:2015</li>
+              <li class="tag tag--cyan" data-en="IMS ISO 9001 · 14001 · 45001">SIG ISO 9001 · 14001 · 45001</li>
+              <li class="tag tag--copper" data-en="Reactive rocks">Rocas reactivas</li>
+              <li class="tag" data-en="RPAS / drones">RPAS / drones</li>
+              <li class="tag tag--cyan">QA/QC</li>
+              <li class="tag tag--copper" data-en="Drilling &amp; Blasting">Perforación y Tronadura</li>
+              <li class="tag">Power BI</li>
+              <li class="tag">Python</li>
+              <li class="tag">AutoCAD</li>
+              <li class="tag">Vulcan</li>
+              <li class="tag">Paradigme</li>
+            </ul>
             <div class="project__detail" hidden>
+              <dl class="case case--full">
+                <div class="case__row"><dt data-en="Challenge">Desafío</dt><dd data-en="QA/QC processing for drilling and blasting took 36 man-hours per cycle, with a manual data flow between the mine and the technical area.">El procesamiento QA/QC de perforación y tronadura tomaba 36 HH por ciclo, con un flujo de datos manual entre mina y área técnica.</dd></div>
+                <div class="case__row"><dt data-en="Technical contribution">Aporte técnico</dt><dd data-en="With the technical team, I implemented a quality system based on ISO 9001:2015 and automated the data flow.">Con el equipo técnico, implementé un sistema de calidad basado en ISO 9001:2015 y automaticé el flujo de datos.</dd></div>
+                <div class="case__row case__row--impact"><dt data-en="Measurable impact">Impacto medible</dt><dd data-en="36 → 1-3 man-hours per cycle · +96% traceability">36 HH → 1-3 HH por ciclo · +96% trazabilidad</dd></div>
+              </dl>
               <ul class="detail-list">
                 <li data-en="Control of open-pit drilling and blasting processes and analysis of deviations between design and execution.">Control de procesos de perforación y tronadura a rajo abierto y análisis de desviaciones entre diseño y ejecución.</li>
                 <li data-en="Support in blast pattern design and explosive loading.">Apoyo en el diseño de mallas y el carguío de explosivos.</li>
@@ -460,19 +510,6 @@
                 <li data-en="<strong>Training applied to the project (2022):</strong> IMS implementer ISO 9001, 14001 and 45001 to structure the system under Annex SL; Reactive Rocks Masterclass (Enaex Academy) to check loading in holes with pyrite &gt; 1%; and RPAS operator for drone records of every contour blast, reported to the client."><strong>Formación aplicada al proyecto (2022):</strong> Implementador SIG Trinorma ISO 9001, 14001 y 45001 para estructurar el sistema bajo el Anexo SL; Masterclass Rocas Reactivas (Enaex Academy) para verificar el carguío en pozos con pirita &gt; 1 %; y Operador RPAS para el registro con dron de todas las tronaduras de contorno, reportado al cliente.</li>
               </ul>
               <p class="detail__heading" data-en="Tools used">Stack usado</p>
-              <ul class="tags tags--sm">
-                <li class="tag tag--cyan">ISO 9001:2015</li>
-                <li class="tag tag--cyan" data-en="IMS ISO 9001 · 14001 · 45001">SIG ISO 9001 · 14001 · 45001</li>
-                <li class="tag tag--copper" data-en="Reactive rocks">Rocas reactivas</li>
-                <li class="tag" data-en="RPAS / drones">RPAS / drones</li>
-                <li class="tag tag--cyan">QA/QC</li>
-                <li class="tag tag--copper" data-en="Drilling &amp; Blasting">Perforación y Tronadura</li>
-                <li class="tag">Power BI</li>
-                <li class="tag">Python</li>
-                <li class="tag">AutoCAD</li>
-                <li class="tag">Vulcan</li>
-                <li class="tag">Paradigme</li>
-              </ul>
             </div>
             <p class="project__confidential"><span aria-hidden="true">🔒</span> <span data-en="Confidential data ·">Datos confidenciales ·</span> <a href="#contacto" data-en="book a meeting with me">agenda una reunión conmigo</a></p>
             <button class="project__more" type="button" aria-haspopup="dialog"><span data-en="View case details">Ver detalle del caso</span> <span aria-hidden="true">→</span></button>
@@ -990,12 +1027,12 @@
               <p class="form__error" id="mensaje-error"></p>
             </div>
 
-            <label class="form__check">
-              <input type="checkbox" name="abrir_correo" id="abrir-correo" checked>
-              <span data-en="Open my email app with the message ready to send">Abrir mi correo con el mensaje listo para enviar</span>
-            </label>
-
-            <button class="btn btn--primary btn--block" type="submit" data-en="Send message">Enviar mensaje</button>
+            <!-- Un solo botón: valida los campos y abre el correo con el mensaje listo (mailto).
+                 TODO Fase 2: conectar con fetch() a Flask POST /contacto. -->
+            <button class="btn btn--primary btn--block form__submit" type="submit">
+              <span class="form__submit-idle"><span data-en="Send message">Enviar mensaje</span> <span aria-hidden="true">→</span></span>
+              <span class="form__submit-busy" aria-hidden="true" data-en="Opening your email…">Abriendo tu correo…</span>
+            </button>
             <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
           </form>
         </article>
@@ -1025,7 +1062,7 @@
     <div class="container footer__inner">
       <p>© <span id="year">2026</span> Kenny Lincoln Bugueño Sotelo</p>
       <!-- Contador de visitas (GoatCounter). Se muestra solo si configuras tu código en <meta name="goatcounter">. -->
-      <p class="visit-counter" id="visit-counter" hidden>
+      <p class="visit-counter is-hidden" id="visit-counter" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
         <span class="visit-counter__num" id="visit-count"></span> <span data-en="visits">visitas</span>
       </p>
