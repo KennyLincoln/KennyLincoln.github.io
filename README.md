@@ -18,7 +18,7 @@ Portafolio web bilingüe (ES / EN) con diseño **Bento Grid industrial**: oscuro
 | **80-100** personas lideradas (aprox.) | Paradas de planta y faenas mineras |
 | **0 CTP** | Incidentes con tiempo perdido · gestión HSEC bajo ISO 9001, 14001 y 45001 |
 | **100 %** trazabilidad de muestras | Planta piloto Jameson Cell · Minera Escondida BHP |
-| **+120** pruebas automatizadas | Asistente IA con RAG y API · ONG de agua potable |
+| **+120** pruebas automatizadas | Asistente IA con RAG y API · Proyecto en ejecución |
 
 ## 🛠️ Casos de impacto (Desafío → Aporte técnico → Impacto medible)
 
@@ -28,7 +28,7 @@ Ordenados del más reciente al más antiguo. Cada tarjeta abre un detalle con fo
 
 | Año | Caso | Organización | Estado |
 | :--- | :--- | :--- | :--- |
-| 2026 | **Asistente IA para ONG de Agua Potable**: Python, LLMs Gemini, RAG y agentes · +120 pruebas | Skillnest · Accenture · CCHIA | 🟡 En desarrollo · 🔒 confidencial |
+| 2026 | **Asistente IA con RAG para organización sin fines de lucro**: Python, LLMs Gemini, RAG y agentes · +120 pruebas | Skillnest · Accenture · CCHIA | 🟡 En ejecución · 🔒 confidencial |
 | 2026 | **Trazabilidad Sondajes AR-DDH**: controles digitales, checklists y reportes · 9 meses de campaña | Marimaca Copper · Copacoyo SpA | 🔒 Confidencial · agenda una reunión |
 | 2025 | **HACKAMINE · Minería 4.0**: 3 desafíos reales de BHP | BHP · Consorcio HEUMA · Fundación Chile | 🔒 Confidencial · agenda una reunión |
 | 2025 | **Soluciones Digitales para la Minería**: electivo con evaluación formato Hackamine | BHP · Consorcio HEUMA (UA · UCN) | ✅ |
