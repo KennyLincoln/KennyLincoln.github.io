@@ -24,14 +24,16 @@ Portafolio web bilingüe (ES / EN) con diseño **Bento Grid industrial**: oscuro
 
 Ordenados del más reciente al más antiguo. Cada tarjeta abre un detalle con foto, aporte y herramientas.
 
+> 🔒 **Datos confidenciales:** los proyectos marcados con candado (Asistente IA, Marimaca, HACKAMINE, Switch ON y Enaex) usan información de empresas y clientes. En el sitio y en GitHub solo se publica un resumen. Si quieres ver el detalle, los datos o hacer preguntas, **agenda una reunión conmigo** por [LinkedIn](https://www.linkedin.com/in/klbs/) o desde el botón de WhatsApp del sitio.
+
 | Año | Caso | Organización | Estado |
 | :--- | :--- | :--- | :--- |
-| 2026 | **Asistente IA para ONG de Agua Potable**: Python, LLMs Gemini, RAG y agentes · +120 pruebas | Skillnest · Accenture · CCHIA | 🟡 En desarrollo (vista confidencial) |
-| 2026 | **Trazabilidad Sondajes AR-DDH**: controles digitales, checklists y reportes · 9 meses de campaña | Marimaca Copper · Copacoyo SpA | ✅ |
-| 2025 | **HACKAMINE · Minería 4.0**: 3 desafíos reales de BHP | BHP · Consorcio HEUMA · Fundación Chile | 🔒 Detalles confidenciales |
+| 2026 | **Asistente IA para ONG de Agua Potable**: Python, LLMs Gemini, RAG y agentes · +120 pruebas | Skillnest · Accenture · CCHIA | 🟡 En desarrollo · 🔒 confidencial |
+| 2026 | **Trazabilidad Sondajes AR-DDH**: controles digitales, checklists y reportes · 9 meses de campaña | Marimaca Copper · Copacoyo SpA | 🔒 Confidencial · agenda una reunión |
+| 2025 | **HACKAMINE · Minería 4.0**: 3 desafíos reales de BHP | BHP · Consorcio HEUMA · Fundación Chile | 🔒 Confidencial · agenda una reunión |
 | 2025 | **Soluciones Digitales para la Minería**: electivo con evaluación formato Hackamine | BHP · Consorcio HEUMA (UA · UCN) | ✅ |
-| 2023 | **Switch ON · Lavado Sustentable de Maquinaria**: aguas grises + energías renovables | Emprendimiento EBCT (Antofatek · ACECyT) | ✅ |
-| 2022 | **Automatización QA/QC ISO 9001**: 36 HH → 1-3 HH por ciclo · +96 % trazabilidad | Enaex EMTS · Codelco DGM | ✅ |
+| 2023 | **Switch ON · Lavado Sustentable de Maquinaria**: aguas grises + energías renovables | Emprendimiento EBCT (Antofatek · ACECyT) | 🔒 Confidencial · agenda una reunión |
+| 2022 | **Automatización QA/QC ISO 9001**: 36 HH → 1-3 HH por ciclo · +96 % trazabilidad | Enaex EMTS · Codelco DGM | 🔒 Confidencial · agenda una reunión |
 
 ## 🎓 Formación, licencias y certificaciones
 
@@ -49,7 +51,7 @@ Ordenados del más reciente al más antiguo. Cada tarjeta abre un detalle con fo
 | **RUT / RUN en certificados** | Los PDF publicados (`cert-*.pdf`) son **copias limpias**: el RUT/RUN (mío y de terceros) está tapado en negro y sin texto oculto. |
 | **Certificados originales** | Se quedan solo en mi computador. `.gitignore` los bloquea y solo se suben los `cert-*.pdf`. |
 | **Memoria de título y documentos** | Las carpetas `docs/` y `static/docs/` nunca se suben. |
-| **HACKAMINE** | Se muestran solo los nombres de los desafíos; los detalles son confidenciales. |
+| **Proyectos con datos confidenciales** | Asistente IA, Marimaca, HACKAMINE, Switch ON y Enaex: solo se publica un resumen. Datos, documentos y detalles se revisan en una **reunión agendada conmigo**. En HACKAMINE solo se nombran los desafíos. |
 | **Asistente IA** | Proyecto en desarrollo: la imagen se muestra difuminada y sin capturas hasta finalizar. |
 | **Repositorios de proyectos** | Memoria Enaex, Switch ON y el Asistente IA tienen repos **vitrina** (solo README). El código y los documentos se muestran en una reunión. |
 | **Secretos** | Cero API keys, contraseñas o credenciales en el código. |
