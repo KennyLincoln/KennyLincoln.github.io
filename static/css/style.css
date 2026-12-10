@@ -1740,3 +1740,5 @@ body.modal-open { overflow: hidden; }
 .cert-viewer__sub small { font-size: 0.82rem; }
 .cert-viewer__sub .license-request { color: var(--accent-cyan); }
 .cert-viewer.cert-viewer--text { height: fit-content; }
+.cred-tile__status { margin-top: -0.25rem; font-size: 0.66rem; font-weight: 700; color: #B45309; }
+.cert-viewer__sub .in-progress { color: #FBBF24; font-weight: 600; font-style: normal; }
