@@ -332,6 +332,90 @@ function initCertificates() {
     link.appendChild(title);
     item.classList.add('has-cert');
   });
+
+  initCertViewer();
+}
+
+/* ---------------------------------------------------------------
+   3c. VISOR DE CERTIFICADOS (con botón "← Volver")
+   Antes el PDF se abría en otra pestaña y en el celular no había
+   cómo volver. Ahora el clic abre un <dialog> dentro del sitio con
+   la imagen del certificado (static/certificados/preview/NOMBRE.jpg).
+   - "← Volver al portafolio", Esc, clic fuera o el botón ATRÁS del
+     celular cierran el visor y dejan al visitante donde estaba.
+   - "Abrir PDF ↗" sigue disponible para descargar el original.
+   - Si falta la imagen, se abre el PDF como antes (sin errores).
+   CERT_PAGES: certificados con más de una página (el resto tiene 1).
+   --------------------------------------------------------------- */
+const CERT_PAGES = {
+  'cert-2025-titulo-ingenieria-minas-ua': 2,
+  'cert-2026-fullstack-python-ia': 3,
+};
+
+function initCertViewer() {
+  const viewer = document.getElementById('cert-viewer');
+  if (!viewer || typeof viewer.showModal !== 'function') return;   // navegador antiguo: abre el PDF normal
+
+  const titleEl = viewer.querySelector('.cert-viewer__title');
+  const pagesEl = viewer.querySelector('.cert-viewer__pages');
+  const pdfLink = viewer.querySelector('.cert-viewer__pdf');
+  let lastTrigger = null;
+  let pushed = false;            // true si agregamos una entrada al historial
+
+  const previewUrls = (pdfUrl) => {
+    const name = pdfUrl.split('/').pop().replace(/\.pdf$/i, '');
+    const base = pdfUrl.replace(/[^/]+$/, '') + 'preview/' + name;
+    const total = CERT_PAGES[name] || 1;
+    return Array.from({ length: total }, (_, i) => `${base}${i ? `-p${i + 1}` : ''}.jpg`);
+  };
+
+  const open = (link) => {
+    const pdfUrl = link.getAttribute('href');
+    const label = link.textContent.trim();
+    lastTrigger = link;
+    titleEl.textContent = label;
+    pdfLink.href = pdfUrl;
+    pagesEl.replaceChildren(...previewUrls(pdfUrl).map((src, i, all) => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = all.length > 1 ? `${label} · ${i + 1}/${all.length}` : label;
+      img.decoding = 'async';
+      // Sin imagen de vista previa: se cierra el visor y se abre el PDF como antes
+      img.addEventListener('error', () => { close(); window.open(pdfUrl, '_blank', 'noopener'); }, { once: true });
+      return img;
+    }));
+    pagesEl.scrollTop = 0;
+    document.body.classList.add('modal-open');
+    viewer.showModal();
+    viewer.querySelector('.cert-viewer__back').focus();
+    // El botón ATRÁS del celular cierra el visor en vez de salir del sitio
+    history.pushState({ certViewer: true }, '');
+    pushed = true;
+  };
+
+  const close = () => { if (viewer.open) viewer.close(); };
+
+  // Delegación: funciona también con los enlaces que se crean después (HEAD asíncrono)
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a.cert-link');
+    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    open(link);
+  });
+
+  viewer.querySelector('.cert-viewer__back').addEventListener('click', close);
+  viewer.addEventListener('click', (e) => { if (e.target === viewer) close(); });
+
+  viewer.addEventListener('close', () => {
+    document.body.classList.remove('modal-open');
+    pagesEl.replaceChildren();
+    if (pushed) { pushed = false; history.back(); }   // quita la entrada que agregamos
+    if (lastTrigger) lastTrigger.focus({ preventScroll: true });
+  });
+
+  window.addEventListener('popstate', () => {
+    if (viewer.open) { pushed = false; viewer.close(); }
+  });
 }
 
 /* ---------------------------------------------------------------
@@ -605,7 +689,7 @@ const MESSAGES = {
     copied: 'Copiado ✓',
     copyOk: 'Email copiado al portapapeles.',
     copyPhoneOk: 'Número copiado al portapapeles.',
-    certView: 'Ver certificado en PDF',
+    certView: 'Ver certificado',
     copyFail: 'No se pudo copiar automáticamente. Selecciona el texto y usa Ctrl+C.',
     nameShort: 'El nombre debe tener al menos 2 caracteres.',
     nameChars: 'El nombre solo puede contener letras y espacios.',
@@ -625,7 +709,7 @@ const MESSAGES = {
     copied: 'Copied ✓',
     copyOk: 'Email copied to clipboard.',
     copyPhoneOk: 'Number copied to clipboard.',
-    certView: 'View PDF certificate',
+    certView: 'View certificate',
     copyFail: 'Could not copy automatically. Select the text and press Ctrl+C.',
     nameShort: 'Name must be at least 2 characters long.',
     nameChars: 'Name can only contain letters and spaces.',
