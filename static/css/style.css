@@ -1621,3 +1621,32 @@ body.modal-open { overflow: hidden; }
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 @media (prefers-reduced-motion: reduce) { .cert-viewer[open] { animation: none; } }
+
+/* ===== v20 · Texto guía en certificaciones ===== */
+.cert-hint { margin: -0.35rem 0 0.9rem; font-size: 0.82rem; color: var(--text-muted); }
+.section-light .cert-hint { color: var(--text-dark-muted); }
+
+/* ===== v20 · Contacto más compacto (Kenny: "ocupa mucho espacio") ===== */
+#contacto { padding-block: 2rem 2.5rem; }
+#contacto .card { padding: 1.15rem 1.25rem; }
+#contacto .contact__title { font-size: clamp(1.2rem, 3vw, 1.45rem); }
+#contacto .contact__intro { margin: 0.45rem 0 0.8rem; font-size: 0.9rem; }
+#contacto .contact-actions { gap: 0.45rem; margin-bottom: 0.7rem; }
+#contacto .contact-actions .btn { min-height: 0; padding-block: 0.55rem; font-size: 0.9rem; }
+#contacto .cv-note { margin: 0 0 0.6rem; font-size: 0.8rem; }
+#contacto .copy-label { margin-bottom: 0.25rem; font-size: 0.8rem; }
+#contacto .copy-box { padding: 0.4rem 0.4rem 0.4rem 0.75rem; }
+#contacto .copy-box__email { font-size: 0.8rem; }
+#contacto .copy-feedback { min-height: 1em; margin: 0.15rem 0 0.4rem; font-size: 0.78rem; }
+#contacto .form { gap: 0.55rem; }
+#contacto .form__group { gap: 0.2rem; }
+#contacto .form label { font-size: 0.82rem; }
+#contacto .form input:not([type="checkbox"]),
+#contacto .form select,
+#contacto .form textarea { padding: 0.5rem 0.75rem; font-size: 0.92rem; }
+#contacto .form__error { min-height: 0.9em; font-size: 0.75rem; }
+#contacto .form__submit { padding-block: 0.6rem; }
+@media (min-width: 1024px) {
+  #contacto { padding-block: 2.5rem 3rem; }
+  #contacto .card { padding: 1.4rem 1.6rem; }
+}
