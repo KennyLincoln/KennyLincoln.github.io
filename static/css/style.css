@@ -1742,3 +1742,47 @@ body.modal-open { overflow: hidden; }
 .cert-viewer.cert-viewer--text { height: fit-content; }
 .cred-tile__status { margin-top: -0.25rem; font-size: 0.66rem; font-weight: 700; color: #B45309; }
 .cert-viewer__sub .in-progress { color: #FBBF24; font-weight: 600; font-style: normal; }
+/* ===== v26 · KPIs compactos: 2 columnas en celular y 3 en tablet (todo el bloque en una pantalla) ===== */
+@media (max-width: 1023px) {
+  #kpis { padding-block: 1.5rem; }
+  #kpis .section__header { margin-bottom: 0.9rem; }
+  .bento--kpis { gap: 0.6rem; }
+  .bento--kpis .kpi--wide { grid-column: span 1; }
+  .bento--kpis .kpi { padding: 0.8rem 0.85rem; gap: 0.2rem; }
+  .bento--kpis .kpi__value, .bento--kpis .kpi--wide .kpi__value { font-size: clamp(1.45rem, 6.2vw, 2.1rem); line-height: 1.1; }
+  .bento--kpis .kpi__label { font-size: 0.85rem; line-height: 1.25; }
+  .bento--kpis .kpi__detail { font-size: 0.72rem; line-height: 1.3; }
+}
+@media (max-width: 600px) {
+  .bento--kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento--kpis .kpi__label { font-size: 0.78rem; }
+  .bento--kpis .kpi__detail { font-size: 0.66rem; }
+}
+@media (min-width: 601px) and (max-width: 1023px) {
+  .bento--kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* ===== v26 · Tablet (768px – 1023px): misma idea que notebook, adaptada al ancho ===== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Trayectoria en zigzag con eje al centro */
+  .timeline-track { left: 50%; }
+  .timeline__list { gap: 1.5rem; }
+  .tl-item { display: grid; grid-template-columns: 1fr 2.5rem 1fr; align-items: start; padding-left: 0; }
+  .tl-meta { grid-column: 1; grid-row: 1; text-align: right; padding-top: 0.9rem; }
+  .tl-skills { justify-content: flex-end; margin-left: auto; }
+  .timeline-node { position: relative; grid-column: 2; grid-row: 1; justify-self: center; left: auto; top: auto; margin-top: 1.1rem; width: 1.1rem; height: 1.1rem; transform: none; }
+  .tl-body { grid-column: 3; grid-row: 1; padding: 1rem; }
+  .tl-item.tl-item--alt .tl-body { grid-column: 1; }
+  .tl-item.tl-item--alt .tl-meta { grid-column: 3; text-align: left; }
+  .tl-item.tl-item--alt .tl-skills { justify-content: flex-start; margin-left: 0; margin-right: auto; }
+  .tl-role { font-size: 1rem; }
+  .tl-text { font-size: 0.85rem; }
+
+  /* Formación: académica | licencias arriba, certificaciones y fotos a todo el ancho */
+  .bento--stack .edu-card,
+  .bento--stack .license-card { grid-column: span 1; }
+  .bento--stack .cert-card,
+  .bento--stack .edu-photos { grid-column: 1 / -1; }
+
+  /* Contacto: datos y formulario lado a lado */
+  .bento--contact { grid-template-columns: 2fr 3fr; }
+}
