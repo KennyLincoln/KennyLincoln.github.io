@@ -50,9 +50,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 
-  <link rel="stylesheet" href="./static/css/style.css?v=23">  <!-- ?v= sube el número en cada cambio de CSS/JS para que el navegador no use la versión vieja -->
+  <link rel="stylesheet" href="./static/css/style.css?v=24">  <!-- ?v= sube el número en cada cambio de CSS/JS para que el navegador no use la versión vieja -->
   <!-- defer: el JS se ejecuta cuando el HTML ya está listo, sin bloquear el render -->
-  <script src="./static/js/main.js?v=23" defer></script>
+  <script src="./static/js/main.js?v=24" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
@@ -924,13 +924,41 @@
         <!-- Licencias y credenciales -->
         <article class="card license-card reveal">
           <h3 class="card__title" data-en="Licenses and credentials">Licencias y credenciales</h3>
-          <ul class="license-list">
-            <li data-cert="./static/certificados/cert-2021-operador-caex-mecanicos-electricos.pdf"><span class="tag tag--copper" data-en="CAEX haul truck operator (ultra-class)">Operador de CAEX (alto tonelaje)</span><small>KH Capacitaciones · 2021</small></li>
-            <li data-cert="./static/certificados/cert-2022-manipulador-explosivos-simin.pdf"><span class="tag tag--copper" data-en="Explosives handler (underground mining)">Manipulador de explosivos (minería subterránea)</span><small>KH Capacitaciones · Santa Inés Ingeniería · 2022</small></li>
-            <li><span class="tag tag--copper" data-en="Electronic detonator programmer-calculator">Programador calculista de detonadores electrónicos</span><small data-en="DGMN · in progress">DGMN · <em class="in-progress">en proceso</em></small></li>
-            <li data-cert="./static/certificados/cert-2022-operador-rpas.pdf"><span class="tag tag--cyan" data-en="RPAS / drone operator">Operador RPAS / drones</span><small data-en="HDRONES · Drone Academy of Chile · 2022">HDRONES · Academia de Drones de Chile · 2022</small></li>
-            <li><span class="tag" data-en="Driver's licenses Class B and D">Licencias de conducir Clase B y D</span><small><a class="license-request" href="mailto:sotelobuguenokenny@gmail.com?subject=Solicitud%20de%20licencias%20de%20conducir%20-%20Kenny%20Bugue%C3%B1o%20Sotelo" data-en-href="mailto:sotelobuguenokenny@gmail.com?subject=Driver%27s%20licenses%20request%20-%20Kenny%20Bugue%C3%B1o%20Sotelo" data-en="Request them directly from me, like my CV ✉">Solicítalas directamente conmigo, al igual que mi CV ✉</a></small></li>
-            <li><span class="tag tag--cyan" data-en="Spanish: native · English: intermediate B2">Español nativo · Inglés intermedio B2</span><small data-en="Let's Go Speak – SENCE · KOE Chile · English in progress">Let's Go Speak – SENCE · KOE Chile · inglés <em class="in-progress">en proceso</em></small></li>
+          <p class="cert-hint" data-en="👆 Click an icon to see the credential and its details">👆 Haz clic en un ícono para ver la credencial y su detalle</p>
+          <!-- Cada .cred-tile abre el visor de certificados (main.js): data-pdf = PDF (opcional)
+               y .cred-tile__info (oculto) = especificación del título que se muestra arriba del diploma. -->
+          <ul class="cred-grid">
+            <li><button class="cred-tile cred-tile--copper" type="button" data-pdf="./static/certificados/cert-2021-operador-caex-mecanicos-electricos.pdf">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 7h18l-1.5 9H4.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 10.5h13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".6"/><path d="M20 10h5l4 5v5H3v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M22 10v5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="9" cy="22.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="23.5" cy="22.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="22.5" r="1.5" fill="currentColor"/><circle cx="23.5" cy="22.5" r="1.5" fill="currentColor"/></svg>
+              <span class="cred-tile__label">CAEX</span>
+              <span class="cred-tile__title" hidden data-en="Ultra-Class Haul Truck Operator, Open Pit">Operador de Camión de Extracción Alto Tonelaje Mina Rajo</span>
+              <span class="cred-tile__info" hidden><span data-en="Mechanical: CAT 793F, 797F · Electric: CAT 794 AC, Komatsu 830E, 930E and 980E">Mecánicos: CAT 793F, 797F · Eléctricos: CAT 794 AC, Komatsu 830E, 930E y 980E</span><small data-en="KH Capacitaciones · 200 hours · 2021">KH Capacitaciones · 200 horas · 2021</small></span>
+            </button></li>
+            <li><button class="cred-tile cred-tile--copper" type="button" data-pdf="./static/certificados/cert-2022-manipulador-explosivos-simin.pdf">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="14" width="5" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="14" width="5" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="16" y="14" width="5" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 19h15M13.5 14c0-4 3-5 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M22 4l1 2.5 2.5 1-2.5 1L22 11l-1-2.5-2.5-1 2.5-1z" fill="currentColor"/></svg>
+              <span class="cred-tile__label" data-en="Explosives">Explosivos</span>
+              <span class="cred-tile__title" hidden data-en="Explosives Handler, Underground Mining">Manipulador de Explosivos Minería Subterránea</span>
+              <span class="cred-tile__info" hidden><small data-en="KH Capacitaciones · Santa Inés Ingeniería · SIMIN 2021 · 24 hours · 2022">KH Capacitaciones · Santa Inés Ingeniería · SIMIN 2021 · 24 horas · 2022</small><small data-en="Also: electronic detonator programmer-calculator · DGMN · in progress">Además: programador calculista de detonadores electrónicos · DGMN · en proceso</small></span>
+            </button></li>
+            <li><button class="cred-tile cred-tile--cyan" type="button" data-pdf="./static/certificados/cert-2022-operador-rpas.pdf">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="13" width="8" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 14L7 9M20 14l5-5M12 18l-5 5M20 18l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="7" cy="8" rx="4.5" ry="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="25" cy="8" rx="4.5" ry="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="7" cy="24" rx="4.5" ry="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="25" cy="24" rx="4.5" ry="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="16" r="1" fill="currentColor"/></svg>
+              <span class="cred-tile__label" data-en="Drones">Drones</span>
+              <span class="cred-tile__title" hidden data-en="RPAS (drone) Operator">Operador de RPAS (drones)</span>
+              <span class="cred-tile__info" hidden><small data-en="HDRONES · Drone Academy of Chile · 12 hours · 2022">HDRONES · Academia de Drones de Chile · 12 horas · 2022</small></span>
+            </button></li>
+            <li><button class="cred-tile" type="button">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 21v-5l3-6c.4-.8 1.2-1.3 2.1-1.3h13.8c.9 0 1.7.5 2.1 1.3l3 6v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 16h24M4 21h24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9.5" cy="22" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="22.5" cy="22" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 12.5h14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".6"/></svg>
+              <span class="cred-tile__label" data-en="License B/D">Licencia B/D</span>
+              <span class="cred-tile__title" hidden data-en="Driver&#39;s licenses Class B and D">Licencias de conducir Clase B y D</span>
+              <span class="cred-tile__info" hidden><small data-en="Not published to protect my personal data.">No se publican para cuidar mis datos personales.</small><a class="license-request" href="mailto:sotelobuguenokenny@gmail.com?subject=Solicitud%20de%20licencias%20de%20conducir%20-%20Kenny%20Bugue%C3%B1o%20Sotelo" data-en-href="mailto:sotelobuguenokenny@gmail.com?subject=Driver%27s%20licenses%20request%20-%20Kenny%20Bugue%C3%B1o%20Sotelo" data-en="Request them directly from me, like my CV ✉">Solicítalas directamente conmigo, al igual que mi CV ✉</a></span>
+            </button></li>
+            <!-- Grúa horquilla: pendiente de datos de Kenny (nombre exacto, institución, año y PDF) -->
+            <li><button class="cred-tile cred-tile--cyan" type="button">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h17a3 3 0 0 1 3 3v15H9a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 21a3 3 0 0 0 3 3" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="16" y="17.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="currentColor">EN</text><circle cx="23" cy="24" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M21.6 26.5L21 30l2-1 2 1-.6-3.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              <span class="cred-tile__label" data-en="English B2">Inglés B2</span>
+              <span class="cred-tile__title" hidden data-en="Spanish: native · English: intermediate B2">Español nativo · Inglés intermedio B2</span>
+              <span class="cred-tile__info" hidden><small data-en="Let&#39;s Go Speak – SENCE · KOE Chile · English in progress">Let's Go Speak – SENCE · KOE Chile · inglés en proceso</small></span>
+            </button></li>
           </ul>
         </article>
 
@@ -1154,6 +1182,7 @@
       <a class="cert-viewer__pdf" href="#" target="_blank" rel="noopener" data-en="Open PDF ↗">Abrir PDF ↗</a>
     </div>
     <h3 class="cert-viewer__title" id="cert-viewer-title"></h3>
+    <div class="cert-viewer__sub" hidden></div>
     <div class="cert-viewer__pages"></div>
   </dialog>
 

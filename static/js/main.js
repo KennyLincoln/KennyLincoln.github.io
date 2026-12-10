@@ -374,21 +374,31 @@ function initCertViewer() {
     return Array.from({ length: total }, (_, i) => `${base}${i ? `-p${i + 1}` : ''}.jpg`);
   };
 
-  const open = (link) => {
-    const pdfUrl = link.getAttribute('href');
-    const label = link.textContent.trim();
-    lastTrigger = link;
-    titleEl.textContent = label;
-    pdfLink.href = pdfUrl;
-    pagesEl.replaceChildren(...previewUrls(pdfUrl).map((src, i, all) => {
-      const img = document.createElement('img');
-      img.src = src;
-      img.alt = all.length > 1 ? `${label} · ${i + 1}/${all.length}` : label;
-      img.decoding = 'async';
-      // Sin imagen de vista previa: se cierra el visor y se abre el PDF como antes
-      img.addEventListener('error', () => { close(); window.open(pdfUrl, '_blank', 'noopener'); }, { once: true });
-      return img;
-    }));
+  const subEl = viewer.querySelector('.cert-viewer__sub');
+
+  // show(): abre el visor. pdf = ruta del PDF (o null), info = nodo con la especificación (o null)
+  const show = ({ title, pdf, info, trigger }) => {
+    lastTrigger = trigger;
+    titleEl.textContent = title;
+    subEl.replaceChildren(...(info ? [info.cloneNode(true)] : []));
+    subEl.hidden = !info;
+    pdfLink.hidden = !pdf;
+    const pages = [];
+    if (pdf) {
+      pdfLink.href = pdf;
+      previewUrls(pdf).forEach((src, i, all) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = all.length > 1 ? `${title} · ${i + 1}/${all.length}` : title;
+        img.decoding = 'async';
+        // Sin imagen de vista previa: se cierra el visor y se abre el PDF como antes
+        img.addEventListener('error', () => { close(); window.open(pdf, '_blank', 'noopener'); }, { once: true });
+        pages.push(img);
+      });
+    }
+    pagesEl.replaceChildren(...pages);
+    pagesEl.hidden = !pages.length;
+    viewer.classList.toggle('cert-viewer--text', !pages.length);   // solo texto: visor más bajo
     pagesEl.scrollTop = 0;
     document.body.classList.add('modal-open');
     viewer.showModal();
@@ -397,6 +407,19 @@ function initCertViewer() {
     history.pushState({ certViewer: true }, '');
     pushed = true;
   };
+
+  const open = (link) => show({ title: link.textContent.trim(), pdf: link.getAttribute('href'), info: null, trigger: link });
+
+  // Íconos de "Licencias y credenciales": cada botón .cred-tile abre su credencial
+  // data-pdf = PDF (opcional) · .cred-tile__info (oculto) = especificación del título
+  document.querySelectorAll('.cred-tile').forEach((tile) => {
+    tile.addEventListener('click', () => show({
+      title: tile.querySelector('.cred-tile__title').textContent.trim(),
+      pdf: tile.dataset.pdf || null,
+      info: tile.querySelector('.cred-tile__info'),
+      trigger: tile,
+    }));
+  });
 
   const close = () => { if (viewer.open) viewer.close(); };
 

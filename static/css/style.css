@@ -1702,3 +1702,41 @@ body.modal-open { overflow: hidden; }
   .tl-item.tl-item--alt .tl-meta { grid-column: 3; text-align: left; }
   .tl-item.tl-item--alt .tl-skills { justify-content: flex-start; margin-left: 0; margin-right: auto; }
 }
+
+/* ===== v24 · Licencias y credenciales como íconos (clic = credencial en el visor) ===== */
+.cred-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.cred-tile {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 0.4rem 0.7rem;
+  font: inherit;
+  color: var(--text-dark);
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.cred-tile svg { width: 2.4rem; height: 2.4rem; color: var(--text-dark-muted); transition: color var(--transition); }
+.cred-tile--copper svg { color: var(--copper-ink); }
+.cred-tile--cyan svg { color: var(--cyan-ink); }
+.cred-tile__label { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; text-align: center; line-height: 1.25; }
+.cred-tile:hover, .cred-tile:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 8px 20px rgba(6, 182, 212, 0.18);
+  outline: none;
+}
+.cred-tile--copper:hover, .cred-tile--copper:focus-visible { border-color: var(--accent-copper); box-shadow: 0 8px 20px rgba(217, 119, 6, 0.18); }
+@media (prefers-reduced-motion: reduce) { .cred-tile { transition: none; } .cred-tile:hover { transform: none; } }
+
+/* Especificación del título dentro del visor */
+.cert-viewer__sub { display: flex; flex-direction: column; gap: 0.35rem; padding: 0 1rem 0.75rem; color: var(--text-muted); font-size: 0.88rem; }
+.cert-viewer__sub[hidden], .cert-viewer__pages[hidden], .cert-viewer__pdf[hidden] { display: none; }
+.cert-viewer__sub .cred-tile__info { display: flex !important; flex-direction: column; gap: 0.35rem; }
+.cert-viewer__sub small { font-size: 0.82rem; }
+.cert-viewer__sub .license-request { color: var(--accent-cyan); }
+.cert-viewer.cert-viewer--text { height: fit-content; }
