@@ -1786,3 +1786,17 @@ body.modal-open { overflow: hidden; }
   /* Contacto: datos y formulario lado a lado */
   .bento--contact { grid-template-columns: 2fr 3fr; }
 }
+
+/* v28: título de la lista de formación complementaria (sin viñeta) */
+.detail-list li.detail-list__lead { padding-left: 0; margin-top: 0.4rem; color: var(--text); }
+.detail-list li.detail-list__lead::before { content: none; }
+
+/* v30: filtros de Trayectoria con su color (Operaciones = naranjo cobre, Área Técnica = azul cian) */
+.filter--ops { color: var(--accent-copper); border-color: rgba(217, 119, 6, 0.45); }
+.filter--ops:hover { color: var(--accent-copper); border-color: var(--accent-copper); }
+.filter--ops.is-active { color: var(--bg-main); background: var(--accent-copper); border-color: var(--accent-copper); }
+.filter--tec { color: var(--accent-cyan); border-color: rgba(6, 182, 212, 0.45); }
+.filter--tec:hover { color: var(--accent-cyan); border-color: var(--accent-cyan); }
+.filter--tec.is-active { color: var(--bg-main); background: var(--accent-cyan); border-color: var(--accent-cyan); }
+.contact__avail { margin: 0.25rem 0 0.9rem; }
+@media (max-width: 600px) { .filter { padding: 0.45rem 0.8rem; font-size: 0.85rem; } }
