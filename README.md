@@ -13,7 +13,7 @@ Portafolio web bilingüe (ES / EN) con diseño **Bento Grid industrial**: oscuro
 
 | Métrica | Contexto |
 | :--- | :--- |
-| **+96 %** trazabilidad | Sistema de calidad ISO 9001:2015 · Enaex EMTS · Codelco División Gabriela Mistral |
+| **+99 %** trazabilidad | Sistema de calidad ISO 9001:2015 · Enaex EMTS · Codelco División Gabriela Mistral |
 | **36 HH → 1-3 HH** por ciclo QA/QC | Flujo de datos automatizado mina ↔ área técnica |
 | **80-100** personas lideradas (aprox.) | Paradas de planta y faenas mineras |
 | **0 CTP** | Incidentes con tiempo perdido · gestión HSEC bajo ISO 9001, 14001 y 45001 |
@@ -24,7 +24,7 @@ Portafolio web bilingüe (ES / EN) con diseño **Bento Grid industrial**: oscuro
 
 Ordenados del más reciente al más antiguo. Cada tarjeta abre un detalle con foto, aporte y herramientas.
 
-> 🔒 **Datos confidenciales:** los proyectos marcados con candado (Asistente IA, Marimaca, HACKAMINE, Switch ON y Enaex) usan información de empresas y clientes. En el sitio y en GitHub solo se publica un resumen. Si quieres ver el detalle, los datos o hacer preguntas, **agenda una reunión conmigo** por [LinkedIn](https://www.linkedin.com/in/klbs/) o desde el botón de WhatsApp del sitio.
+> 🔒 **Datos confidenciales:** los proyectos marcados con candado (Asistente IA, Marimaca, HACKAMINE, Desafío HEUMA, Switch ON y Enaex) usan información de empresas y clientes. En el sitio y en GitHub solo se publica un resumen. Si quieres ver el detalle, los datos o hacer preguntas, **agenda una reunión conmigo** por [LinkedIn](https://www.linkedin.com/in/klbs/) o desde el botón de WhatsApp del sitio.
 
 | Año | Caso | Organización | Estado |
 | :--- | :--- | :--- | :--- |
@@ -32,8 +32,9 @@ Ordenados del más reciente al más antiguo. Cada tarjeta abre un detalle con fo
 | 2026 | **Trazabilidad Sondajes AR-DDH**: controles digitales, checklists y reportes · 9 meses de campaña | Marimaca Copper · Copacoyo SpA | 🔒 Confidencial · agenda una reunión |
 | 2025 | **HACKAMINE · Minería 4.0**: 3 desafíos reales de BHP | BHP · Consorcio HEUMA · Fundación Chile | 🔒 Confidencial · agenda una reunión |
 | 2025 | **Soluciones Digitales para la Minería**: electivo con evaluación formato Hackamine | BHP · Consorcio HEUMA (UA · UCN) | ✅ |
+| 2024 | **Desafío HEUMA · Optimización de Molienda Secundaria**: modelo que predice la presión de la batería de hidrociclones (Python, Google Colab, CRISP-DM) | BHP Analítica Avanzada · Consorcio HEUMA | 🔒 Confidencial · repositorio privado |
 | 2023 | **Switch ON · Lavado Sustentable de Maquinaria**: aguas grises + energías renovables | Emprendimiento EBCT (Antofatek · ACECyT) | 🔒 Confidencial · agenda una reunión |
-| 2022 | **Automatización QA/QC ISO 9001**: 36 HH → 1-3 HH por ciclo · +96 % trazabilidad | Enaex EMTS · Codelco DGM | 🔒 Confidencial · agenda una reunión |
+| 2022 | **Automatización QA/QC ISO 9001**: 36 HH → 1-3 HH por ciclo · +99 % trazabilidad | Enaex EMTS · Codelco DGM | 🔒 Confidencial · agenda una reunión |
 
 ## 🎓 Formación, licencias y certificaciones
 
