@@ -50,9 +50,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 
-  <link rel="stylesheet" href="./static/css/style.css?v=20">  <!-- ?v= sube el número en cada cambio de CSS/JS para que el navegador no use la versión vieja -->
+  <link rel="stylesheet" href="./static/css/style.css?v=23">  <!-- ?v= sube el número en cada cambio de CSS/JS para que el navegador no use la versión vieja -->
   <!-- defer: el JS se ejecuta cuando el HTML ya está listo, sin bloquear el render -->
-  <script src="./static/js/main.js?v=20" defer></script>
+  <script src="./static/js/main.js?v=23" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
@@ -92,7 +92,7 @@
         <div class="hero__content">
           <p class="availability">
             <span class="availability__dot" aria-hidden="true"></span>
-            <span data-en="<strong>Available</strong> to work in Chile and abroad · Mine-site rosters · IT projects"><strong>Disponible</strong> para trabajar en Chile y el extranjero · Turnos faena · Proyectos TI</span>
+            <span data-en="<strong>Available</strong> abroad · Mine-site rosters · IT projects"><strong>Disponible</strong> para Extranjero · Turnos Faena · Proyectos TI</span>
           </p>
           <h1 id="hero-title" class="hero__title">
             Kenny Lincoln <span class="text-copper">Bugueño Sotelo</span>
@@ -411,10 +411,10 @@
           </div>
         </article>
 
-        <!-- ===== Caso 5 · Desafío HEUMA 2024 (datos confidenciales: notebook y Excel en repositorio privado) =====
-             Sin foto: se muestra el ícono de respaldo. Si luego tienes una foto, agrega un <img> como en los otros casos. -->
+        <!-- ===== Caso 5 · Desafío HEUMA 2024 (datos confidenciales: notebook y Excel en repositorio privado) ===== -->
         <article class="card project project--cyan reveal">
           <figure class="project__media">
+            <img src="./static/img/proyecto-desafio-heuma.jpg" alt="Sala de Sesiones HEUMA con la presentación de BHP Advanced Analytics proyectada, el pendón de Sesiones HEUMA y el letrero del Consorcio HEUMA" data-en-alt="HEUMA Sessions room with the BHP Advanced Analytics presentation on screen, the HEUMA Sessions banner and the HEUMA Consortium sign" width="1600" height="900" loading="lazy" decoding="async">
             <div class="media-fallback" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8M17 6h2v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span data-en="Machine learning · Grinding">Machine learning · Molienda</span>
@@ -672,13 +672,13 @@
               <span class="tl-date" data-en="Jan - Jun 2025">Ene - Jun 2025</span>
               <span class="tl-org">Servicop</span>
               <span class="tl-client" data-en="Potrerillos · Chañaral, Chile">Potrerillos · Chañaral, Chile</span>
-              <ul class="tl-skills" aria-label="Competencias" data-en-aria-label="Competencies"><li data-en="Maintenance scheduling">Programación de mantenimiento</li><li data-en="Work orders (WO)">Órdenes de trabajo (OT)</li><li data-en="SAP reporting">Reportabilidad en SAP</li><li data-en="Concentrator plant">Planta concentradora</li></ul>
+              <ul class="tl-skills" aria-label="Competencias" data-en-aria-label="Competencies"><li data-en="Maintenance scheduling">Programación de mantenimiento</li><li data-en="Work orders (WO)">Órdenes de trabajo (OT)</li><li data-en="SAP reporting">Reportabilidad en SAP</li><li data-en="Plant maintenance">Mantenimiento en planta</li></ul>
             </div>
             <span class="timeline-node" aria-hidden="true"></span>
             <div class="card tl-body">
-              <!-- Foto pendiente: cuando tengas una foto de Potrerillos, agrega aquí un <figure class="tl-photo"> como en los demás cargos -->
+              <figure class="tl-photo"><img src="./static/img/trayectoria-servicop-potrerillos.jpg" alt="Sala de control con pantallas de supervisión del proceso y escritorio de programación de mantenimiento en Potrerillos" data-en-alt="Control room with process monitoring screens and the maintenance scheduling desk at Potrerillos" width="960" height="540" loading="lazy" decoding="async"></figure>
               <h3 class="tl-role" data-en="Maintenance Scheduler (Spot)">Programador de Mantenimiento (Spot)</h3>
-              <p class="tl-text" data-en="Scheduling and follow-up of maintenance work orders at the concentrator plant, with SAP reporting.">Programación y seguimiento de OT de mantenimiento en planta concentradora, con reportabilidad en SAP.</p>
+              <p class="tl-text" data-en="Scheduling and follow-up of maintenance work orders at the plant, with SAP reporting.">Programación y seguimiento de OT de mantenimiento en planta, con reportabilidad en SAP.</p>
               <p class="tl-badges"><span class="badge badge--copper" data-en="Operations">Operaciones</span><span class="badge badge--copper" data-en="Maintenance">Mantenimiento</span><span class="badge badge--cyan">SAP</span></p>
             </div>
           </li>
@@ -937,31 +937,42 @@
         <!-- Certificaciones 2021 - 2026 (todas las del CV) -->
         <article class="card cert-card reveal">
           <h3 class="card__title" data-en="Certifications and specializations · 2021 - 2026">Certificaciones y especializaciones · 2021 - 2026</h3>
-          <p class="cert-hint" data-en="👆 Click a name to view its credential">👆 Haz clic en un nombre para ver su credencial</p>
+          <p class="cert-hint" data-en="👆 Click a year to see its certifications, and a name to view its credential">👆 Haz clic en un año para ver sus certificaciones, y en un nombre para ver su credencial</p>
           <ol class="cert-list">
-            <li class="cert-year"><span class="cert-year__label">2026</span>
+            <li class="cert-year">
+              <details>
+                <summary><span class="cert-year__label">2026</span> <span class="cert-year__count" data-en="3 certificates">3 certificaciones</span></summary>
               <ul>
                 <li><strong data-en="Specialization in AI development">Especialización en desarrollo con Inteligencia Artificial</strong> <span class="cert-status"><span class="status-badge__dot" aria-hidden="true"></span><span data-en="In progress">Cursando</span></span><span>Skillnest · Accenture Chile · CCHIA</span></li>
                 <li data-cert="./static/certificados/cert-2026-fullstack-python-ia.pdf"><strong data-en="Full Stack Python Development + AI Augmentation (black belt)">Desarrollo Full Stack Python + IA Augmentation (cinturón negro)</strong><span>Skillnest · Nuevos Tesoros · Escondida | BHP</span></li>
                 <li data-cert="./static/certificados/cert-2026-asistentes-codigo-llms.pdf"><strong data-en="Code Assistants and LLMs in Software Development">Asistentes de Código y LLMs en Desarrollo de Software</strong><span data-en="Skillnest · AI tools for developers · 12 hours">Skillnest · Herramientas de IA para programadores · 12 horas</span></li>
               </ul>
+              </details>
             </li>
-            <li class="cert-year"><span class="cert-year__label">2025</span>
+            <li class="cert-year">
+              <details>
+                <summary><span class="cert-year__label">2025</span> <span class="cert-year__count" data-en="3 certificates">3 certificaciones</span></summary>
               <ul>
                 <li data-cert="./static/certificados/cert-2025-electricidad-industrial-automatizacion.pdf"><strong data-en="Industrial Electricity with an introduction to Industrial Automation">Electricidad Industrial con introducción a la Automatización Industrial</strong><span>Talento Local · Nuevos Tesoros · Escondida | BHP</span></li>
                 <li data-cert="./static/certificados/cert-2025-instalaciones-electricas-f-g.pdf"><strong data-en="Electrical Installations, Types F and G">Instalaciones Eléctricas Tipo F y G</strong><span data-en="Talento Local · Nuevos Tesoros 2025 · 350 hours">Talento Local · Nuevos Tesoros 2025 · 350 horas</span></li>
                 <li data-cert="./static/certificados/cert-2025-soluciones-digitales-mineria.pdf"><strong data-en="Digital Solutions for Mining 2025">Soluciones Digitales para la Minería 2025</strong><span data-en="BHP · HEUMA Consortium (UCN · UA) · 35 hours">BHP · Consorcio HEUMA (UCN · UA) · 35 horas</span></li>
               </ul>
+              </details>
             </li>
-            <li class="cert-year"><span class="cert-year__label">2024</span>
+            <li class="cert-year">
+              <details>
+                <summary><span class="cert-year__label">2024</span> <span class="cert-year__count" data-en="4 certificates">4 certificaciones</span></summary>
               <ul>
                 <li data-cert="./static/certificados/cert-2024-bootcamp-web-front-end.pdf"><strong data-en="Web and Front-End Development Bootcamp with JavaScript (yellow belt)">Bootcamp Desarrollo Web y Front End con JavaScript (cinturón amarillo)</strong><span>Coding Dojo · Escondida | BHP</span></li>
                 <li data-cert="./static/certificados/cert-2024-python-planificacion-minas.pdf"><strong data-en="Python Applications for Open-Pit Mine Planning">Aplicaciones en Python para Planificación de Minas a Cielo Abierto</strong><span data-en="Nube Minera · 8 hours">Nube Minera · 8 horas</span></li>
                 <li data-cert="./static/certificados/cert-2024-python-perforacion-tronadura.pdf"><strong data-en="Python Applications for Rock Drilling and Blasting">Aplicaciones en Python para Perforación y Tronadura de Rocas</strong><span data-en="Nube Minera · Universidad Santo Tomás · 8 hours">Nube Minera · Universidad Santo Tomás · 8 horas</span></li>
                 <li data-cert="./static/certificados/cert-2024-eficiencia-energetica.pdf"><strong data-en="Energy efficiency: an opportunity for sustainable development">Eficiencia energética: una oportunidad para el desarrollo sostenible</strong><span data-en="Chilean Energy Sustainability Agency · EUROCLIMA">Agencia de Sostenibilidad Energética · EUROCLIMA</span></li>
               </ul>
+              </details>
             </li>
-            <li class="cert-year"><span class="cert-year__label">2023</span>
+            <li class="cert-year">
+              <details>
+                <summary><span class="cert-year__label">2023</span> <span class="cert-year__count" data-en="6 certificates">6 certificaciones</span></summary>
               <ul>
                 <li data-cert="./static/certificados/cert-2023-ebct-antofatek.pdf"><strong data-en="Promotion and Strengthening of Science-and-Technology-Based Companies and Ventures “AntofaTek”">Fomento y Fortalecimiento para el Desarrollo de Empresas y Emprendimientos de Base Científico-Tecnológica “AntofaTek”</strong><span data-en="Quintil Valley Innovation Agency">Agencia de Innovación Quintil Valley</span></li>
                 <li data-cert="./static/certificados/cert-2023-ebct-acecyt-pctucn.pdf"><strong data-en="EBCT Training Course: Science-and-Technology-Based Ventures and Companies">Curso de Formación EBCT: Emprendimientos y Empresas de Base Científico Tecnológica</strong><span data-en="ACECyT · UCN Science and Technology Park · 13.5 hours">ACECyT · Parque Científico Tecnológico UCN · 13,5 horas</span></li>
@@ -970,22 +981,29 @@
                 <li data-cert="./static/certificados/cert-2023-ernc.pdf"><strong data-en="Online Training in Non-Conventional Renewable Energy (NCRE)">Capacitación Online de Energías Renovables No Convencionales (ERNC)</strong><span data-en="Suma+Energía project · CORFO · 4 hours">Proyecto Suma+Energía · CORFO · 4 horas</span></li>
                 <li data-cert="./static/certificados/cert-2023-cambio-climatico.pdf"><strong data-en="Climate change: from thinking to action">Cambio climático: del pensamiento a la acción</strong><span data-en="Chilean Energy Sustainability Agency · EUROCLIMA">Agencia de Sostenibilidad Energética · EUROCLIMA</span></li>
               </ul>
+              </details>
             </li>
-            <li class="cert-year"><span class="cert-year__label">2022</span>
+            <li class="cert-year">
+              <details>
+                <summary><span class="cert-year__label">2022</span> <span class="cert-year__count" data-en="4 certificates">4 certificaciones</span></summary>
               <ul>
                 <li data-cert="./static/certificados/cert-2022-sig-trinorma-iso.pdf"><strong data-en="Integrated Management System Implementer, ISO 9001, 14001 and 45001">Implementador de Sistema de Gestión Integrado Normas ISO 9001, 14001 y 45001</strong><span data-en="KH Capacitaciones · 16 hours">KH Capacitaciones · 16 horas</span></li>
                 <li data-cert="./static/certificados/cert-2022-manipulador-explosivos-simin.pdf"><strong data-en="Explosives Handler, Underground Mining">Manipulador de Explosivos Minería Subterránea</strong><span data-en="KH Capacitaciones · Santa Inés Ingeniería · SIMIN 2021 · 24 hours">KH Capacitaciones · Santa Inés Ingeniería · SIMIN 2021 · 24 horas</span></li>
                 <li data-cert="./static/certificados/cert-2022-operador-rpas.pdf"><strong data-en="RPAS (drone) Operator">Operador de RPAS</strong><span data-en="HDRONES · Drone Academy of Chile · 12 hours">HDRONES · Academia de Drones de Chile · 12 horas</span></li>
                 <li data-cert="./static/certificados/cert-2022-rocas-reactivas-enaex.pdf"><strong data-en="Reactive Rocks Masterclass">Masterclass Rocas Reactivas</strong><span>Enaex Academy</span></li>
               </ul>
+              </details>
             </li>
-            <li class="cert-year"><span class="cert-year__label">2021</span>
+            <li class="cert-year">
+              <details>
+                <summary><span class="cert-year__label">2021</span> <span class="cert-year__count" data-en="4 certificates">4 certificaciones</span></summary>
               <ul>
                 <li data-cert="./static/certificados/cert-2021-operador-caex-mecanicos-electricos.pdf"><strong data-en="Ultra-Class Haul Truck Operator, Open Pit (Mechanical: CAT 793F, 797F · Electric: CAT 794 AC, Komatsu 830E, 930E and 980E)">Operador de Camión de Extracción Alto Tonelaje Mina Rajo (Mecánicos: CAT 793F, 797F · Eléctricos: CAT 794 AC, Komatsu 830E, 930E y 980E)</strong><span data-en="KH Capacitaciones · 200 hours">KH Capacitaciones · 200 horas</span></li>
                 <li data-cert="./static/certificados/cert-2021-planificacion-obras-subterraneas.pdf"><strong data-en="Integrated Mine Planning in Operations for the Underground Construction Stage">Planificación Minera Integrada en la Operación para la Etapa de Construcción de Obras Subterráneas</strong><span data-en="University of Santiago de Chile · XXII SIMIN · 12 hours">Universidad de Santiago de Chile · XXII SIMIN · 12 horas</span></li>
                 <li data-cert="./static/certificados/cert-2021-mediciones-esfuerzos.pdf"><strong data-en="Introduction to Stress Measurement Techniques">Introducción a las Técnicas de Mediciones de Esfuerzos</strong><span data-en="University of Santiago de Chile · XXII SIMIN · 6 hours">Universidad de Santiago de Chile · XXII SIMIN · 6 horas</span></li>
                 <li data-cert="./static/certificados/cert-2021-empleabilidad-heuma.pdf"><strong data-en="Employability Skills Development">Desarrollo de Competencias para la Empleabilidad</strong><span data-en="University of Antofagasta · HEUMA Consortium · BHP · 56 hours">Universidad de Antofagasta · Consorcio HEUMA · BHP · 56 horas</span></li>
               </ul>
+              </details>
             </li>
           </ol>
         </article>

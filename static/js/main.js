@@ -231,10 +231,15 @@ function initExperienceFilter(timeline) {
         void item.offsetWidth;                 // reinicia la animación CSS
         item.classList.add('is-filtered-in');
       }
+      // Zigzag (escritorio): uno a la derecha, el siguiente a la izquierda, contando solo los visibles
+      item.classList.toggle('tl-item--alt', show && visible % 2 === 0);
     });
     if (status) status.textContent = t('filterStatus', { visible, total: items.length });
     timeline.refresh();                        // nueva altura del eje y del progreso
   };
+
+  // Zigzag inicial (todos visibles)
+  items.forEach((item, i) => item.classList.toggle('tl-item--alt', i % 2 === 1));
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
