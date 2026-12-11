@@ -5,13 +5,15 @@ venv/
 __pycache__/
 *.pyc
 
-# Privacidad: el CV y los documentos personales NO se publican en GitHub.
-# El CV se comparte solo con reclutadores que lo soliciten por correo.
+# Privacidad: los documentos personales originales NO se publican en GitHub.
+# El CV público va aparte en static/cv/ (excepción más abajo).
 docs/
 static/docs/
 *.pdf
 # Excepción: solo se publican las copias limpias cert-*.pdf (sin RUT). Tus originales quedan privados.
 !static/certificados/cert-*.pdf
+# Excepción: CV público para reclutadores (sin RUT ni dirección)
+!static/cv/CV-Kenny-Bugueno-Sotelo.pdf
 
 # Fotos originales sin optimizar (pesadas): el sitio usa las versiones .jpg optimizadas
 *.HEIC

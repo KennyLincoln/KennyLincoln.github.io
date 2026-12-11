@@ -50,9 +50,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 
-  <link rel="stylesheet" href="./static/css/style.css?v=31">  <!-- ?v= sube el número en cada cambio de CSS/JS para que el navegador no use la versión vieja -->
+  <link rel="stylesheet" href="./static/css/style.css?v=32">  <!-- ?v= sube el número en cada cambio de CSS/JS para que el navegador no use la versión vieja -->
   <!-- defer: el JS se ejecuta cuando el HTML ya está listo, sin bloquear el render -->
-  <script src="./static/js/main.js?v=31" defer></script>
+  <script src="./static/js/main.js?v=32" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
@@ -108,10 +108,10 @@
           
           <div class="hero__actions">
             <a class="btn btn--primary" href="#proyectos" data-en="See impact cases">Ver casos de impacto</a>
-            <!-- CV privado: no se publica el PDF. El reclutador lo pide por correo (mensaje prellenado). -->
-            <a class="btn btn--secondary" href="mailto:sotelobuguenokenny@gmail.com?subject=Solicitud%20de%20CV%20-%20Kenny%20Bugue%C3%B1o%20Sotelo&amp;body=Hola%20Kenny%2C%20revis%C3%A9%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20recibir%20tu%20CV.%0A%0ANombre%3A%0AEmpresa%3A%0ACargo%20o%20vacante%3A%0A%0ASaludos." data-en-href="mailto:sotelobuguenokenny@gmail.com?subject=CV%20request%20-%20Kenny%20Bugue%C3%B1o%20Sotelo&amp;body=Hi%20Kenny%2C%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20receive%20your%20CV.%0A%0AName%3A%0ACompany%3A%0ARole%20or%20vacancy%3A%0A%0ABest%20regards.">
-              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-              <span data-en="Request CV">Solicitar CV</span>
+            <!-- CV público (decisión de Kenny, 10 dic 2026): PDF en static/cv/. -->
+            <a class="btn btn--secondary" href="./static/cv/CV-Kenny-Bugueno-Sotelo.pdf" target="_blank" rel="noopener" download="CV-Kenny-Bugueno-Sotelo.pdf">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-en="Download CV (PDF)">Descargar CV (PDF)</span>
             </a>
           </div>
           <div class="hero__links">
@@ -1094,15 +1094,15 @@
               <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19l-4 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
               <span data-en="Message on WhatsApp">Escribir por WhatsApp</span>
             </a>
-            <a class="btn btn--secondary" href="mailto:sotelobuguenokenny@gmail.com?subject=Solicitud%20de%20CV%20-%20Kenny%20Bugue%C3%B1o%20Sotelo&amp;body=Hola%20Kenny%2C%20revis%C3%A9%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20recibir%20tu%20CV.%0A%0ANombre%3A%0AEmpresa%3A%0ACargo%20o%20vacante%3A%0A%0ASaludos." data-en-href="mailto:sotelobuguenokenny@gmail.com?subject=CV%20request%20-%20Kenny%20Bugue%C3%B1o%20Sotelo&amp;body=Hi%20Kenny%2C%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20receive%20your%20CV.%0A%0AName%3A%0ACompany%3A%0ARole%20or%20vacancy%3A%0A%0ABest%20regards.">
-              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-              <span data-en="Request CV">Solicitar CV</span>
+            <a class="btn btn--secondary" href="./static/cv/CV-Kenny-Bugueno-Sotelo.pdf" target="_blank" rel="noopener" download="CV-Kenny-Bugueno-Sotelo.pdf">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-en="Download CV (PDF)">Descargar CV (PDF)</span>
             </a>
             <a class="btn btn--ghost" href="https://www.linkedin.com/in/klbs/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a class="btn btn--ghost" href="https://github.com/KennyLincoln" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
 
-          <p class="cv-note" data-en="Are you a recruiter interested in my CV? Contact me!">¿Eres reclutador y te interesa mi CV? ¡Contáctame!</p>
+          <p class="cv-note" data-en="Are you a recruiter? Download my CV or write to me and I will reply soon.">¿Eres reclutador? Descarga mi CV o escríbeme y te respondo pronto.</p>
         </article>
 
         <!-- Formulario estático validado con HTML5 + JS.
