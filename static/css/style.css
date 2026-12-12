@@ -1800,3 +1800,15 @@ body.modal-open { overflow: hidden; }
 .filter--tec.is-active { color: var(--bg-main); background: var(--accent-cyan); border-color: var(--accent-cyan); }
 .contact__avail { margin: 0.25rem 0 0.9rem; }
 @media (max-width: 600px) { .filter { padding: 0.45rem 0.8rem; font-size: 0.85rem; } }
+
+/* ---------- V2 · Fotos del modal "Ver detalle del caso" ----------
+   En notebook la foto iba en una columna alta y se recortaba (zoom).
+   Ahora va arriba, completa en 16:9, y el texto debajo. */
+.case-modal .project__media img { transform: none !important; }
+@media (min-width: 1024px) {
+  .case-modal { width: min(92vw, 56rem); }
+  .case-modal__inner { display: block; }
+  .case-modal__media .project__media { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+  .case-modal__body { max-height: none; overflow: visible; padding: 1.75rem 2rem 2rem; }
+}
+#contacto .contact__intro { text-align: justify; hyphens: auto; }
