@@ -710,8 +710,8 @@ let currentLang = 'es';
 
 const MESSAGES = {
   es: {
-    pageTitle: 'Kenny Bugueño Sotelo | Ingeniero en Minas · Full-Stack Python & IA',
-    pageDescription: 'Ingeniero de Ejecución en Minas y Desarrollador Full-Stack / IA: conecto la operación en terreno con soluciones digitales para la seguridad, la trazabilidad y la toma de decisiones.',
+    pageTitle: 'Kenny Bugueño Sotelo | Ingeniero en Minas · Python e IA aplicada',
+    pageDescription: 'Kenny Bugueño Sotelo, Ingeniero en Minas en Calama y Antofagasta. Supervisión en faena + Python e IA: QA/QC de 36 a 1-3 HH y 97 % de cumplimiento geotécnico.',
     filterStatus: 'Mostrando {visible} de {total} experiencias',
     copy: 'Copiar',
     copied: 'Copiado ✓',
@@ -730,8 +730,8 @@ const MESSAGES = {
     formThanks: '¡Gracias, {name}! Se abrió tu correo con el mensaje listo: presiona Enviar y te responderé pronto.',
   },
   en: {
-    pageTitle: 'Kenny Bugueño Sotelo | Mining Engineer · Full-Stack Python & AI',
-    pageDescription: 'Mining Engineer and Full-Stack / AI Developer: I connect field operations with digital solutions for safety, traceability and decision-making.',
+    pageTitle: 'Kenny Bugueño Sotelo | Mining Engineer · Applied Python & AI',
+    pageDescription: 'Kenny Bugueño Sotelo, Mining Engineer in Calama and Antofagasta, Chile. Mine-site supervision + Python and AI: QA/QC from 36 to 1-3 man-hours per cycle and 97% geotechnical compliance.',
     filterStatus: 'Showing {visible} of {total} roles',
     copy: 'Copy',
     copied: 'Copied ✓',
