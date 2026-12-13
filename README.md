@@ -13,7 +13,7 @@ Portafolio web bilingüe (ES / EN) con diseño **Bento Grid industrial**: oscuro
 
 | Métrica | Contexto |
 | :--- | :--- |
-| **+97 %** trazabilidad | Sistema de calidad ISO 9001:2015 · Enaex EMTS · Codelco División Gabriela Mistral |
+| **97 %** cumplimiento geotécnico | Diseño de taludes · 2.074 m de tronadura de contorno · Enaex EMTS · Codelco DGM |
 | **36 HH → 1-3 HH** por ciclo QA/QC | Flujo de datos automatizado mina ↔ área técnica |
 | **100** personas lideradas (aprox.) | Paradas de planta y faenas mineras |
 | **0 CTP** | Incidentes con tiempo perdido · gestión HSEC bajo ISO 9001, 14001 y 45001 |
@@ -34,7 +34,7 @@ Ordenados del más reciente al más antiguo, en 3 columnas en notebook y 2 en ce
 | 2025 | **Soluciones Digitales para la Minería**: electivo con evaluación formato Hackamine | BHP · Consorcio HEUMA (UA · UCN) | ✅ |
 | 2024 | **Desafío HEUMA · Optimización de Molienda Secundaria**: modelo que predice la presión de la batería de hidrociclones (Python, Google Colab, CRISP-DM) | BHP Analítica Avanzada · Consorcio HEUMA | 🔒 Confidencial · repositorio privado |
 | 2023 | **Switch ON · Lavado Sustentable de Maquinaria**: aguas grises + energías renovables | Emprendimiento EBCT (Antofatek · ACECyT) | 🔒 Confidencial · agenda una reunión |
-| 2022 | **Automatización QA/QC ISO 9001**: 36 HH → 1-3 HH por ciclo · +99 % trazabilidad | Enaex EMTS · Codelco DGM | 🔒 Confidencial · agenda una reunión |
+| 2022 | **Automatización QA/QC ISO 9001**: 36 HH → 1-3 HH por ciclo · 97 % cumplimiento geotécnico | Enaex EMTS · Codelco DGM | 🔒 Confidencial · agenda una reunión |
 
 ## 🎓 Formación, licencias y certificaciones
 
