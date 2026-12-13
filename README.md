@@ -13,9 +13,9 @@ Portafolio web bilingüe (ES / EN) con diseño **Bento Grid industrial**: oscuro
 
 | Métrica | Contexto |
 | :--- | :--- |
-| **+99 %** trazabilidad | Sistema de calidad ISO 9001:2015 · Enaex EMTS · Codelco División Gabriela Mistral |
+| **+97 %** trazabilidad | Sistema de calidad ISO 9001:2015 · Enaex EMTS · Codelco División Gabriela Mistral |
 | **36 HH → 1-3 HH** por ciclo QA/QC | Flujo de datos automatizado mina ↔ área técnica |
-| **80-100** personas lideradas (aprox.) | Paradas de planta y faenas mineras |
+| **100** personas lideradas (aprox.) | Paradas de planta y faenas mineras |
 | **0 CTP** | Incidentes con tiempo perdido · gestión HSEC bajo ISO 9001, 14001 y 45001 |
 | **100 %** trazabilidad de muestras | Planta piloto Jameson Cell · Minera Escondida BHP |
 | **+120** pruebas automatizadas | Asistente IA con RAG y API · Proyecto en ejecución |
