@@ -744,8 +744,8 @@ let currentLang = 'es';
 
 const MESSAGES = {
   es: {
-    pageTitle: 'Kenny Bugueño Sotelo | Ingeniero en Minas · Python e IA aplicada',
-    pageDescription: 'Kenny Bugueño Sotelo, Ingeniero en Minas en Calama y Antofagasta. Supervisión en faena + Python e IA: QA/QC de 36 a ~1 HH y 97 % de cumplimiento geotécnico.',
+    pageTitle: 'Kenny Bugueño Sotelo | Ingeniero en Minas · Python, IA y Minería 4.0',
+    pageDescription: 'Ingeniero en Minas en Calama: faena en Codelco y BHP + Python e IA con RAG. Automaticé QA/QC ISO 9001 de 36 a ~1 HH. Minería 4.0.',
     filterStatus: 'Mostrando {visible} de {total} experiencias',
     copy: 'Copiar',
     copied: 'Copiado ✓',
@@ -764,8 +764,8 @@ const MESSAGES = {
     formThanks: '¡Gracias, {name}! Se abrió tu correo con el mensaje listo: presiona Enviar y te responderé pronto.',
   },
   en: {
-    pageTitle: 'Kenny Bugueño Sotelo | Mining Engineer · Applied Python & AI',
-    pageDescription: 'Kenny Bugueño Sotelo, Mining Engineer in Calama and Antofagasta, Chile. Mine-site supervision + Python and AI: QA/QC from 36 to ~1 man-hour per cycle and 97% geotechnical compliance.',
+    pageTitle: 'Kenny Bugueño Sotelo | Mining Engineer · Python, AI & Mining 4.0',
+    pageDescription: 'Mining Engineer in Calama, Chile: site work for Codelco and BHP + Python and AI with RAG. Automated ISO 9001 QA/QC from 36 to ~1 man-hour. Mining 4.0.',
     filterStatus: 'Showing {visible} of {total} roles',
     copy: 'Copy',
     copied: 'Copied ✓',
