@@ -669,6 +669,9 @@ function initCaseModal() {
       // Las etiquetas del stack viven en la tarjeta: se copian bajo "Stack usado / Enfoque"
       const tags = card.querySelector('.project__tags');
       if (tags) copy.appendChild(tags.cloneNode(true));
+      // v61: el aviso de acceso reservado también va en el modal
+      const reserved = card.querySelector('.project__confidential');
+      if (reserved) copy.appendChild(reserved.cloneNode(true));
       slots.detail.replaceChildren(copy);
     } else {
       slots.detail.replaceChildren();

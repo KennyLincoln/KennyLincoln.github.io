@@ -2127,3 +2127,15 @@ html:not(.js) #contact-form-card[hidden] { display: block; }
   .bento--featured .project:not(.project--featured) .project__confidential > span:not(.project__confidential-icon) { display: none; }
   .bento--featured .project:not(.project--featured) .project__confidential { flex-wrap: nowrap; align-items: flex-start; }
 }
+
+/* ---------- v61 · Los 4 casos de "Ver 4 casos más" también muestran Problema / Acción y el acceso reservado ---------- */
+.bento--more .case > .case__row:not(.case__row--impact) { display: grid; }
+.bento--more .project__confidential { display: flex; margin: 0.1rem 0 0.2rem; font-size: 0.78rem; }
+@media (max-width: 600px) {
+  /* Celular 2x2: solo Impacto + llave con "pide una sesión privada 1:1" */
+  .bento--more .case > .case__row:not(.case__row--impact) { display: none; }
+  .bento--more .project__confidential { flex-wrap: nowrap; align-items: flex-start; font-size: 0.66rem; }
+  .bento--more .project__confidential > span:not(.project__confidential-icon) { display: none; }
+}
+/* Modal: el acceso reservado también aparece en el detalle del caso */
+.case-modal .project__confidential { margin: 1rem 0 0; }
