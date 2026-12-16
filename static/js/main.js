@@ -14,6 +14,9 @@
      9. Idioma Español / English (botón ES / EN en la cabecera)
     10. Contador de visitas discreto (GoatCounter, sin cookies)
     11. Carrusel "En terreno" (deslizar, flechas, puntos y teclado)
+    12. v50 · Divulgación progresiva: "Ver 4 casos más", trayectoria
+        compacta (4 cargos recientes + "Ver trayectoria completa"),
+        detalle de cada cargo en el modal y Formación en pestañas
    ================================================================ */
 
 'use strict';
@@ -30,6 +33,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const timeline = initTimeline();
   initLanguage(timeline);              // primero el idioma: el resto usa t()
   initExperienceFilter(timeline);
+  initTimelineMore(timeline);          // v50: 4 cargos visibles + "Ver trayectoria completa"
+  initMoreToggles();                   // v50: "Ver 4 casos más"
+  initTabs();                          // v50: Formación · Licencias · Certificaciones
   initCopyEmail();
   initCertificates();
   initContactForm();
@@ -619,7 +625,8 @@ function initProjectMedia(figure) {
 function initCaseModal() {
   const modal = document.getElementById('case-modal');
   const buttons = document.querySelectorAll('.project__more');
-  if (!modal || !buttons.length) return;
+  const roleButtons = document.querySelectorAll('.tl-more');
+  if (!modal || (!buttons.length && !roleButtons.length)) return;
 
   const slots = {
     media: modal.querySelector('.case-modal__media'),
@@ -637,6 +644,11 @@ function initCaseModal() {
     figure.classList.remove('is-loaded', 'is-broken');
     const img = figure.querySelector('img');
     if (img) img.loading = 'eager';
+    // v56: si la tarjeta usa un recorte, el modal muestra la foto completa (data-full)
+    if (img && img.dataset.full) {
+      img.src = img.dataset.full;
+      figure.classList.add('project__media--full');
+    }
     slots.media.replaceChildren(figure);
     initProjectMedia(figure);
 
@@ -665,8 +677,27 @@ function initCaseModal() {
     modal.classList.toggle('project--copper', card.classList.contains('project--copper'));
   };
 
-  const open = (card, trigger) => {
-    fill(card);
+  // v50 · Cargo de Trayectoria: foto, empresa, cargo, texto y competencias
+  const fillRole = (item) => {
+    const photo = item.querySelector('.tl-photo');
+    slots.media.replaceChildren(...(photo ? [photo.cloneNode(true)] : []));
+    const pick = (sel) => {
+      const el = item.querySelector(sel);
+      return el ? el.textContent.trim() : '';
+    };
+    slots.org.textContent = [pick('.tl-org'), pick('.tl-client'), pick('.tl-date')].filter(Boolean).join(' · ');
+    slots.title.textContent = pick('.tl-role');
+    const text = item.querySelector('.tl-text');
+    slots.caseBox.replaceChildren(...(text ? [text.cloneNode(true)] : []));
+    const extra = [item.querySelector('.tl-skills'), item.querySelector('.tl-badges')]
+      .filter(Boolean)
+      .map((el) => el.cloneNode(true));
+    slots.detail.replaceChildren(...extra);
+    modal.classList.add('project--copper');
+  };
+
+  const open = (card, trigger, filler = fill) => {
+    filler(card);
     lastTrigger = trigger;
     document.body.classList.add('modal-open');
     if (supportsDialog) modal.showModal(); else modal.setAttribute('open', '');
@@ -679,6 +710,9 @@ function initCaseModal() {
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => open(btn.closest('.project'), btn));
+  });
+  roleButtons.forEach((btn) => {
+    btn.addEventListener('click', () => open(btn.closest('.tl-item'), btn, fillRole));
   });
 
   modal.querySelector('.case-modal__close').addEventListener('click', close);
@@ -711,7 +745,7 @@ let currentLang = 'es';
 const MESSAGES = {
   es: {
     pageTitle: 'Kenny Bugueño Sotelo | Ingeniero en Minas · Python e IA aplicada',
-    pageDescription: 'Kenny Bugueño Sotelo, Ingeniero en Minas en Calama y Antofagasta. Supervisión en faena + Python e IA: QA/QC de 36 a 1-3 HH y 97 % de cumplimiento geotécnico.',
+    pageDescription: 'Kenny Bugueño Sotelo, Ingeniero en Minas en Calama y Antofagasta. Supervisión en faena + Python e IA: QA/QC de 36 a ~1 HH y 97 % de cumplimiento geotécnico.',
     filterStatus: 'Mostrando {visible} de {total} experiencias',
     copy: 'Copiar',
     copied: 'Copiado ✓',
@@ -731,7 +765,7 @@ const MESSAGES = {
   },
   en: {
     pageTitle: 'Kenny Bugueño Sotelo | Mining Engineer · Applied Python & AI',
-    pageDescription: 'Kenny Bugueño Sotelo, Mining Engineer in Calama and Antofagasta, Chile. Mine-site supervision + Python and AI: QA/QC from 36 to 1-3 man-hours per cycle and 97% geotechnical compliance.',
+    pageDescription: 'Kenny Bugueño Sotelo, Mining Engineer in Calama and Antofagasta, Chile. Mine-site supervision + Python and AI: QA/QC from 36 to ~1 man-hour per cycle and 97% geotechnical compliance.',
     filterStatus: 'Showing {visible} of {total} roles',
     copy: 'Copy',
     copied: 'Copied ✓',
@@ -964,4 +998,100 @@ function initCarousel() {
   window.addEventListener('resize', update, { passive: true });
 
   update();
+}
+
+
+/* ---------------------------------------------------------------
+   12. v50 · DIVULGACIÓN PROGRESIVA
+   La página muestra primero lo esencial; el detalle se abre con un clic.
+   Sin JS, todo queda visible (nada se pierde).
+   --------------------------------------------------------------- */
+
+// Cambia el texto del botón (Ver más / Ocultar) con CSS según aria-expanded
+function setExpanded(btn, expanded) {
+  btn.setAttribute('aria-expanded', String(expanded));
+}
+
+// "Ver 4 casos más": muestra u oculta el bloque indicado en aria-controls
+function initMoreToggles() {
+  document.querySelectorAll('.more-toggle:not(.more-toggle--timeline)').forEach((btn) => {
+    const target = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!target) return;
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') !== 'true';
+      target.hidden = !expanded;
+      setExpanded(btn, expanded);
+      // Al ocultar, vuelve al botón para no dejar al usuario perdido más abajo
+      if (!expanded) btn.scrollIntoView({ block: 'center', behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
+    });
+  });
+}
+
+// Trayectoria: muestra los 4 cargos más recientes y oculta el resto
+const RECENT_ROLES = 4;
+
+function initTimelineMore(timeline) {
+  const btn = document.querySelector('.more-toggle--timeline');
+  const items = Array.from(document.querySelectorAll('#timeline .tl-item'));
+  if (!btn || items.length <= RECENT_ROLES) {
+    if (btn) btn.hidden = true;
+    return;
+  }
+
+  const apply = (expanded) => {
+    let visible = 0;
+    items.forEach((item, i) => {
+      const show = expanded || i < RECENT_ROLES;
+      item.classList.toggle('is-hidden', !show);
+      if (show) visible += 1;
+      // Zigzag (tablet y notebook): alterna lados contando solo los visibles
+      item.classList.toggle('tl-item--alt', show && visible % 2 === 0);
+    });
+    setExpanded(btn, expanded);
+    timeline.refresh();
+  };
+
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') !== 'true';
+    apply(expanded);
+    if (!expanded) btn.scrollIntoView({ block: 'center', behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
+  });
+
+  apply(false);
+}
+
+// Pestañas accesibles: clic o flechas ← → para cambiar de pestaña
+function initTabs() {
+  document.querySelectorAll('[role="tablist"]').forEach((list) => {
+    const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+    const section = list.closest('section') || document;
+    const panels = Array.from(section.querySelectorAll('[data-panel]'));
+    if (!tabs.length || !panels.length) return;
+
+    const select = (tab, focus) => {
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+        t.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.panel !== tab.dataset.tab;
+        if (!panel.hidden) panel.classList.add('is-visible');   // por si la animación .reveal no alcanzó a correr
+      });
+      if (focus) tab.focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        select(tabs[next], true);
+      });
+    });
+
+    select(tabs.find((t) => t.classList.contains('is-active')) || tabs[0], false);
+  });
 }

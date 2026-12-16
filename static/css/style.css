@@ -1282,7 +1282,7 @@ body.modal-open { overflow: hidden; }
 
   .gallery { grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
 
-  /* KPIs: [ +96% (2) ][ 36→1-3 (2) ] / [ 80 ][ 0 CTP ][ 100% ][ +120 ] */
+  /* KPIs: [ 97 % (2) ][ 36→~1 HH (2) ] / [ 100 ][ 0 CTP ][ 100 % ][ +120 ] */
   .bento--kpis { grid-template-columns: repeat(4, 1fr); }
   .kpi--wide { grid-column: span 2; }
 
@@ -1812,3 +1812,302 @@ body.modal-open { overflow: hidden; }
   .case-modal__body { max-height: none; overflow: visible; padding: 1.75rem 2rem 2rem; }
 }
 #contacto .contact__intro { text-align: justify; hyphens: auto; }
+
+/* =================================================================
+   v50 · DIVULGACIÓN PROGRESIVA (16 dic 2026)
+   Objetivo: bajar el scroll a menos de la mitad sin borrar contenido.
+   - Proyectos: 3 destacados + "Ver 4 casos más" (lista compacta)
+   - Trayectoria: tarjetas sin foto ni chips; el detalle va al modal
+   - Formación: 3 pestañas (Formación · Licencias · Certificaciones)
+   ================================================================= */
+
+/* ---------- Botón "Ver más / Ocultar" (casos y trayectoria) ---------- */
+.more-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 24rem;
+  margin: 1.25rem auto 0;
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--accent-cyan);
+  background: transparent;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+.more-toggle:hover { background: var(--cyan-soft); }
+.more-toggle:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
+.more-toggle__icon { transition: transform var(--transition); }
+.more-toggle[aria-expanded="true"] .more-toggle__icon { transform: rotate(180deg); }
+.more-toggle[aria-expanded="true"] .more-toggle__open,
+.more-toggle[aria-expanded="false"] .more-toggle__close { display: none; }
+.section-light .more-toggle { color: var(--cyan-ink); }
+.section-light .more-toggle:hover { background: rgba(14, 116, 144, 0.08); }
+
+/* ---------- Proyectos: tarjetas destacadas ---------- */
+.bento--featured .project--featured { grid-column: 1 / -1; }
+/* En las tarjetas se ven 3 etiquetas; la lista completa queda en el modal */
+.bento--projects .project__tags .tag:nth-child(n+4) { display: none; }
+.case-modal__detail .project__tags .tag:nth-child(n+4) { display: block; }
+
+@media (min-width: 768px) {
+  .bento--featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Destacado principal: foto a la izquierda y texto a la derecha */
+  .project--featured { flex-direction: row; }
+  .project--featured .project__media { flex: 0 0 44%; aspect-ratio: auto; min-height: 100%; }
+  .project--featured .project__title { font-size: 1.35rem; }
+}
+
+/* ---------- Proyectos: 4 casos en lista compacta ---------- */
+.projects-more { margin-top: 0.5rem; }
+.bento--more { margin-top: 1rem; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.bento--more[hidden] { display: none; }
+.bento--more .project__media,
+.bento--more .case > .case__row:not(.case__row--impact),
+.bento--more .project__tags,
+.bento--more .project__confidential { display: none; }
+.bento--more .project__body { padding: 0.9rem 1rem 1rem; gap: 0.45rem; }
+.bento--more .project__title { font-size: 1rem; }
+.bento--more .project__more { padding: 0.25rem 0; font-size: 0.85rem; }
+@media (min-width: 768px) {
+  .bento--more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Trayectoria compacta ---------- */
+.timeline--compact .tl-photo,
+.timeline--compact .tl-skills,
+.timeline--compact .tl-badges { display: none; }
+.timeline--compact .tl-body { gap: 0.35rem; padding: 0.9rem 1rem; }
+.timeline--compact .tl-item { gap: 0.35rem; }
+.timeline--compact .timeline__list { gap: 1rem; }
+.timeline--compact .tl-meta { padding-top: 0.6rem; }
+.tl-more {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.2rem 0;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid currentColor;
+  cursor: pointer;
+  transition: gap var(--transition), color var(--transition);
+}
+.tl-more:hover { gap: 0.6rem; color: var(--accent-copper); }
+.more-toggle--timeline { margin-top: 1.5rem; }
+/* Sin JS no existe el modal: el botón no se muestra */
+html:not(.js) .tl-more,
+html:not(.js) .more-toggle { display: none; }
+html:not(.js) .bento--more[hidden] { display: grid; }
+
+/* Detalle del cargo dentro del modal */
+.case-modal .tl-photo { margin: 0; border-radius: 0; }
+.case-modal .tl-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.case-modal .tl-text { font-size: 0.95rem; color: var(--text-main); }
+.case-modal .tl-skills { display: flex; margin-top: 0.75rem; }
+.case-modal .tl-badges { display: flex; margin-top: 0.75rem; }
+
+/* ---------- Formación en pestañas ---------- */
+.tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  padding: 0.3rem;
+  overflow-x: auto;
+  background: rgba(15, 23, 42, 0.05);
+  border-radius: 999px;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 1 0 auto;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-dark-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+.tab:hover { color: var(--text-dark); }
+.tab:focus-visible { outline: 2px solid var(--cyan-ink); outline-offset: 2px; }
+.tab.is-active { color: #fff; background: var(--copper-ink); box-shadow: 0 4px 14px rgba(180, 83, 9, 0.25); }
+.bento--stack [data-panel][hidden] { display: none; }
+/* Con una sola pestaña a la vez, cada tarjeta usa todo el ancho */
+.bento--stack .edu-card,
+.bento--stack .license-card,
+.bento--stack .cert-card,
+.bento--stack .edu-photos { grid-column: 1 / -1; }
+@media (min-width: 1024px) {
+  .tabs { max-width: 36rem; }
+  /* Formación: tarjeta académica + fotos "Crecer en equipo" lado a lado */
+  .bento--stack { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .bento--stack .edu-card { grid-column: 1; }
+  .bento--stack .edu-photos { grid-column: 2; }
+}
+
+/* ---------- v50 · Ajustes para celular (≤ 600 px) ---------- */
+/* Contacto: en tablet y notebook el formulario siempre se ve al lado */
+@media (min-width: 768px) {
+  .more-toggle--form { display: none; }
+  #contact-form-card[hidden] { display: block; }
+}
+html:not(.js) #contact-form-card[hidden] { display: block; }
+.more-toggle--form { margin: 0 auto; }
+
+@media (max-width: 600px) {
+  /* Pestañas de Formación: las 3 caben sin desplazarse */
+  .tab { flex: 1 1 0; padding: 0.55rem 0.4rem; font-size: 0.8rem; }
+  /* "Crecer en equipo": 3 fotos en miniatura en una fila */
+  .edu-photos__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+  .edu-photos figcaption { padding: 0.3rem 0.35rem; font-size: 0.6rem; line-height: 1.25; }
+  /* Destacados chicos (HACKAMINE y Asistente IA): sin etiquetas, el detalle está en el modal */
+  .bento--featured .project:not(.project--featured) .project__tags { display: none; }
+  /* Fotos "En terreno" un poco más bajas */
+  .carousel__slide img { aspect-ratio: 1 / 1; }
+}
+@media (min-width: 768px) {
+  /* Destacados chicos: foto panorámica para que la fila sea más baja */
+  .bento--featured .project:not(.project--featured) .project__media { aspect-ratio: 21 / 9; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Formación en tablet: tarjeta académica + fotos lado a lado, como en notebook */
+  .bento--stack { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .bento--stack .edu-card { grid-column: 1; }
+  .bento--stack .edu-photos { grid-column: 2; }
+  .bento--stack .edu-photos .edu-photos__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .bento--stack .edu-photos .edu-photos__grid { grid-template-columns: 1fr 1.25fr 1fr; }
+}
+
+/* =================================================================
+   v51 · Ajustes pedidos por Kenny (16 dic 2026)
+   ================================================================= */
+
+/* ---------- Trayectoria: foto panorámica junto a empresa y fecha ----------
+   La foto vive en .tl-meta (el espacio libre al otro lado del eje).
+   El modal "Ver detalle" la sigue mostrando en grande. */
+.timeline--compact .tl-meta .tl-photo {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  margin: 0.6rem 0 0;
+}
+.timeline--compact .tl-meta .tl-photo img { aspect-ratio: 4 / 1; }
+.tl-item:hover .tl-meta .tl-photo img { transform: scale(1.03); }
+@media (min-width: 768px) {
+  .timeline--compact .tl-meta .tl-photo { margin-left: auto; }
+  .timeline--compact .tl-item--alt .tl-meta .tl-photo { margin-left: 0; margin-right: auto; }
+  .timeline--compact .tl-meta .tl-photo img { aspect-ratio: 3 / 1; }
+}
+
+/* ---------- Casos extra: miniatura de la foto a la izquierda ---------- */
+.bento--more .project { flex-direction: row; }
+.bento--more .project__media {
+  display: block;
+  flex: 0 0 6.5rem;
+  aspect-ratio: auto;
+  min-height: 100%;
+}
+.bento--more .project__media .media-fallback span { display: none; }
+.bento--more .project__media .media-fallback svg { width: 1.75rem; height: 1.75rem; }
+@media (min-width: 1024px) {
+  .bento--more .project__media { flex-basis: 9rem; }
+}
+
+/* ---------- Formación: foto de titulación grande y 3 fotos debajo ---------- */
+.edu-photos .edu-photos__grid--feature {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  align-items: start;
+}
+.edu-photos__grid--feature .edu-photos__main { grid-column: 1 / -1; }
+.edu-photos__grid--feature .edu-photos__main img { aspect-ratio: 16 / 10; }
+.edu-photos__grid--feature .edu-photos__main figcaption { font-size: 0.85rem; }
+.edu-photos__grid--feature li:not(.edu-photos__main) figcaption { padding: 0.35rem 0.5rem; font-size: 0.68rem; line-height: 1.3; }
+@media (max-width: 600px) {
+  .edu-photos__grid--feature li:not(.edu-photos__main) figcaption { font-size: 0.58rem; padding: 0.3rem 0.35rem; }
+}
+@media (min-width: 1024px) {
+  .timeline--compact .tl-meta .tl-photo { max-width: 26rem; }
+  .timeline--compact .tl-meta .tl-photo img { aspect-ratio: 7 / 2; }
+}
+/* v51: 3 miniaturas iguales bajo la foto de titulación (gana a las reglas antiguas 1fr 1.25fr 1fr) */
+.bento--stack .edu-photos .edu-photos__grid.edu-photos__grid--feature { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.edu-photos__grid--feature .edu-photos__main img { object-position: center 35%; }
+/* v52: encuadre de las panorámicas (pedido de Kenny): perforadora con suelo y cielo; computadores de la sala de control */
+.tl-meta .tl-photo img[src*="marimaca-perforacion"] { object-position: center 85%; }
+.tl-meta .tl-photo img[src*="servicop-potrerillos"] { object-position: center 78%; }
+/* v53: casos extra en 2x2 con la foto más ancha para que se vea completa (pedido de Kenny) */
+@media (min-width: 768px) {
+  .bento--more .project__media { flex: 0 0 42%; }
+  .bento--more .project { min-height: 15rem; }
+}
+.bento--more .project__media img[src*="desafio-heuma"] { object-position: 30% center; }
+.bento--more .project__media img[src*="soluciones-digitales"] { object-position: 35% center; }
+@media (max-width: 767px) {
+  /* Celular: la foto va arriba en formato panorámico para que se vea completa */
+  .bento--more .project { flex-direction: column; }
+  .bento--more .project__media { flex: none; aspect-ratio: 21 / 9; min-height: 0; }
+}
+/* v54: en celular los 4 casos extra también van de 2 en 2 (foto arriba) */
+@media (max-width: 767px) {
+  .bento--more { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .bento--more .project__media { aspect-ratio: 4 / 3; }
+  .bento--more .project__body { padding: 0.7rem 0.7rem 0.85rem; }
+  .bento--more .project__title { font-size: 0.9rem; }
+}
+@media (max-width: 767px) {
+  .bento--more .project__more { font-size: 0.74rem; gap: 0.25rem; white-space: nowrap; }
+}
+
+/* v55: video de la entrevista HEUMA con foto grande y botón de play (más visible) */
+.edu-video--photo { flex-direction: column; align-items: stretch; gap: 0; padding: 0; margin: 1.25rem 0 0; overflow: hidden; }
+.edu-video__thumb { position: relative; display: block; }
+.edu-video__thumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 500ms ease; }
+.edu-video--photo:hover .edu-video__thumb img { transform: scale(1.03); }
+.edu-video__thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 15, 25, 0) 45%, rgba(11, 15, 25, 0.45)); }
+.edu-video__play {
+  position: absolute; z-index: 1; top: 50%; left: 50%;
+  display: grid; place-items: center;
+  width: 3.6rem; height: 3.6rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(11, 15, 25, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(2px);
+  transition: transform var(--transition), background var(--transition);
+}
+.edu-video__play svg { width: 1.5rem; height: 1.5rem; margin-left: 3px; }
+.edu-video--photo:hover .edu-video__play { transform: translate(-50%, -50%) scale(1.08); background: var(--accent-copper); }
+.edu-video__badge {
+  position: absolute; z-index: 1; left: 0.6rem; bottom: 0.6rem;
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em;
+  color: #fff; background: rgba(11, 15, 25, 0.7); border-radius: 999px;
+}
+.edu-video--photo .edu-video__text { padding: 0.75rem 0.9rem 0.85rem; }
+@media (prefers-reduced-motion: reduce) { .edu-video--photo:hover .edu-video__thumb img { transform: none; } }
+.edu-card .edu-list + .edu-list { margin-top: 1.25rem; }
+
+/* v56: foto del caso Enaex (memoria de título): en la tarjeta se ve la portada completa
+   sobre un fondo del mismo azul; en el modal se abre la foto completa (data-full) */
+.project__media img[src*="proyecto-enaex-memoria.jpg"] { object-fit: contain; background: #1e2430; }
+.case-modal .project__media--full { aspect-ratio: auto !important; height: auto !important; background: #0B0F19; }
+.case-modal .project__media--full img { position: static; height: auto; max-height: 75vh; object-fit: contain; opacity: 1; }
+.case-modal .project__media--full .media-fallback { display: none; }
