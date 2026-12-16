@@ -164,9 +164,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 
-  <link rel="stylesheet" href="./static/css/style.css?v=61">  <!-- ?v= sube el número en cada cambio de CSS/JS para que el navegador no use la versión vieja -->
+  <link rel="stylesheet" href="./static/css/style.css?v=62">  <!-- ?v= sube el número en cada cambio de CSS/JS para que el navegador no use la versión vieja -->
   <!-- defer: el JS se ejecuta cuando el HTML ya está listo, sin bloquear el render -->
-  <script src="./static/js/main.js?v=61" defer></script>
+  <script src="./static/js/main.js?v=62" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
@@ -229,8 +229,8 @@
             </a>
           </div>
           <div class="hero__links">
-            <a href="https://www.linkedin.com/in/klbs/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href="https://github.com/KennyLincoln" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="btn btn--linkedin btn--sm" href="https://www.linkedin.com/in/klbs/" target="_blank" rel="noopener noreferrer"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a>
+            <a class="btn btn--github btn--sm" href="https://github.com/KennyLincoln" target="_blank" rel="noopener noreferrer"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg><span>GitHub</span></a>
             <a href="#contacto" data-en="Let’s talk →">Conversemos →</a>
           </div>
         </div>
@@ -317,17 +317,29 @@
      <div class="container">
       <header class="section__header">
         <p class="eyebrow" data-en="Problem → Action → Impact">Problema → Acción → Impacto</p>
-        <h2 id="proyectos-title" class="section__title" data-en="Mining 4.0 cases: field, Python and AI">Casos de Minería 4.0: faena, Python e IA</h2>
+        <h2 id="proyectos-title" class="section__title" data-en="Mining 4.0 cases">Casos de Minería 4.0</h2>
         <p class="section__intro" data-en="Featured cases in mining operations, data and AI.">Casos destacados en operación minera, datos e IA.</p>
       </header>
 
+      <!-- v62: filtro por categoría. "Todos" = 3 destacados + botón de 4 adicionales.
+           Otra categoría = muestra todos los casos de esa categoría (data-cat en cada tarjeta). -->
+      <div class="filters case-filters" role="group" aria-label="Filtrar casos por categoría" data-en-aria-label="Filter cases by category">
+        <button class="filter is-active" type="button" data-case-filter="all" aria-pressed="true" data-en="All">Todos</button>
+        <button class="filter" type="button" data-case-filter="datos" aria-pressed="false" data-en="Operations &amp; Data">Operación &amp; Datos</button>
+        <button class="filter" type="button" data-case-filter="ia" aria-pressed="false" data-en="AI &amp; Software">IA &amp; Software</button>
+        <button class="filter" type="button" data-case-filter="innovacion" aria-pressed="false" data-en="Innovation">Innovación</button>
+      </div>
+      <p class="case-filters__empty sr-only" id="case-filter-status" role="status" aria-live="polite"></p>
+
       <!-- v51: 3 casos destacados (decisión de Kenny, 16 dic 2026: Asistente IA como principal) + 4 casos en lista desplegable.
              Todos abren el mismo modal "Ver detalle del caso". -->
+      <!-- v62: .cases-wrap agrupa destacados + adicionales; al filtrar se vuelven una sola grilla -->
+      <div class="cases-wrap">
       <div class="bento bento--projects bento--featured">
         <!-- ===== Caso 1 · Asistente IA con RAG (confidencial: no nombrar a la organización ni su rubro) ===== -->
         <!-- project--wip = proyecto "En desarrollo": imagen en modo incógnito (difuminada + candado).
              Cuando termine el curso: quita project--wip, el bloque .wip-overlay y la etiqueta .status-badge. -->
-        <article class="card project project--cyan project--wip project--featured reveal">
+        <article data-cat="ia" class="card project project--cyan project--wip project--featured reveal">
           <figure class="project__media">
             <div class="media-fallback" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1zM5.5 15l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7.7-1.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -381,7 +393,7 @@
         </article>
 
         <!-- ===== Caso 7 · QA/QC ISO 9001 Enaex / Codelco ===== -->
-        <article class="card project project--cyan reveal">
+        <article data-cat="datos" class="card project project--cyan reveal">
           <figure class="project__media">
             <img src="./static/img/proyecto-enaex-memoria.jpg" data-full="./static/img/proyecto-enaex-memoria-completa.jpg" alt="Memoria de título empastada de Kenny Bugueño Sotelo: Implementación de un sistema de gestión de calidad ISO 9001 para automatizar el procesamiento de datos del QA/QC de las tronaduras del contorno en División Gabriela Mistral de Codelco, Universidad de Antofagasta" data-en-alt="Kenny Bugueño Sotelo's bound thesis: implementing an ISO 9001 quality management system to automate contour-blast QA/QC data processing at Codelco Gabriela Mistral Division, University of Antofagasta" width="1200" height="938" loading="lazy" decoding="async">
             <div class="media-fallback" aria-hidden="true">
@@ -438,7 +450,7 @@
         </article>
 
         <!-- ===== Caso 3 · HACKAMINE ===== -->
-        <article class="card project project--copper reveal">
+        <article data-cat="innovacion" class="card project project--copper reveal">
           <figure class="project__media">
             <img src="./static/img/proyecto-hackamine-bhp.jpg" alt="Equipos de HACKAMINE 2025, programa de innovación Minería 4.0 de BHP y Fundación Chile, con sus carteles de premiación" data-en-alt="HACKAMINE 2025 teams, the BHP and Fundación Chile Mining 4.0 innovation program, holding their award boards" width="1280" height="720" loading="lazy" decoding="async">
             <div class="media-fallback" aria-hidden="true">
@@ -491,13 +503,13 @@
 
       <div class="projects-more">
         <button class="more-toggle" type="button" aria-expanded="false" aria-controls="more-cases">
-          <span class="more-toggle__open" data-en="See 4 more cases">Ver 4 casos más</span>
+          <span class="more-toggle__open" data-en="See 4 additional cases">Ver 4 casos adicionales</span>
           <span class="more-toggle__close" data-en="Hide cases">Ocultar casos</span>
           <span class="more-toggle__icon" aria-hidden="true">↓</span>
         </button>
         <div class="bento bento--projects bento--more" id="more-cases" hidden>
         <!-- ===== Caso 2 · Marimaca Copper ===== -->
-        <article class="card project project--copper reveal">
+        <article data-cat="datos" class="card project project--copper reveal">
           <figure class="project__media">
             <img src="./static/img/proyecto-marimaca-sondajes.jpg" alt="Testigo de sondaje DDH con mineralización de cobre en tonos verdes, junto a cajas de muestras de la campaña Marimaca Copper" data-en-alt="DDH drill core with green copper mineralization next to sample boxes from the Marimaca Copper campaign" width="1280" height="720" loading="lazy" decoding="async">
             <div class="media-fallback" aria-hidden="true">
@@ -545,7 +557,7 @@
         </article>
 
         <!-- ===== Caso 4 · Soluciones Digitales para la Minería ===== -->
-        <article class="card project project--copper reveal">
+        <article data-cat="innovacion" class="card project project--copper reveal">
           <figure class="project__media">
             <img src="./static/img/proyecto-soluciones-digitales.jpg" alt="Kenny Bugueño Sotelo presenta su solución en el programa Soluciones Digitales para la Minería de BHP" data-en-alt="Kenny Bugueño Sotelo presents his solution at the BHP Digital Solutions for Mining program" width="1280" height="720" loading="lazy" decoding="async">
             <div class="media-fallback" aria-hidden="true">
@@ -595,7 +607,7 @@
         </article>
 
         <!-- ===== Caso 5 · Desafío HEUMA 2024 (datos confidenciales: notebook y Excel en repositorio privado) ===== -->
-        <article class="card project project--cyan reveal">
+        <article data-cat="ia datos" class="card project project--cyan reveal">
           <figure class="project__media">
             <img src="./static/img/proyecto-desafio-heuma.jpg" alt="Sala de Sesiones HEUMA con la presentación de BHP Advanced Analytics proyectada, el pendón de Sesiones HEUMA y el letrero del Consorcio HEUMA" data-en-alt="HEUMA Sessions room with the BHP Advanced Analytics presentation on screen, the HEUMA Sessions banner and the HEUMA Consortium sign" width="1600" height="900" loading="lazy" decoding="async">
             <div class="media-fallback" aria-hidden="true">
@@ -647,7 +659,7 @@
         </article>
 
         <!-- ===== Caso 6 · Switch ON (2023) ===== -->
-        <article class="card project project--cyan reveal">
+        <article data-cat="innovacion" class="card project project--cyan reveal">
           <figure class="project__media">
             <img src="./static/img/proyecto-switch-on.jpg" alt="Cargador frontal minero de alto tonelaje al atardecer, el tipo de maquinaria que Switch ON propone lavar con aguas grises" data-en-alt="Heavy mining wheel loader at sunset, the kind of machinery Switch ON proposes to wash with greywater" width="1280" height="720" loading="lazy" decoding="async">
             <div class="media-fallback" aria-hidden="true">
@@ -702,7 +714,7 @@
 
         </div>
       </div>
-      </div>
+      </div><!-- /.cases-wrap -->
      </div>
     </section>
 
@@ -1006,12 +1018,13 @@
      <div class="container">
       <header class="section__header">
         <p class="eyebrow" data-en="Continuous learning">Formación continua</p>
-        <h2 id="stack-title" class="section__title" data-en="Education, licenses and certifications">Formación, licencias y certificaciones</h2>
+        <!-- v62: título oculto a la vista (pedido de Kenny); se mantiene para Google y lectores de pantalla -->
+        <h2 id="stack-title" class="sr-only" data-en="Education, licenses and certifications">Formación, licencias y certificaciones</h2>
       </header>
       <div class="tabs" role="tablist" aria-label="Formación" data-en-aria-label="Education">
-        <button class="tab is-active" type="button" role="tab" id="tab-formacion" aria-selected="true" aria-controls="panel-formacion" data-tab="formacion" data-en="Education">Formación</button>
-        <button class="tab" type="button" role="tab" id="tab-licencias" aria-selected="false" aria-controls="panel-licencias" data-tab="licencias" tabindex="-1" data-en="Licenses">Licencias</button>
-        <button class="tab" type="button" role="tab" id="tab-certificaciones" aria-selected="false" aria-controls="panel-certificaciones" data-tab="certificaciones" tabindex="-1" data-en="Certifications">Certificaciones</button>
+        <button class="tab is-active" type="button" role="tab" id="tab-formacion" aria-selected="true" aria-controls="panel-formacion" data-tab="formacion"><span class="tab__icon" aria-hidden="true">🎓</span><span data-en="Education">Formación</span></button>
+        <button class="tab" type="button" role="tab" id="tab-licencias" aria-selected="false" aria-controls="panel-licencias" data-tab="licencias" tabindex="-1"><span class="tab__icon" aria-hidden="true">🪪</span><span data-en="Licenses">Licencias</span></button>
+        <button class="tab" type="button" role="tab" id="tab-certificaciones" aria-selected="false" aria-controls="panel-certificaciones" data-tab="certificaciones" tabindex="-1"><span class="tab__icon" aria-hidden="true">📜</span><span data-en="Certifications">Certificaciones</span></button>
       </div>
 
       <div class="bento bento--stack">
@@ -1216,6 +1229,15 @@
           <h2 id="contacto-title" class="contact__title" data-en="Is your team looking for someone who connects the mine site with data? <span class=&quot;text-copper&quot;>Let’s talk.</span>">¿Tu equipo busca a alguien que conecte la faena con los datos? <span class="text-copper">Conversemos.</span></h2>
           <p class="contact__intro" data-en="On site I learned that only when every team member takes an active role beyond what is written on paper do we turn standards into safe and efficient operations. Today I combine that field experience with programming and data to strengthen safety, traceability and decision-making in mining.">En faena aprendí que solo cuando cada integrante asume su rol activo más allá del papel, transformamos los estándares en operaciones seguras y eficientes. Hoy combino esa experiencia en terreno con programación y datos para reforzar la seguridad, la trazabilidad y las decisiones en minería.</p>
           <p class="availability contact__avail"><span class="availability__dot" aria-hidden="true"></span><span data-en="<strong>Available</strong> · Consulting · Mine-site rosters · IT projects"><strong>Disponible</strong> · Consultorías · Turnos faena · Proyectos TI</span></p>
+          <!-- v62: bloque para agendar (pedido de Kenny): el botón abre el formulario con el asunto listo -->
+          <div class="contact-cta">
+            <p class="contact-cta__title" data-en="20 minutes to see if I fit your operation.">20 minutos para ver si encajo en tu operación.</p>
+            <p class="contact__pitch" data-en="Tell me your challenge. I will show you how I would solve it with field experience and data.">Cuéntame tu desafío y te muestro cómo lo abordaría con experiencia en terreno y datos.</p>
+            <button class="btn btn--primary btn--block contact-cta__btn" type="button" data-open-form aria-controls="contact-form-card" aria-expanded="false">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span data-en="Schedule a call">Agendar conversación</span>
+            </button>
+          </div>
 
           <!-- WhatsApp con mensaje prellenado: el texto va codificado en la URL (?text=...).
                data-en-href = mismo enlace con el mensaje en inglés. -->
@@ -1230,21 +1252,22 @@
               <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span data-en="Request CV">Solicitar CV</span>
             </a>
-            <a class="btn btn--ghost" href="https://www.linkedin.com/in/klbs/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a class="btn btn--ghost" href="https://github.com/KennyLincoln" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <!-- v62: copia el correo al portapapeles en 1 clic (main.js · initCopyEmail) -->
+            <button class="btn btn--copy" type="button" data-copy="sotelobuguenokenny@gmail.com">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="btn--copy__idle" data-en="Copy email">Copiar correo</span>
+              <span class="btn--copy__done" data-en="Email copied ✓">¡Correo copiado! ✓</span>
+            </button>
+            <a class="btn btn--linkedin" href="https://www.linkedin.com/in/klbs/" target="_blank" rel="noopener noreferrer"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a>
+            <a class="btn btn--github" href="https://github.com/KennyLincoln" target="_blank" rel="noopener noreferrer"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg><span>GitHub</span></a>
           </div>
+          <p class="copy-email__text"><span data-en="Email:">Correo:</span> <span class="copy-email__addr">sotelobuguenokenny@gmail.com</span></p>
 
           <p class="cv-note" data-en="🔒 To protect my personal data, I share my CV directly with recruiters on request.">🔒 Para cuidar mis datos personales, comparto mi CV directamente con reclutadores que lo soliciten.</p>
         </article>
 
         <!-- Formulario estático validado con HTML5 + JS.
              TODO Fase 2: agregar data-endpoint="/contacto" para enviarlo con fetch() a Flask. -->
-        <!-- v50: en celular el formulario se abre con este botón (WhatsApp y CV quedan arriba) -->
-        <button class="more-toggle more-toggle--form" type="button" aria-expanded="false" aria-controls="contact-form-card">
-          <span class="more-toggle__open" data-en="I prefer to write a message">Prefiero escribir un mensaje</span>
-          <span class="more-toggle__close" data-en="Hide form">Ocultar formulario</span>
-          <span class="more-toggle__icon" aria-hidden="true">↓</span>
-        </button>
         <article class="card card--form reveal" id="contact-form-card" hidden>
           <form id="contact-form" class="form" novalidate>
             <div class="form__group">
@@ -1263,6 +1286,7 @@
               <label for="asunto" data-en="Subject">Asunto</label>
               <select id="asunto" name="asunto" required aria-describedby="asunto-error">
                 <option value="" data-en="Choose an option">Selecciona una opción</option>
+                <option value="Agendar conversación" data-en="Schedule a call">Agendar conversación</option>
                 <option value="Oportunidad laboral" data-en="Job opportunity">Oportunidad laboral</option>
                 <option value="Proyecto IA / datos" data-en="AI / data project">Proyecto IA / datos</option>
                 <option value="Operaciones mineras" data-en="Mining operations">Operaciones mineras</option>

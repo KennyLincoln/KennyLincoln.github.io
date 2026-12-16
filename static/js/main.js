@@ -35,6 +35,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initExperienceFilter(timeline);
   initTimelineMore(timeline);          // v50: 4 cargos visibles + "Ver trayectoria completa"
   initMoreToggles();                   // v50: "Ver 4 casos más"
+  initCaseFilters();                   // v62: filtro por categoría en Casos
+  initCopyEmail();                     // v62: copiar correo en 1 clic
+  initScheduleCta();                   // v62: "Agendar conversación" abre el formulario
   initTabs();                          // v50: Formación · Licencias · Certificaciones
   initCopyEmail();
   initCertificates();
@@ -1096,5 +1099,96 @@ function initTabs() {
     });
 
     select(tabs.find((t) => t.classList.contains('is-active')) || tabs[0], false);
+  });
+}
+
+
+// v62 · Filtro de casos por categoría
+// "Todos": 3 destacados + botón "Ver 4 casos adicionales" (estado normal).
+// Otra categoría: muestra TODOS los casos de esa categoría y oculta el botón.
+function initCaseFilters() {
+  const buttons = document.querySelectorAll('[data-case-filter]');
+  const section = document.getElementById('proyectos');
+  const more = document.getElementById('more-cases');
+  const toggle = document.querySelector('.more-toggle[aria-controls="more-cases"]');
+  if (!buttons.length || !section) return;
+  const cards = section.querySelectorAll('.project[data-cat]');
+  const status = document.getElementById('case-filter-status');
+
+  const apply = (cat) => {
+    const all = cat === 'all';
+    let shown = 0;
+    cards.forEach((card) => {
+      const match = all || card.dataset.cat.split(' ').includes(cat);
+      if (match) { card.removeAttribute('data-hidden-by-filter'); shown += 1; }
+      else card.setAttribute('data-hidden-by-filter', '');
+      if (match) card.classList.add('is-visible');   // por si aún no se animó
+    });
+    section.classList.toggle('is-filtering', !all);
+    if (more && toggle) {
+      if (all) {
+        more.hidden = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.hidden = false;
+      } else {
+        more.hidden = false;
+        toggle.hidden = true;
+      }
+    }
+    buttons.forEach((b) => {
+      const on = b.dataset.caseFilter === cat;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    if (status) status.textContent = all ? '' : `${shown} ${document.documentElement.lang === 'en' ? 'cases' : 'casos'}`;
+  };
+
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.caseFilter)));
+}
+
+// v62 · Copiar correo en 1 clic (con respaldo si el navegador bloquea el portapapeles)
+function initCopyEmail() {
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy;
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch (e) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        area.remove();
+      }
+      if (!ok) return;
+      btn.classList.add('is-copied');
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => btn.classList.remove('is-copied'), 2200);
+    });
+  });
+}
+
+// v62 · "Agendar conversación": abre el formulario (en celular está oculto),
+// deja el asunto listo y pone el cursor en "Nombre".
+function initScheduleCta() {
+  const btn = document.querySelector('[data-open-form]');
+  const card = document.getElementById('contact-form-card');
+  if (!btn || !card) return;
+  btn.addEventListener('click', () => {
+    card.hidden = false;
+    card.classList.add('is-visible');
+    btn.setAttribute('aria-expanded', 'true');
+    const subject = document.getElementById('asunto');
+    if (subject && !subject.value) subject.value = 'Agendar conversación';
+    card.scrollIntoView({ block: 'start', behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
+    const name = document.getElementById('nombre');
+    if (name) setTimeout(() => name.focus({ preventScroll: true }), REDUCE_MOTION ? 0 : 450);
+    card.classList.add('is-highlight');
+    setTimeout(() => card.classList.remove('is-highlight'), 1800);
   });
 }
