@@ -28,7 +28,7 @@ Ordenados del más reciente al más antiguo, en 3 columnas en notebook y 2 en ce
 
 | Año | Caso | Organización | Estado |
 | :--- | :--- | :--- | :--- |
-| 2026 | **Asistente IA con RAG para organización sin fines de lucro**: Python, LLMs Gemini, RAG y agentes · +120 pruebas | Skillnest · Accenture · CCHIA | 🟡 En ejecución · 🔒 confidencial |
+| 2026 | [Asistente IA con RAG para organización sin fines de lucro](https://kennylincoln.github.io/gota-waterislife/) | Asistente de IA generativa (Gemini, RAG, agentes) que responde con información oficial de la organización · *demo en vivo* | ✅ Público |
 | 2026 | **Trazabilidad Sondajes AR-DDH**: controles digitales, checklists y reportes · 9 meses de campaña | Marimaca Copper · Copacoyo SpA | 🔒 Confidencial · agenda una reunión |
 | 2025 | **HACKAMINE · Minería 4.0**: 3 desafíos reales de BHP | BHP · Consorcio HEUMA · Fundación Chile | 🔒 Confidencial · agenda una reunión |
 | 2025 | **Soluciones Digitales para la Minería**: electivo con evaluación formato Hackamine | BHP · Consorcio HEUMA (UA · UCN) | ✅ |
