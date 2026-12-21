@@ -3,9 +3,21 @@
 **Ingeniero de Ejecución en Minas | Desarrollador Full-Stack Python & IA**
 Calama / Antofagasta, Chile · Disponible para Extranjero · Turnos Faena · Proyectos TI
 
-🌐 **Sitio:** https://kennylincoln.github.io · [LinkedIn](https://www.linkedin.com/in/klbs/) · [GitHub](https://github.com/KennyLincoln)
+🌐 **[Ver el portafolio en vivo →](https://kennylincoln.github.io/)** · [English version](https://kennylincoln.github.io/?lang=en) · [LinkedIn](https://www.linkedin.com/in/klbs/) · [GitHub](https://github.com/KennyLincoln)
 
 Portafolio web bilingüe (ES / EN) con diseño **Bento Grid industrial**: oscuro, con acentos cobre, cian y ámbar. Une mi experiencia en faenas mineras con el desarrollo de software e IA generativa. Funciona en computador, tablet y celular, sin servidor (GitHub Pages).
+
+## 🔗 Enlaces directos
+
+| Sección del sitio | Enlace |
+| :--- | :--- |
+| 📊 Impacto en cifras | [kennylincoln.github.io/#kpis](https://kennylincoln.github.io/#kpis) |
+| 🛠️ Casos reales 4.0 datos e IA | [kennylincoln.github.io/#proyectos](https://kennylincoln.github.io/#proyectos) |
+| 🧭 Trayectoria | [kennylincoln.github.io/#trayectoria](https://kennylincoln.github.io/#trayectoria) |
+| 🎓 Formación y certificaciones | [kennylincoln.github.io/#stack](https://kennylincoln.github.io/#stack) |
+| ✉️ Contacto y agendar conversación | [kennylincoln.github.io/#contacto](https://kennylincoln.github.io/#contacto) |
+| 🤖 Demo en vivo: Gota, asistente IA para WATERisLIFE | [kennylincoln.github.io/gota-waterislife](https://kennylincoln.github.io/gota-waterislife/) |
+| 👤 Perfil de GitHub | [github.com/KennyLincoln](https://github.com/KennyLincoln) |
 
 ---
 
@@ -24,17 +36,19 @@ Portafolio web bilingüe (ES / EN) con diseño **Bento Grid industrial**: oscuro
 
 Ordenados del más reciente al más antiguo, en 3 columnas en notebook y 2 en celular. Cada tarjeta abre un detalle con foto, aporte y herramientas.
 
-> 🔒 **Datos confidenciales:** los proyectos marcados con candado (Asistente IA, Marimaca, HACKAMINE, Desafío HEUMA, Switch ON y Enaex) usan información de empresas y clientes. En el sitio y en GitHub solo se publica un resumen. Si quieres ver el detalle, los datos o hacer preguntas, **agenda una reunión conmigo** por [LinkedIn](https://www.linkedin.com/in/klbs/) o desde el botón de WhatsApp del sitio.
+> 🔒 **Datos confidenciales:** los proyectos marcados con candado (Marimaca, HACKAMINE, Desafío HEUMA, Switch ON y Enaex) usan información de empresas y clientes. En el sitio y en GitHub solo se publica un resumen. Si quieres ver el detalle, los datos o hacer preguntas, **agenda una reunión conmigo** por [LinkedIn](https://www.linkedin.com/in/klbs/) o desde el [formulario de contacto](https://kennylincoln.github.io/#contacto).
 
-| Año | Caso | Organización | Estado |
-| :--- | :--- | :--- | :--- |
-| 2026 | [Asistente IA con RAG para organización sin fines de lucro](https://kennylincoln.github.io/gota-waterislife/) | Asistente de IA generativa (Gemini, RAG, agentes) que responde con información oficial de la organización · *demo en vivo* | ✅ Público |
-| 2026 | **Trazabilidad Sondajes AR-DDH**: controles digitales, checklists y reportes · 9 meses de campaña | Marimaca Copper · Copacoyo SpA | 🔒 Confidencial · agenda una reunión |
-| 2025 | **HACKAMINE · Minería 4.0**: 3 desafíos reales de BHP | BHP · Consorcio HEUMA · Fundación Chile | 🔒 Confidencial · agenda una reunión |
-| 2025 | **Soluciones Digitales para la Minería**: electivo con evaluación formato Hackamine | BHP · Consorcio HEUMA (UA · UCN) | ✅ |
-| 2024 | **Desafío HEUMA · Optimización de Molienda Secundaria**: modelo que predice la presión de la batería de hidrociclones (Python, Google Colab, CRISP-DM) | BHP Analítica Avanzada · Consorcio HEUMA | 🔒 Confidencial · repositorio privado |
-| 2023 | **Switch ON · Lavado Sustentable de Maquinaria**: aguas grises + energías renovables | Emprendimiento EBCT (Antofatek · ACECyT) | 🔒 Confidencial · agenda una reunión |
-| 2022 | **Automatización QA/QC ISO 9001**: 36 HH → ~1 HH por ciclo · 97 % cumplimiento geotécnico | Enaex EMTS · Codelco DGM | 🔒 Confidencial · agenda una reunión |
+| Año | Caso | Organización | Repositorio | Estado |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026 | **Gota · Asistente IA con RAG**: chat web con Python, FastAPI, LangChain y Gemini que cita la fuente de cada respuesta · [**demo en vivo**](https://kennylincoln.github.io/gota-waterislife/) | Skillnest · Accenture · CCHIA | [gota-waterislife](https://github.com/KennyLincoln/gota-waterislife) | ✅ Demo pública |
+| 2026 | **Trazabilidad Sondajes AR-DDH**: controles digitales, checklists y reportes · 9 meses de campaña | Marimaca Copper · Copacoyo SpA | [Trazabilidad-Sondajes-AR-DDH](https://github.com/KennyLincoln/Trazabilidad-Sondajes-AR-DDH) | 🔒 Confidencial · agenda una reunión |
+| 2025 | **HACKAMINE · Minería 4.0**: 3 desafíos reales de BHP | BHP · Consorcio HEUMA · Fundación Chile | [HACKAMINE-2025-Mineria-4.0](https://github.com/KennyLincoln/HACKAMINE-2025-Mineria-4.0) | 🔒 Confidencial · agenda una reunión |
+| 2025 | **Soluciones Digitales para la Minería**: electivo con evaluación formato Hackamine | BHP · Consorcio HEUMA (UA · UCN) | [Soluciones-Digitales-Mineria](https://github.com/KennyLincoln/Soluciones-Digitales-Miner-a) | ✅ |
+| 2024 | **Desafío HEUMA · Optimización de Molienda Secundaria**: modelo que predice la presión de la batería de hidrociclones (Python, Google Colab, CRISP-DM) | BHP Analítica Avanzada · Consorcio HEUMA | [Desafio-HEUMA-2024-Molienda](https://github.com/KennyLincoln/Desafio-HEUMA-2024-Molienda) | 🔒 Confidencial · notebook y datos privados |
+| 2023 | **Switch ON · Lavado Sustentable de Maquinaria**: aguas grises + energías renovables | Emprendimiento EBCT (Antofatek · ACECyT) | [Switch-ON-Lavado-Sustentable](https://github.com/KennyLincoln/Switch-ON-Lavado-Sustentable) | 🔒 Confidencial · agenda una reunión |
+| 2022 | **Automatización QA/QC ISO 9001**: 36 HH → ~1 HH por ciclo · 97 % cumplimiento geotécnico | Enaex EMTS · Codelco DGM | [Memoria-Enaex-QAQC](https://github.com/KennyLincoln/Memoria-Enaex-QAQC) | 🔒 Confidencial · agenda una reunión |
+
+📚 **Formación en código:** [Bootcamp-FullStack-Python-IA](https://github.com/KennyLincoln/Bootcamp-FullStack-Python-IA) (Skillnest · Nuevos Tesoros Minera Escondida 2026) · [ProyectoIA](https://github.com/KennyLincoln/ProyectoIA) (Especialización IA Generativa · clases).
 
 ## 🎓 Formación, licencias y certificaciones
 
@@ -52,9 +66,9 @@ Ordenados del más reciente al más antiguo, en 3 columnas en notebook y 2 en ce
 | **RUT / RUN en certificados** | Los PDF publicados (`cert-*.pdf`) son **copias limpias**: el RUT/RUN (mío y de terceros) está tapado en negro y sin texto oculto. |
 | **Certificados originales** | Se quedan solo en mi computador. `.gitignore` los bloquea y solo se suben los `cert-*.pdf`. |
 | **Memoria de título y documentos** | Las carpetas `docs/` y `static/docs/` nunca se suben. |
-| **Proyectos con datos confidenciales** | Asistente IA, Marimaca, HACKAMINE, Desafío HEUMA, Switch ON y Enaex: solo se publica un resumen. Datos, documentos y detalles se revisan en una **reunión agendada conmigo**. En HACKAMINE solo se nombran los desafíos. |
-| **Asistente IA** | Proyecto en desarrollo: la imagen se muestra difuminada y sin capturas hasta finalizar. |
-| **Repositorios de proyectos** | Memoria Enaex, Switch ON y el Asistente IA tienen repos **vitrina** (solo README). El notebook y los datos del Desafío HEUMA están en un repo **privado**. El código y los documentos se muestran en una reunión. |
+| **Proyectos con datos confidenciales** | Marimaca, HACKAMINE, Desafío HEUMA, Switch ON y Enaex: solo se publica un resumen. Datos, documentos y detalles se revisan en una **reunión agendada conmigo**. En HACKAMINE solo se nombran los desafíos. |
+| **Gota · Asistente IA con RAG** | [Demo pública](https://kennylincoln.github.io/gota-waterislife/) con información pública de WATERisLIFE. El repositorio [gota-waterislife](https://github.com/KennyLincoln/gota-waterislife) tiene solo la página; el servicio de IA está en un repositorio **privado**. Aún no es un canal oficial de la ONG. |
+| **Repositorios de proyectos** | Cada caso tiene un repo **vitrina** (solo README), enlazado en la tabla de casos. El notebook y los datos del Desafío HEUMA están en un repo **privado**. El código y los documentos se muestran en una reunión. |
 | **Secretos** | Cero API keys, contraseñas o credenciales en el código. |
 | **Visitas** | GoatCounter: contador sin cookies (pendiente de activar). |
 
@@ -115,4 +129,4 @@ python -m http.server 8000
 
 ---
 
-¿Conversamos? Escríbeme por [LinkedIn](https://www.linkedin.com/in/klbs/) o desde el botón de WhatsApp del [sitio](https://kennylincoln.github.io).
+¿Conversamos? Escríbeme por [LinkedIn](https://www.linkedin.com/in/klbs/) o desde la sección [Contacto](https://kennylincoln.github.io/#contacto) del sitio.
