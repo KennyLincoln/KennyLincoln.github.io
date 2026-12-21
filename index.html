@@ -166,7 +166,7 @@
 
   <link rel="stylesheet" href="./static/css/style.css?v=84">  <!-- ?v= sube el número en cada cambio de CSS/JS para que el navegador no use la versión vieja -->
   <!-- defer: el JS se ejecuta cuando el HTML ya está listo, sin bloquear el render -->
-  <script src="./static/js/main.js?v=84" defer></script>
+  <script src="./static/js/main.js?v=85" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
@@ -295,9 +295,9 @@
         </article>
 
         <article class="card kpi kpi--cyan reveal">
-          <p class="kpi__value">+<span data-count="120">120</span></p>
-          <h3 class="kpi__label" data-en="Automated tests in AI">Pruebas automatizadas en IA</h3>
-          <p class="kpi__detail" data-en="AI assistant with RAG · they validate every code change">Asistente IA con RAG · validan cada cambio del código</p>
+          <p class="kpi__value"><span data-count="270">270</span></p>
+          <h3 class="kpi__label" data-en="Automated tests in AI (pytest)">Pruebas automatizadas en IA (pytest)</h3>
+          <p class="kpi__detail" data-en="Gota · RAG AI assistant for WATERisLIFE · private repo, shown in interview">Gota · asistente IA con RAG para WATERisLIFE · repo privado, demostrable en entrevista</p>
         </article>
       </div>
     </section>
@@ -359,35 +359,57 @@
             <dl class="case">
               <div class="case__row"><dt data-en="Problem">Problema</dt><dd data-en="Reliable answers about the NGO, only from official documents">Respuestas confiables sobre la ONG, solo desde documentos oficiales</dd></div>
               <div class="case__row"><dt data-en="Action">Acción</dt><dd data-en="Web chat with Python, FastAPI, LangChain and Gemini (RAG)">Chat web con Python, FastAPI, LangChain y Gemini (RAG)</dd></div>
-              <div class="case__row case__row--impact"><dt data-en="Impact">Impacto</dt><dd data-en="Every answer cites its source · +120 tests validate each change">Cada respuesta cita su fuente · +120 pruebas validan cada cambio</dd></div>
+              <div class="case__row case__row--impact"><dt data-en="Impact">Impacto</dt><dd data-en="Every answer cites its source · 270 automated tests (pytest)">Cada respuesta cita su fuente · 270 pruebas automatizadas (pytest)</dd></div>
             </dl>
             <ul class="tags tags--sm project__tags">
               <li class="tag tag--cyan">Python</li>
               <li class="tag tag--cyan">FastAPI</li>
               <li class="tag tag--cyan">LangChain</li>
               <li class="tag tag--cyan">RAG</li>
-              <li class="tag tag--cyan">Gemini</li>
+              <li class="tag tag--cyan">Gemini</li><li class="tag tag--cyan">LangGraph</li><li class="tag tag--cyan">Chroma</li><li class="tag tag--cyan">Docker</li><li class="tag">PHP · WordPress · MySQL</li>
               <li class="tag">HTML · Tailwind CSS · JavaScript</li>
-              <li class="tag">Git / GitHub</li>
+              <li class="tag">pytest · Git / GitHub</li>
             </ul>
             <div class="project__detail" hidden>
               <dl class="case case--full">
                 <div class="case__row"><dt data-en="Problem">Problema</dt><dd data-en="People need reliable answers about WATERisLIFE, an NGO that brings safe water to communities, drawn only from its official documents">Las personas necesitan respuestas confiables sobre WATERisLIFE, ONG que lleva agua segura a comunidades, tomadas solo de sus documentos oficiales</dd></div>
                 <div class="case__row"><dt data-en="Action">Acción</dt><dd data-en="I built Gota, a web chat with Python, FastAPI, LangChain and Gemini using RAG">Construí Gota, un chat web con Python, FastAPI, LangChain y Gemini usando RAG</dd></div>
-                <div class="case__row case__row--impact"><dt data-en="Impact">Impacto</dt><dd data-en="Every answer cites its source · +120 automated tests validate each change">Cada respuesta cita su fuente · +120 pruebas automatizadas validan cada cambio</dd></div>
+                <div class="case__row case__row--impact"><dt data-en="Impact">Impacto</dt><dd data-en="Every answer cites its source · 270 automated tests (pytest) validate each change">Cada respuesta cita su fuente · 270 pruebas automatizadas (pytest) validan cada cambio</dd></div>
               </dl>
               <ul class="detail-list">
                   <li data-en="<strong>Architecture:</strong> Official documents → Indexing → Search → Gemini → Answer with its source."><strong>Arquitectura:</strong> Documentos oficiales → Indexación → Búsqueda → Gemini → Respuesta con su fuente.</li>
                   <li data-en="<strong>Answers with sources:</strong> each fact shows the document behind it. If the information is not in the documents, Gota says so instead of making it up."><strong>Respuestas con fuente:</strong> cada dato muestra el documento que lo respalda. Si la información no está en los documentos, Gota lo dice en vez de inventar.</li>
                   <li data-en="<strong>Spanish and English, mobile-first:</strong> the whole page works in both languages on desktop, tablet and phone."><strong>Español e inglés, pensado para celular:</strong> la página completa funciona en ambos idiomas, en escritorio, tablet y teléfono.</li>
                   <li data-en="<strong>Safe and free to run:</strong> Gota never asks for personal or payment data, and the demo runs on free services."><strong>Seguro y sin costo:</strong> Gota nunca pide datos personales ni de pago, y la demo funciona con servicios gratuitos.</li>
-                  <li data-en="<strong>Quality control:</strong> I measure retrieval with my own test questions, and +120 automated tests validate every change."><strong>Control de calidad:</strong> mido la búsqueda con preguntas de prueba propias y +120 pruebas automatizadas validan cada cambio.</li>
-                  <li data-en="<strong>Status:</strong> public demo. The web page is on GitHub; the AI service stays in a private repository. It is not yet an official WATERisLIFE channel."><strong>Estado:</strong> demo pública. La página está en GitHub; el servicio de IA se mantiene en un repositorio privado. Aún no es un canal oficial de WATERisLIFE.</li>
+                  <li data-en="<strong>Quality control:</strong> I measure retrieval with my own test questions, and 270 automated tests (pytest) validate every change."><strong>Control de calidad:</strong> mido la búsqueda con preguntas de prueba propias y 270 pruebas automatizadas (pytest) validan cada cambio.</li>
+                  <li data-en="<strong>Status:</strong> public demo. The web page is on GitHub; the AI service and its tests stay in a private repository for confidentiality. I can walk through the architecture, tests and results in an interview."><strong>Estado:</strong> demo pública. La página está en GitHub; el servicio de IA y sus pruebas se mantienen en un repositorio privado por confidencialidad. Puedo mostrar la arquitectura, las pruebas y los resultados en una entrevista.</li>
                 </ul>
               <p class="detail__heading" data-en="Tools used">Stack usado</p>
             </div>
             <p class="project__live"><span class="project__live-icon" aria-hidden="true">▶</span> <a href="https://kennylincoln.github.io/gota-waterislife/" target="_blank" rel="noopener" data-en="Try the live demo ↗">Probar la demo en vivo ↗</a> <span class="project__live-sep" aria-hidden="true">·</span> <a href="https://github.com/KennyLincoln/gota-waterislife" target="_blank" rel="noopener" data-en="Repository ↗">Repositorio ↗</a></p>
             <button class="project__more" type="button" aria-haspopup="dialog"><span data-en="View case details">Ver detalle del caso</span> <span aria-hidden="true">→</span></button>
+          </div>
+        </article>
+        <!-- ===== Caso · Sitio web WIL de WATERisLIFE (WordPress) ===== -->
+        <article data-cat="ia" class="card project project--cyan reveal">
+          <div class="project__body">
+            <div class="project__meta">
+              <span class="badge badge--cyan" data-en="Web &amp; Software">Web &amp; Software</span>
+              <span class="project__year">2026</span>
+            </div>
+            <h3 class="project__title" data-en="WIL · WATERisLIFE website">WIL · Sitio web de WATERisLIFE</h3>
+            <p class="project__org" data-en="Professional internship · Skillnest · Accenture · CCHIA">Práctica profesional · Skillnest · Accenture · CCHIA</p>
+            <dl class="case">
+              <div class="case__row"><dt data-en="Problem">Problema</dt><dd data-en="The NGO needed a website to tell its story and its impact">La ONG necesitaba un sitio para contar su historia y su impacto</dd></div>
+              <div class="case__row"><dt data-en="Action">Acción</dt><dd data-en="I built the WIL website in WordPress, with PHP and MySQL on the back end and JavaScript, HTML and CSS on the front end">Desarrollé el sitio web WIL en WordPress, con PHP y MySQL en el backend y JavaScript, HTML y CSS en el frontend</dd></div>
+              <div class="case__row case__row--impact"><dt data-en="Status">Estado</dt><dd data-en="Private repository · I can show it in an interview">Repositorio privado · demostrable en entrevista</dd></div>
+            </dl>
+            <ul class="tags tags--sm project__tags">
+              <li class="tag tag--cyan">WordPress</li>
+              <li class="tag tag--cyan">PHP</li>
+              <li class="tag tag--cyan">MySQL</li>
+              <li class="tag">JavaScript · HTML · CSS</li>
+            </ul>
           </div>
         </article>
 

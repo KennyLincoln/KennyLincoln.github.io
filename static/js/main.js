@@ -576,6 +576,10 @@ function initRevealAnimations() {
 function animateCounter(el) {
   const target = Number(el.dataset.count);
   if (!target) return;                        // el 0 de CTP se queda como está
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = target;
+    return;
+  }
   const duration = 1200;
   const start = performance.now();
 
@@ -586,6 +590,7 @@ function animateCounter(el) {
     if (progress < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
+  setTimeout(() => { el.textContent = target; }, duration + 200);  // asegura la cifra final
 }
 
 /* ---------------------------------------------------------------
