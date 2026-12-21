@@ -651,6 +651,7 @@ function initCaseModal() {
     if (img && img.dataset.full) {
       img.src = img.dataset.full;
       figure.classList.add('project__media--full');
+      figure.querySelectorAll('source').forEach((s) => s.remove());   // v78: en el modal manda la foto completa, no la versión de celular
     }
     slots.media.replaceChildren(figure);
     initProjectMedia(figure);
@@ -673,7 +674,7 @@ function initCaseModal() {
       const tags = card.querySelector('.project__tags');
       if (tags) copy.appendChild(tags.cloneNode(true));
       // v61: el aviso de acceso reservado también va en el modal
-      const reserved = card.querySelector('.project__confidential');
+      const reserved = card.querySelector('.project__confidential, .project__live');
       if (reserved) copy.appendChild(reserved.cloneNode(true));
       slots.detail.replaceChildren(copy);
     } else {

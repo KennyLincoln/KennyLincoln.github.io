@@ -2051,6 +2051,7 @@ html:not(.js) #contact-form-card[hidden] { display: block; }
 /* v52: encuadre de las panorámicas (pedido de Kenny): perforadora con suelo y cielo; computadores de la sala de control */
 .tl-meta .tl-photo img[src*="marimaca-perforacion"] { object-position: center 85%; }
 .tl-meta .tl-photo img[src*="servicop-potrerillos"] { object-position: center 78%; }
+.tl-meta .tl-photo img[src*="centinela-amsa"] { object-position: center 15%; }
 /* v53: casos extra en 2x2 con la foto más ancha para que se vea completa (pedido de Kenny) */
 @media (min-width: 768px) {
   .bento--more .project__media { flex: 0 0 42%; }
@@ -2234,4 +2235,36 @@ html:not(.js) #contact-form-card[hidden] { display: block; }
 .hero__links a.btn--github, .hero__links a.btn--github:hover { color: #0B0F19; }
 @media (max-width: 600px) {
   .hero__links .btn--sm { flex: 1 1 calc(50% - 0.4rem); justify-content: center; padding-block: 0.6rem; }
+}
+
+/* ---------- v64 · Caso Asistente IA con demo pública (Gota) ---------- */
+.status-badge--live { color: #34D399; background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.45); }
+.section-light .status-badge--live { color: #047857; background: #ECFDF5; border-color: #6EE7B7; }
+.project__live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.2rem 0 0.9rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #E5E7EB;
+  background: linear-gradient(135deg, #111827 0%, #1F2937 100%);
+  border: 1px solid rgba(6, 182, 212, 0.55);
+  border-radius: var(--radius-sm);
+}
+.project__live-icon { color: #34D399; }
+.project__live a { color: #22D3EE; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.project__live a:hover { color: #A5F3FC; }
+.project__live-sep { color: #6B7280; }
+.case-modal .project__live { margin: 1rem 0 0; }
+/* v77: tarjeta Gota 40/60 (foto | texto). En la tarjeta: solo la portada (frase + niño), sin el chat.
+   Al abrir el detalle se ve la captura completa (data-full). */
+.project__media img[src*="proyecto-asistente-ia-gota.jpg"] { object-fit: cover; object-position: center; }
+/* v78: en celular la tarjeta usa la portada con la frase y el chat completos (picture/source), sin recorte */
+@media (max-width: 767px) { .project__media:has(img[src*="proyecto-asistente-ia-gota.jpg"]) { aspect-ratio: 1400 / 819; } }
+@media (min-width: 768px) {
+  .project--featured:has(img[src*="proyecto-asistente-ia-gota.jpg"]) .project__media { flex: 0 0 40%; }
+  .project__media img[src*="proyecto-asistente-ia-gota.jpg"] { object-position: center; }
 }
