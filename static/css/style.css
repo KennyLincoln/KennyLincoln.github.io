@@ -2268,3 +2268,7 @@ html:not(.js) #contact-form-card[hidden] { display: block; }
   .project--featured:has(img[src*="proyecto-asistente-ia-gota.jpg"]) .project__media { flex: 0 0 40%; }
   .project__media img[src*="proyecto-asistente-ia-gota.jpg"] { object-position: center; }
 }
+
+/* v86: microcredenciales (módulos) dentro de una especialización */
+.cert-year .cert-modules { gap: 0.45rem; margin: 0.5rem 0 0.2rem; border-left-color: var(--accent-cyan); }
+.cert-year .cert-modules strong { font-size: 0.85rem; font-weight: 600; }

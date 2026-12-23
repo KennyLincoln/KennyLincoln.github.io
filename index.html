@@ -164,9 +164,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 
-  <link rel="stylesheet" href="./static/css/style.css?v=84">  <!-- ?v= sube el número en cada cambio de CSS/JS para que el navegador no use la versión vieja -->
+  <link rel="stylesheet" href="./static/css/style.css?v=86">  <!-- ?v= sube el número en cada cambio de CSS/JS para que el navegador no use la versión vieja -->
   <!-- defer: el JS se ejecuta cuando el HTML ya está listo, sin bloquear el render -->
-  <script src="./static/js/main.js?v=85" defer></script>
+  <script src="./static/js/main.js?v=86" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
@@ -1119,7 +1119,14 @@
               <details>
                 <summary><span class="cert-year__label">2026</span> <span class="cert-year__count" data-en="3 certificates">3 certificaciones</span></summary>
               <ul>
-                <li><strong data-en="Specialization in AI development">Especialización en desarrollo con Inteligencia Artificial</strong> <span class="cert-status"><span class="status-badge__dot" aria-hidden="true"></span><span data-en="In progress">Cursando</span></span><span>Skillnest · Accenture Chile · CCHIA</span></li>
+                <li data-cert="./static/certificados/cert-2026-especializacion-ia-generativa.pdf"><strong data-en="Specialization in Development with Generative AI for Emerging Roles">Especialización en Desarrollo con IA Generativa para roles emergentes</strong><span data-en="Skillnest · Accenture · CCHIA · 190 hours · 3 microcredentials">Skillnest · Accenture · CCHIA · 190 horas · 3 microcredenciales</span>
+                  <!-- Las 3 microcredenciales son los módulos de la Especialización (46 + 88 + 56 = 190 h) -->
+                  <ul class="cert-modules">
+                    <li data-cert="./static/certificados/cert-2026-ia-generativa-01-fundamentos-operativos.pdf"><strong data-en="Operational Foundations for Development with Generative AI">Fundamentos Operativos para Desarrollo con IA Generativa</strong><span data-en="Module 1 · 46 hours">Módulo 1 · 46 horas</span></li>
+                    <li data-cert="./static/certificados/cert-2026-ia-generativa-02-integracion-orquestacion.pdf"><strong data-en="Integration and Orchestration of Applications with Generative AI">Integración y Orquestación de Aplicaciones con IA Generativa</strong><span data-en="Module 2 · 88 hours">Módulo 2 · 88 horas</span></li>
+                    <li data-cert="./static/certificados/cert-2026-ia-generativa-03-soluciones-end-to-end.pdf"><strong data-en="End-to-End Generative AI Solutions Development">Desarrollo de Soluciones IA Generativas End-to-End</strong><span data-en="Module 3 · 56 hours">Módulo 3 · 56 horas</span></li>
+                  </ul>
+                </li>
                 <li data-cert="./static/certificados/cert-2026-fullstack-python-ia.pdf"><strong data-en="Full Stack Python Development + AI Augmentation (black belt)">Desarrollo Full Stack Python + IA Augmentation (cinturón negro)</strong><span>Skillnest · Nuevos Tesoros · Escondida | BHP</span></li>
                 <li data-cert="./static/certificados/cert-2026-asistentes-codigo-llms.pdf"><strong data-en="Code Assistants and LLMs in Software Development">Asistentes de Código y LLMs en Desarrollo de Software</strong><span data-en="Skillnest · AI tools for developers · 12 hours">Skillnest · Herramientas de IA para programadores · 12 horas</span></li>
               </ul>
