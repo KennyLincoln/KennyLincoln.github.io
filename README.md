@@ -53,7 +53,7 @@ Ordenados del más reciente al más antiguo, en 3 columnas en notebook y 2 en ce
 ## 🎓 Formación, licencias y certificaciones
 
 - **Formación académica:** Ingeniería de Ejecución en Minas (Universidad de Antofagasta, titulado 2025) y Diplomado en Hidrometalurgia (UCN · Consorcio HEUMA, 145 horas).
-- **Certificaciones 2021-2026:** 24 certificaciones con su **nombre exacto, institución y horas**, tal como aparecen en cada documento, agrupadas por **año en un acordeón**: al hacer clic en el año se despliegan sus certificaciones. La Especialización en IA aparece como **Cursando**.
+- **Certificaciones 2021-2026:** 24 certificaciones con su **nombre exacto, institución y horas**, tal como aparecen en cada documento, agrupadas por **año en un acordeón**: al hacer clic en el año se despliegan sus certificaciones. La **Especialización en Desarrollo con IA Generativa para roles emergentes** (190 horas) incluye sus **3 microcredenciales**.
 - **Licencias y credenciales:** CAEX, manipulador de explosivos, RPAS / drones, detonadores electrónicos (en proceso) e inglés B2 (en proceso). Las licencias de conducir B y D se entregan **a solicitud**.
 - **Visor de certificados:** el **nombre** de cada certificado es el enlace. Abre un visor dentro del sitio con la imagen del certificado, el botón **"← Volver al portafolio"** y el enlace al PDF original. En el celular, el botón atrás también lo cierra.
 

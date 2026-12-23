@@ -364,6 +364,7 @@ function initCertificates() {
 const CERT_PAGES = {
   'cert-2025-titulo-ingenieria-minas-ua': 2,
   'cert-2026-fullstack-python-ia': 3,
+  'cert-2026-especializacion-ia-generativa': 3,
 };
 
 function initCertViewer() {
